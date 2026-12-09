@@ -1,0 +1,11 @@
+{
+  "name": "tftdle",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/preview.mjs",
+    "test": "node --test",
+    "add-set": "node scripts/add-set.mjs"
+  }
+}

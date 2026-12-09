@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- The surface reads like a tour program: a midnight record sleeve opens
+     into a bright scorecard, with the five daily puzzles as tracks. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141124">
+  <meta name="description" content="Five daily Teamfight Tactics trivia puzzles. Compare champion stats, name an ability, identify a loadout, complete a trait, or guess an augment.">
+  <title>tftdle · A daily TFT quiz</title>
+  <link rel="icon" href="./art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#game">Skip to quiz</a>
+  <header class="topbar wrap">
+    <a class="brand" href="#classic">
+      <img src="./art/mark.svg" alt="" width="38" height="38">
+      <span>tftdle<small>DAILY TFT QUIZ</small></span>
+    </a>
+    <div class="top-actions">
+      <button type="button" data-dialog="stats" class="quiet"><span data-icon="stats" aria-hidden="true"></span><span>Stats</span></button>
+      <button type="button" data-dialog="help" class="quiet"><span data-icon="help" aria-hidden="true"></span><span>How to play</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="game">
+    <nav id="modes" class="modes" aria-label="Puzzle modes"></nav>
+    <section class="sleeve" aria-labelledby="mode-title">
+      <div class="sleeve-copy">
+        <div class="edition">
+          <span class="edition-chip"><span class="on-air"></span><span id="set-title">Set 19 / Prismatic Tour</span></span>
+          <span id="edition-date"></span>
+        </div>
+        <h1 id="mode-title">Name that champion.</h1>
+        <p id="mode-intro">Compare each guess with the mystery champion. Every row brings you closer.</p>
+      </div>
+      <img class="sleeve-art" src="./art/record.svg" alt="" width="530" height="310">
+      <span class="track" id="track" aria-hidden="true">SIDE A / 01</span>
+    </section>
+    <p id="load-state" class="load-state" role="status">Loading today’s set…</p>
+    <noscript><p class="load-state">Enable JavaScript to play tftdle.</p></noscript>
+    <div id="play-area" class="play-area" hidden>
+      <section class="scorecard" aria-labelledby="board-title">
+        <div class="board-head">
+          <div>
+            <h2 id="board-title">Guess board</h2>
+            <p id="board-note">Make a guess to reveal the first clues.</p>
+          </div>
+          <div class="attempts" aria-label="Guess count">
+            <strong id="attempt-count">0 <span>/ 8</span></strong>
+            <span>GUESSES</span>
+          </div>
+        </div>
+        <div id="prompt" class="prompt" hidden></div>
+        <form id="guess-form" autocomplete="off">
+          <div class="entry-row">
+            <div class="lookup">
+              <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+              <label for="guess" class="sr-only" id="guess-label">Champion name</label>
+              <input id="guess" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Type a champion name…" spellcheck="false" maxlength="100">
+              <ul id="suggestions" class="suggestions" role="listbox" aria-label="Valid guesses" hidden></ul>
+            </div>
+            <button type="submit" class="submit">Guess <span data-icon="enter" aria-hidden="true"></span></button>
+          </div>
+        </form>
+        <p id="status" class="status" role="status"></p>
+        <div id="result" class="result" hidden></div>
+        <div id="history"></div>
+      </section>
+      <aside class="sidebar" aria-label="Game information">
+        <div class="sidebar-main">
+          <h2 id="guide-title">Reading the clues</h2>
+          <div id="guide"></div>
+        </div>
+        <div class="schedule">
+          <div class="clock-icon" data-icon="clock" aria-hidden="true"></div>
+          <div><p>Next daily drop</p><b id="countdown">--:--:--</b><small>Resets at midnight UTC</small></div>
+        </div>
+        <div id="set-picker" class="set-picker" hidden>
+          <label for="set-select">Play a different set</label>
+          <select id="set-select"></select>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer wrap">
+    <div><span class="footer-wordmark">TFTDLE</span><p>An independent fan quiz. Not affiliated with tftdle.gg or Riot Games.</p></div>
+    <button type="button" data-dialog="sources" class="text-button">Data &amp; credits <span aria-hidden="true">↗</span></button>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close dialog" class="quiet" data-icon="close" autofocus></button></form>
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>

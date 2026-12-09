@@ -1,0 +1,3161 @@
+{
+  "id": "19",
+  "name": "Prismatic Tour",
+  "patch": "19.1",
+  "start": "2026-12-02",
+  "sources": [
+    {
+      "name": "Riot Data Dragon",
+      "url": "https://developer.riotgames.com/docs/tft#data-dragon"
+    },
+    {
+      "name": "DataTFT Set 19 database",
+      "url": "https://www.datatft.com/database"
+    },
+    {
+      "name": "DataTFT Set 19 item rankings",
+      "url": "https://www.datatft.com/best-in-slot?view=hero&sort=rating&cost=all&heroType=all&equip=common"
+    }
+  ],
+  "units": [
+    {
+      "id": "DA_19_Ahri",
+      "name": "Ahri",
+      "cost": 4,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Burn it Down",
+        "clue": "She launches stored wisps and collects more with each cast. At the cap, a heart hits the main target while the wisps scatter around it."
+      }
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "name": "Akali (K/DA)",
+      "cost": 5,
+      "range": 1,
+      "role": "Attack Assassin",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Sk8er Gurl",
+        "clue": "A skateboard takes her through a line of enemies, painting opponents and hexes. Every third cast ignites what she painted."
+      }
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "name": "Akali (True Damage)",
+      "cost": 5,
+      "range": 1,
+      "role": "Magic Fighter",
+      "origins": [
+        "True Damage",
+        "Freestyle"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Killin' Like Domino",
+        "clue": "She slashes through one target with bonus damage against tanks, then blinks past it and leaves a bomb. Takedowns can also restore player health."
+      }
+    },
+    {
+      "id": "DA_Alistar19",
+      "name": "Alistar",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Country"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Blue Cow Crying in the Rain"
+      }
+    },
+    {
+      "id": "DA_Alune19",
+      "name": "Alune",
+      "cost": 4,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [
+        "Manager",
+        "Prodigy"
+      ],
+      "ability": {
+        "name": "Spotlight"
+      }
+    },
+    {
+      "id": "DA_Amumu19",
+      "name": "Amumu",
+      "cost": 3,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Emo"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "So Sad and Lorn"
+      }
+    },
+    {
+      "id": "DA_Annie19",
+      "name": "Annie",
+      "cost": 2,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Arcanist",
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "We DID Start the Fire"
+      },
+      "items": [
+        "Gargoyle Stoneplate",
+        "Jeweled Gauntlet",
+        "Spear of Shojin"
+      ]
+    },
+    {
+      "id": "DA_Aphelios19",
+      "name": "Aphelios",
+      "cost": 5,
+      "range": 5,
+      "role": "Attack Marksman",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "BANG BANG BANGERS",
+        "clue": "Every fourth attack builds up a chakram. At fifteen he gains unlimited reach; his cast sends splitting bolts toward three opponents."
+      },
+      "items": [
+        "Red Buff",
+        "Deathblade",
+        "Giant Slayer"
+      ]
+    },
+    {
+      "id": "DA_Ashe19",
+      "name": "Ashe",
+      "cost": 2,
+      "range": 5,
+      "role": "Attack Marksman",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Feelin' Shot Shot Shot",
+        "clue": "Her next six attacks are faster, and each is replaced with a three-arrow volley."
+      },
+      "items": [
+        "Last Whisper",
+        "Kraken's Fury",
+        "Red Buff"
+      ]
+    },
+    {
+      "id": "DA_Aurora19",
+      "name": "Aurora",
+      "cost": 4,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Renegade"
+      ],
+      "ability": {
+        "name": "Between Worlds Apart"
+      },
+      "items": [
+        "Spear of Shojin",
+        "Striker's Flail",
+        "Rabadon's Deathcap"
+      ]
+    },
+    {
+      "id": "DA_Bard19",
+      "name": "Bard",
+      "cost": 3,
+      "range": 4,
+      "role": "Magic Marksman",
+      "origins": [
+        "Jazz"
+      ],
+      "classes": [
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Come Chime With Me",
+        "clue": "His signature horn turns casts into XP and gives mana on attack. A wave of meeps loses power as it travels through enemies."
+      },
+      "items": [
+        "Jeweled Gauntlet",
+        "Guinsoo's Rageblade",
+        "Red Buff"
+      ]
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "name": "Baron Nashor",
+      "cost": 7,
+      "range": 2,
+      "role": "Attack Fighter",
+      "origins": [
+        "One Monster Band"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Assemble the Ensemble",
+        "clue": "An eight-member orchestra and a Herald arrive, knocking up the opposing board before dealing both physical and magic damage."
+      }
+    },
+    {
+      "id": "DA_Braum19",
+      "name": "Braum",
+      "cost": 3,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Illbeats"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Percussive Slam"
+      }
+    },
+    {
+      "id": "DA_Briar19",
+      "name": "Briar",
+      "cost": 3,
+      "range": 1,
+      "role": "Attack Assassin",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Snack Attack"
+      },
+      "items": [
+        "Titan's Resolve",
+        "Sterak's Gage",
+        "Bloodthirster"
+      ]
+    },
+    {
+      "id": "DA_Camille19",
+      "name": "Camille",
+      "cost": 2,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "Rock"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Hookshot Through the Heart"
+      }
+    },
+    {
+      "id": "DA_DrMundo19",
+      "name": "Dr. Mundo",
+      "cost": 5,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Record Mogul"
+      ],
+      "classes": [
+        "Manager"
+      ],
+      "ability": {
+        "name": "Big Business",
+        "clue": "At 3,000 maximum health he powers up. His cast restores health over time while damaging enemies nearby."
+      }
+    },
+    {
+      "id": "DA_Draven19",
+      "name": "Draven",
+      "cost": 3,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Illbeats"
+      ],
+      "classes": [
+        "Trickshot"
+      ],
+      "ability": {
+        "name": "You Spin Me Round (Like An Axe)"
+      }
+    },
+    {
+      "id": "DA_Ekko19",
+      "name": "Ekko",
+      "cost": 3,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "True Damage"
+      ],
+      "classes": [
+        "Juggernaut",
+        "Prodigy"
+      ],
+      "ability": {
+        "name": "Turn Back Time",
+        "clue": "Part of every hit he takes is queued to heal later. Casting cashes in the pending healing immediately, then he strikes his target."
+      },
+      "items": [
+        "Evenshroud",
+        "Sunfire Cape",
+        "Crownguard"
+      ]
+    },
+    {
+      "id": "DA_Elise19",
+      "name": "Elise",
+      "cost": 1,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Cocoon",
+        "clue": "Her first cast turns her into a spider. She directs a stun web toward the enemy responsible for the most damage; later casts heal her instead of transforming her."
+      },
+      "items": [
+        "Archangel's Staff",
+        "Jeweled Gauntlet",
+        "Bloodthirster"
+      ]
+    },
+    {
+      "id": "DA_Evelynn19",
+      "name": "Evelynn",
+      "cost": 3,
+      "range": 1,
+      "role": "Magic Fighter",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Renegade"
+      ],
+      "ability": {
+        "name": "Villainous"
+      },
+      "items": [
+        "Nashor's Tooth",
+        "Striker's Flail",
+        "Hand of Justice"
+      ]
+    },
+    {
+      "id": "DA_Ezreal19",
+      "name": "Ezreal",
+      "cost": 2,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [
+        "Encore"
+      ],
+      "ability": {
+        "name": "Bite the Bullet"
+      }
+    },
+    {
+      "id": "DA_Galio19",
+      "name": "Galio",
+      "cost": 3,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Jazz"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Blow Up a Storm"
+      },
+      "items": [
+        "Gargoyle Stoneplate",
+        "Evenshroud",
+        "Warmog's Armor"
+      ]
+    },
+    {
+      "id": "DA_Garen19",
+      "name": "Garen",
+      "cost": 4,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Synthwave"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Sword of Truth"
+      },
+      "items": [
+        "Sterak's Gage",
+        "Crownguard",
+        "Protector's Vow"
+      ]
+    },
+    {
+      "id": "DA_Gnar19",
+      "name": "Gnar",
+      "cost": 1,
+      "range": 4,
+      "role": "Hybrid Specialist",
+      "origins": [
+        "Pentakill"
+      ],
+      "classes": [
+        "Trickshot"
+      ],
+      "ability": {
+        "name": "Hard Rock",
+        "clue": "A thrown rock replaces every third attack and speeds up his following attacks."
+      }
+    },
+    {
+      "id": "DA_Gragas19",
+      "name": "Gragas",
+      "cost": 2,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Fan Clubbing"
+      },
+      "items": [
+        "Gargoyle Stoneplate",
+        "Warmog's Armor",
+        "Crownguard"
+      ]
+    },
+    {
+      "id": "DA_Graves19",
+      "name": "Graves",
+      "cost": 4,
+      "range": 2,
+      "role": "Attack Fighter",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Renegade"
+      ],
+      "ability": {
+        "name": "Left Hand Free"
+      },
+      "items": [
+        "Sterak's Gage",
+        "Striker's Flail",
+        "Deathblade"
+      ]
+    },
+    {
+      "id": "DA_Gwen19",
+      "name": "Gwen",
+      "cost": 5,
+      "range": 2,
+      "role": "Magic Fighter",
+      "origins": [
+        "Ionic Spark",
+        "Melodic Heart"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Glimmer in the Night",
+        "clue": "Her attacks splash magic damage in a cone. Oversized scissors cut horizontally across the board, refunding mana if they catch too few targets."
+      },
+      "items": [
+        "Jeweled Gauntlet",
+        "Thief's Gloves",
+        "Hand of Justice"
+      ]
+    },
+    {
+      "id": "DA_Illaoi19",
+      "name": "Illaoi",
+      "cost": 2,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Illbeats"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Smash-Hit Royalties"
+      },
+      "items": [
+        "Protector's Vow",
+        "Gargoyle Stoneplate",
+        "Spirit Visage"
+      ]
+    },
+    {
+      "id": "DA_Janna19",
+      "name": "Janna",
+      "cost": 5,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Gu Feng",
+        "Windblessed"
+      ],
+      "classes": [
+        "Prodigy"
+      ],
+      "ability": {
+        "name": "Hymn of the Heaven's Gale"
+      },
+      "items": [
+        "Morellonomicon",
+        "Spear of Shojin",
+        "Blue Buff"
+      ]
+    },
+    {
+      "id": "DA_Jax19",
+      "name": "Jax",
+      "cost": 2,
+      "range": 1,
+      "role": "Magic Fighter",
+      "origins": [
+        "EDM"
+      ],
+      "classes": [
+        "Bodyguard",
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Instant Crush"
+      },
+      "items": [
+        "Titan's Resolve",
+        "Spear of Shojin",
+        "Bloodthirster"
+      ]
+    },
+    {
+      "id": "DA_Jhin19",
+      "name": "Jhin",
+      "cost": 4,
+      "range": 5,
+      "role": "Attack Specialist",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Encore"
+      ],
+      "ability": {
+        "name": "String Quartet",
+        "clue": "His attacks are joined by violins, with extra power on attack four. Bonus attack speed is converted to attack damage instead."
+      }
+    },
+    {
+      "id": "DA_Jinx19",
+      "name": "Jinx",
+      "cost": 4,
+      "range": 4,
+      "role": "Attack Marksman",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Hitmaker"
+      ],
+      "ability": {
+        "name": "Boom Boom POW POW",
+        "clue": "She lets loose a quick burst of physical-damage rockets at enemies near her."
+      }
+    },
+    {
+      "id": "DA_KSante19",
+      "name": "K'Sante",
+      "cost": 3,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [
+        "Bodyguard"
+      ],
+      "ability": {
+        "name": "In Your House!"
+      }
+    },
+    {
+      "id": "DA_Kaisa19",
+      "name": "Kai'Sa",
+      "cost": 3,
+      "range": 5,
+      "role": "Attack Marksman",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Trickshot"
+      ],
+      "ability": {
+        "name": "Make it Rain"
+      }
+    },
+    {
+      "id": "DA_Karthus19",
+      "name": "Karthus",
+      "cost": 2,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Pentakill"
+      ],
+      "classes": [
+        "Arcanist"
+      ],
+      "ability": {
+        "name": "Requiem"
+      }
+    },
+    {
+      "id": "DA_Katarina19",
+      "name": "Katarina",
+      "cost": 1,
+      "range": 1,
+      "role": "Magic Fighter",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Blade Sonata",
+        "clue": "A spinning slash hits her neighbors before a heavier follow-up on her main target. Both parts mark opponents for the Classical trait."
+      }
+    },
+    {
+      "id": "DA_Kayle19",
+      "name": "Kayle",
+      "cost": 4,
+      "range": 4,
+      "role": "Magic Marksman",
+      "origins": [
+        "Pentakill"
+      ],
+      "classes": [
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Stairway to Hell",
+        "clue": "A burst of attack speed and unlimited reach lets her stockpile swords, which fall on and around her target when the burst ends."
+      },
+      "items": [
+        "Red Buff",
+        "Void Staff",
+        "Rabadon's Deathcap"
+      ]
+    },
+    {
+      "id": "DA_Kayn19",
+      "name": "Kayn",
+      "cost": 1,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Shadow of the Night",
+        "clue": "A short dash damages opponents along two hexes. His band upgrade briefly takes him out of targeting when he drops to 70% health."
+      }
+    },
+    {
+      "id": "DA_Kennen19",
+      "name": "Kennen",
+      "cost": 1,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "True Damage"
+      ],
+      "classes": [
+        "Bodyguard"
+      ],
+      "ability": {
+        "name": "Electric Shock",
+        "clue": "He takes less damage from every source and electrocutes enemies standing next to him once per second."
+      },
+      "items": [
+        "Ionic Spark",
+        "Striker's Flail",
+        "Protector's Vow"
+      ]
+    },
+    {
+      "id": "DA_Kobuko19",
+      "name": "Kobuko",
+      "cost": 1,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Hyperpop"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Pump It Up!",
+        "clue": "His strongest copy turns the team’s stored Hype into extra health. His cast then heals him once a second for eight seconds."
+      }
+    },
+    {
+      "id": "DA_LeeSin19",
+      "name": "Lee Sin",
+      "cost": 5,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "Gu Feng"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Celestial Combo To Impress The Heavens"
+      }
+    },
+    {
+      "id": "DA_Leona19",
+      "name": "Leona",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Bodyguard",
+        "Manager"
+      ],
+      "ability": {
+        "name": "Coordinated Light Show"
+      },
+      "items": [
+        "Evenshroud",
+        "Crownguard",
+        "Protector's Vow"
+      ]
+    },
+    {
+      "id": "DA_Lillia19",
+      "name": "Lillia",
+      "cost": 1,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Bodyguard"
+      ],
+      "ability": {
+        "name": "We Love You K/DA",
+        "clue": "Her cast restores her own health before damaging and weakening enemies within one hex of her target."
+      },
+      "items": [
+        "Titan's Resolve",
+        "Bloodthirster",
+        "Archangel's Staff"
+      ]
+    },
+    {
+      "id": "DA_Locke19",
+      "name": "Locke",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Assassin",
+      "origins": [
+        "Rock"
+      ],
+      "classes": [
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Pursue Sin (The Soul Nail Song)"
+      }
+    },
+    {
+      "id": "DA_Lucian19",
+      "name": "Lucian",
+      "cost": 2,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Jazz"
+      ],
+      "classes": [
+        "Hitmaker",
+        "Encore"
+      ],
+      "ability": {
+        "name": "Relentless Pursuit"
+      }
+    },
+    {
+      "id": "DA_Lulu19",
+      "name": "Lulu",
+      "cost": 2,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Hyperpop"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Hype Girl"
+      },
+      "items": [
+        "Spear of Shojin",
+        "Archangel's Staff",
+        "Blue Buff"
+      ]
+    },
+    {
+      "id": "DA_Lux19",
+      "name": "Lux",
+      "cost": 2,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Prodigy"
+      ],
+      "ability": {
+        "name": "Lux Lux Beam!",
+        "clue": "She fires light into a prism, splitting the beam between two enemies. Each kill from the cast refunds mana."
+      }
+    },
+    {
+      "id": "DA_Malzahar19",
+      "name": "Malzahar",
+      "cost": 3,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Composer"
+      ],
+      "classes": [
+        "Prodigy"
+      ],
+      "ability": {
+        "name": "Forbidden Cacophony"
+      },
+      "items": [
+        "Jeweled Gauntlet",
+        "Striker's Flail",
+        "Rabadon's Deathcap"
+      ]
+    },
+    {
+      "id": "DA_Mel19",
+      "name": "Mel",
+      "cost": 4,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "R&B"
+      ],
+      "classes": [
+        "Arcanist"
+      ],
+      "ability": {
+        "name": "Chain of Blues"
+      }
+    },
+    {
+      "id": "DA_MissFortune19",
+      "name": "Miss Fortune",
+      "cost": 5,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "8-Bit"
+      ],
+      "classes": [
+        "Hitmaker"
+      ],
+      "ability": {
+        "name": "Pinball Wizard",
+        "clue": "She launches a pinball that can strike enemies twelve times, losing some power on each bounce."
+      }
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "name": "Mordekaiser",
+      "cost": 5,
+      "range": 1,
+      "role": "Magic Fighter",
+      "origins": [
+        "Pentakill"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Hand of Doom"
+      },
+      "items": [
+        "Guinsoo's Rageblade",
+        "Edge of Night",
+        "Bloodthirster"
+      ]
+    },
+    {
+      "id": "DA_Nasus19",
+      "name": "Nasus",
+      "cost": 2,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Bodyguard"
+      ],
+      "ability": {
+        "name": "Patron of the Arts"
+      }
+    },
+    {
+      "id": "DA_Neeko19",
+      "name": "Neeko",
+      "cost": 1,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "K/DA"
+      ],
+      "classes": [
+        "Encore",
+        "Prodigy"
+      ],
+      "ability": {
+        "name": "K/DA Fan Club",
+        "clue": "Three confetti bursts hit one enemy. If they finish the target, she keeps a permanent 1% ability power."
+      }
+    },
+    {
+      "id": "DA_Nidalee19",
+      "name": "Nidalee",
+      "cost": 5,
+      "range": 5,
+      "role": "Magic Fighter",
+      "origins": [
+        "Mariachi"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Pounce Party/Dance of Life"
+      }
+    },
+    {
+      "id": "DA_Nunu19",
+      "name": "Nunu & Willump",
+      "cost": 5,
+      "range": 1,
+      "role": "Magic Specialist",
+      "origins": [
+        "Disco"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "It's the Time to Disco!"
+      },
+      "items": [
+        "Morellonomicon",
+        "Thief's Gloves",
+        "Ionic Spark"
+      ]
+    },
+    {
+      "id": "DA_Olaf19",
+      "name": "Olaf",
+      "cost": 1,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Pentakill",
+        "Rock"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Ragnarok 'n' Roll",
+        "clue": "His attacks restore health. Instead of dying the first time, he refills his health, doubles his attack speed and begins rapidly losing health."
+      },
+      "items": [
+        "Guinsoo's Rageblade",
+        "Kraken's Fury",
+        "Deathblade"
+      ]
+    },
+    {
+      "id": "DA_Pyke19",
+      "name": "Pyke",
+      "cost": 5,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "Rock"
+      ],
+      "classes": [
+        "Renegade"
+      ],
+      "ability": {
+        "name": "Execute Gon' Give it to Ya"
+      },
+      "items": [
+        "Edge of Night",
+        "Hand of Justice",
+        "Sterak's Gage"
+      ]
+    },
+    {
+      "id": "DA_Qiyana19",
+      "name": "Qiyana",
+      "cost": 2,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "True Damage"
+      ],
+      "classes": [
+        "Renegade"
+      ],
+      "ability": {
+        "name": "Shuffled Playlist"
+      },
+      "items": [
+        "Edge of Night",
+        "Hand of Justice",
+        "Bloodthirster"
+      ]
+    },
+    {
+      "id": "DA_Rakan19",
+      "name": "Rakan",
+      "cost": 7,
+      "range": 2,
+      "role": "Magic Assassin",
+      "origins": [
+        "Boy Band"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Fly like a Peacock"
+      }
+    },
+    {
+      "id": "DA_Rell19",
+      "name": "Rell",
+      "cost": 5,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "R&B",
+        "Beat Master"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Rhythm Blaster / Metal Pony Club",
+        "clue": "On foot she summons three speakers and shields herself. Mounted, she dives into a group instead."
+      }
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "name": "Renata Glasc",
+      "cost": 2,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Hostile Measures"
+      },
+      "items": [
+        "Hextech Gunblade",
+        "Archangel's Staff",
+        "Blue Buff"
+      ]
+    },
+    {
+      "id": "DA_Renekton19",
+      "name": "Renekton",
+      "cost": 2,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Crocodile Rock"
+      }
+    },
+    {
+      "id": "DA_Samira19",
+      "name": "Samira",
+      "cost": 2,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Renegade",
+        "Trickshot"
+      ],
+      "ability": {
+        "name": "Bullets N' Roses"
+      },
+      "items": [
+        "Deathblade",
+        "Last Whisper",
+        "Striker's Flail"
+      ]
+    },
+    {
+      "id": "DA_Senna19",
+      "name": "Senna",
+      "cost": 3,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "True Damage"
+      ],
+      "classes": [
+        "Hitmaker"
+      ],
+      "ability": {
+        "name": "Reverberation Devastation"
+      }
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "name": "Seraphine",
+      "cost": 2,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Indie"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Livestream of Note"
+      },
+      "items": [
+        "Void Staff",
+        "Morellonomicon",
+        "Red Buff"
+      ]
+    },
+    {
+      "id": "DA_Sett19",
+      "name": "Sett",
+      "cost": 1,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Live My Life",
+        "clue": "He receives extra maximum health from all sources. On cast he heals himself and lands a pair of strikes."
+      },
+      "items": [
+        "Evenshroud",
+        "Sunfire Cape",
+        "Infinity Edge"
+      ]
+    },
+    {
+      "id": "DA_Shyvana19",
+      "name": "Shyvana",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Dragon Force"
+      }
+    },
+    {
+      "id": "DA_Smeech19",
+      "name": "Smeech",
+      "cost": 7,
+      "range": 1,
+      "role": "Attack Specialist",
+      "origins": [
+        "Jazz"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Upswing"
+      }
+    },
+    {
+      "id": "DA_Sona19",
+      "name": "Sona",
+      "cost": 7,
+      "range": 5,
+      "role": "Magic Specialist",
+      "origins": [
+        "Producer"
+      ],
+      "classes": [
+        "Collab"
+      ],
+      "ability": {
+        "name": "feat. Sona",
+        "clue": "She never uses basic attacks. Her cast sends a board-wide sound wave that stuns enemies while shielding allies."
+      },
+      "items": [
+        "Blue Buff",
+        "Adaptive Helm",
+        "Archangel's Staff"
+      ]
+    },
+    {
+      "id": "DA_Swain19",
+      "name": "Swain",
+      "cost": 3,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Rock"
+      ],
+      "classes": [
+        "Arcanist",
+        "Frontman"
+      ],
+      "ability": {
+        "name": "A Cruel Devil's Thesis"
+      },
+      "items": [
+        "Evenshroud",
+        "Protector's Vow",
+        "Sunfire Cape"
+      ]
+    },
+    {
+      "id": "DA_Syndra19",
+      "name": "Syndra",
+      "cost": 3,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Choreographer"
+      ],
+      "ability": {
+        "name": "Serve's Up"
+      }
+    },
+    {
+      "id": "DA_Taliyah19",
+      "name": "Taliyah",
+      "cost": 5,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Encore"
+      ],
+      "ability": {
+        "name": "Crowd Surfing",
+        "clue": "Most casts lob three stones. On every third cast at one or two stars, she surfs through enemies and briefly knocks them up instead."
+      }
+    },
+    {
+      "id": "DA_Taric19",
+      "name": "Taric",
+      "cost": 1,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Good Reverberations",
+        "clue": "He gives himself and one injured ally nearby a four-second shield."
+      }
+    },
+    {
+      "id": "DA_Teemo19",
+      "name": "Teemo",
+      "cost": 5,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Hyperpop",
+        "Hype Man"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "Going Viral"
+      }
+    },
+    {
+      "id": "DA_Thresh19",
+      "name": "Thresh",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Frontman"
+      ],
+      "ability": {
+        "name": "Dark Passage (Reprise)",
+        "clue": "He periodically marks a faraway enemy for Classical. On cast he heals and drains maximum health from nearby opponents."
+      }
+    },
+    {
+      "id": "DA_Tibbers19",
+      "name": "Tibbers",
+      "cost": 3,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Bodyguard"
+      ],
+      "ability": {
+        "name": "Girl's Best Friend"
+      },
+      "items": [
+        "Crownguard",
+        "Spirit Visage",
+        "Ionic Spark"
+      ]
+    },
+    {
+      "id": "DA_Tristana19",
+      "name": "Tristana",
+      "cost": 2,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Hyperpop"
+      ],
+      "classes": [
+        "Hitmaker"
+      ],
+      "ability": {
+        "name": "Head Banger"
+      }
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "name": "Twisted Fate",
+      "cost": 5,
+      "range": 4,
+      "role": "Magic Marksman",
+      "origins": [
+        "Tango"
+      ],
+      "classes": [
+        "Trickshot"
+      ],
+      "ability": {
+        "name": "Wildcard Cortado"
+      }
+    },
+    {
+      "id": "DA_Varus19",
+      "name": "Varus",
+      "cost": 1,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Rock"
+      ],
+      "classes": [
+        "Encore"
+      ],
+      "ability": {
+        "name": "One Thousand Arrows",
+        "clue": "An arrow barrage deals physical damage to a target and its neighbors, briefly reducing their attack speed."
+      }
+    },
+    {
+      "id": "DA_Vayne19",
+      "name": "Vayne",
+      "cost": 4,
+      "range": 5,
+      "role": "Attack Marksman",
+      "origins": [
+        "Rock"
+      ],
+      "classes": [
+        "Trickshot"
+      ],
+      "ability": {
+        "name": "Darkest Hour",
+        "clue": "She tumbles for temporary durability, then empowers three attacks with bonus physical and max-health true damage."
+      }
+    },
+    {
+      "id": "DA_Vi19",
+      "name": "Vi",
+      "cost": 5,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "EDM"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Drop the Beatdown",
+        "clue": "Two holographic fists shield her and nearby allies before pummeling the target and everyone around it."
+      }
+    },
+    {
+      "id": "DA_Viego19",
+      "name": "Viego",
+      "cost": 3,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "Pentakill"
+      ],
+      "classes": [
+        "Choreographer",
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Singled Out"
+      },
+      "items": [
+        "Infinity Edge",
+        "Edge of Night",
+        "Hand of Justice"
+      ]
+    },
+    {
+      "id": "DA_Vladimir19",
+      "name": "Vladimir",
+      "cost": 5,
+      "range": 2,
+      "role": "Magic Fighter",
+      "origins": [
+        "Classical"
+      ],
+      "classes": [
+        "Arcanist"
+      ],
+      "ability": {
+        "name": "The Opera Phantom"
+      },
+      "items": [
+        "Blue Buff",
+        "Morellonomicon",
+        "Adaptive Helm"
+      ]
+    },
+    {
+      "id": "DA_Wukong19",
+      "name": "Wukong",
+      "cost": 4,
+      "range": 1,
+      "role": "Attack Tank",
+      "origins": [
+        "Gu Feng"
+      ],
+      "classes": [],
+      "ability": {
+        "name": "The Tricks of the Many Mythical Tricksters"
+      }
+    },
+    {
+      "id": "DA_Xayah19",
+      "name": "Xayah",
+      "cost": 4,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Gu Feng"
+      ],
+      "classes": [
+        "Hitmaker"
+      ],
+      "ability": {
+        "name": "Feathers Flying Like Leaves on the Wind"
+      },
+      "items": [
+        "Infinity Edge",
+        "Striker's Flail",
+        "Giant Slayer"
+      ]
+    },
+    {
+      "id": "DA_Yasuo19",
+      "name": "Yasuo",
+      "cost": 4,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "True Damage"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Last Breath"
+      },
+      "items": [
+        "Sterak's Gage",
+        "Deathblade",
+        "Giant Slayer"
+      ]
+    },
+    {
+      "id": "DA_Yone19",
+      "name": "Yone",
+      "cost": 4,
+      "range": 1,
+      "role": "Attack Fighter",
+      "origins": [
+        "Heartsteel"
+      ],
+      "classes": [
+        "Slayer"
+      ],
+      "ability": {
+        "name": "Two Sides"
+      }
+    },
+    {
+      "id": "DA_Yorick19",
+      "name": "Yorick",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Pentakill"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Danse Macabre",
+        "clue": "He heals himself while his solo damages enemies in a two-hex area. Its final note hits harder and slows attack speed."
+      }
+    },
+    {
+      "id": "DA_Yunara19",
+      "name": "Yunara",
+      "cost": 1,
+      "range": 4,
+      "role": "Attack Marksman",
+      "origins": [
+        "Ionic Spark"
+      ],
+      "classes": [
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Cultivation of Teen Spirit",
+        "clue": "After her cast, each basic attack sends out an extra physical-damage orb for the rest of combat."
+      }
+    },
+    {
+      "id": "DA_Yuumi19",
+      "name": "Yuumi",
+      "cost": 4,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Illbeats"
+      ],
+      "classes": [
+        "Encore"
+      ],
+      "ability": {
+        "name": "Girl, Put Your Records On (Your Head)"
+      }
+    },
+    {
+      "id": "DA_Zac19",
+      "name": "Zac",
+      "cost": 4,
+      "range": 1,
+      "role": "Magic Tank",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Juggernaut"
+      ],
+      "ability": {
+        "name": "Cannonball!"
+      }
+    },
+    {
+      "id": "DA_Zeri19",
+      "name": "Zeri",
+      "cost": 5,
+      "range": 4,
+      "role": "Attack Caster",
+      "origins": [
+        "Goth"
+      ],
+      "classes": [
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "Lasers After Midnight"
+      }
+    },
+    {
+      "id": "DA_Ziggs19",
+      "name": "Ziggs",
+      "cost": 1,
+      "range": 4,
+      "role": "Magic Marksman",
+      "origins": [
+        "Hyperpop"
+      ],
+      "classes": [
+        "Arcanist",
+        "Swiftstriker"
+      ],
+      "ability": {
+        "name": "GlitterBOM3S",
+        "clue": "Basic attacks add magic damage; the active tosses a bomb that hits the target harder than its neighbors."
+      },
+      "items": [
+        "Striker's Flail",
+        "Rabadon's Deathcap",
+        "Giant Slayer"
+      ]
+    },
+    {
+      "id": "DA_Zoe19",
+      "name": "Zoe",
+      "cost": 1,
+      "range": 4,
+      "role": "Magic Caster",
+      "origins": [
+        "Beach Pop"
+      ],
+      "classes": [
+        "Arcanist"
+      ],
+      "ability": {
+        "name": "Paddle Ball",
+        "clue": "She serves a paddle ball backward before sending it toward the farthest opponent. A lethal hit lets the ball carry its leftover damage into another target."
+      }
+    }
+  ],
+  "augments": [
+    {
+      "id": "DA_ThreeFourTime",
+      "name": "3/4 Time"
+    },
+    {
+      "id": "DA_FourFourTime",
+      "name": "4/4 Time"
+    },
+    {
+      "id": "DA_AdvancedLoan",
+      "name": "Advanced Loan",
+      "clue": "Take 24 gold now at the price of dropping your next augment choice by one tier."
+    },
+    {
+      "id": "DA_AdvancedLoanPlus",
+      "name": "Advanced Loan+",
+      "clue": "Take 33 gold now at the price of dropping your next augment choice by one tier."
+    },
+    {
+      "id": "DA_19_AimHigh",
+      "name": "Aim High",
+      "clue": "Your first two purchases of different unlockable five-costs each come with an item recommended for that champion."
+    },
+    {
+      "id": "DA_AllThatShimmers",
+      "name": "All That Shimmers",
+      "clue": "Select a gold-producing Artifact and get a tool to take equipped items off a unit."
+    },
+    {
+      "id": "DA_AllThatShimmers+",
+      "name": "All That Shimmers+",
+      "clue": "Select a gold-producing Artifact and receive both a Magnetic Remover and four gold."
+    },
+    {
+      "id": "DA_ArcaneViktory",
+      "name": "Arcane Viktor-y"
+    },
+    {
+      "id": "DA_19_ArcanistCirclet",
+      "name": "Arcanist Circlet",
+      "clue": "The three rewards are Swain, a Tear of the Goddess and an Emblem for Arcanist."
+    },
+    {
+      "id": "DA_19_ArcanistCrown",
+      "name": "Arcanist Crown",
+      "clue": "Pair Swain and an Arcanist Emblem with a completed Jeweled Gauntlet."
+    },
+    {
+      "id": "DA_ArmedAndGenerous",
+      "name": "Armed and Generous",
+      "clue": "Get a Hextech Gunblade. Its ally healing can reach a second ally for three quarters of the usual amount."
+    },
+    {
+      "id": "DA_ArmorStand",
+      "name": "Armor Stand",
+      "clue": "A training dummy joins with Thief’s Gloves, but its rolls are always tank items."
+    },
+    {
+      "id": "DA_Ascension",
+      "name": "Ascension",
+      "clue": "Your team’s damage amplification jumps by 35% after the fight has lasted twelve seconds."
+    },
+    {
+      "id": "DA_AugmentedPower",
+      "name": "Augmented Power"
+    },
+    {
+      "id": "DA_Olaf19_HeroAugment",
+      "name": "Axe Crescendo",
+      "clue": "You get an Olaf. Your strongest copy switches to a ranged marksman whose single-target spell grows stronger each time he casts."
+    },
+    {
+      "id": "DA_BacklineBlueprint",
+      "name": "Backline Blueprint"
+    },
+    {
+      "id": "DA_BackupBows",
+      "name": "Backup Bows"
+    },
+    {
+      "id": "DA_BandOfThieves",
+      "name": "Band of Thieves"
+    },
+    {
+      "id": "DA_BandOfThievesII",
+      "name": "Band of Thieves II"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlus",
+      "name": "Band of Thieves II+"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlusPlus",
+      "name": "Band of Thieves II++"
+    },
+    {
+      "id": "DA_BaronsLair",
+      "name": "Baron's Lair"
+    },
+    {
+      "id": "DA_BattleOfTheBands",
+      "name": "Battle of the Bands"
+    },
+    {
+      "id": "DA_19_OceanSongCirclet",
+      "name": "Beach Pop Circlet"
+    },
+    {
+      "id": "DA_19_OceanSongCrown",
+      "name": "Beach Pop Crown"
+    },
+    {
+      "id": "DA_BeltOverflow",
+      "name": "Belt Overflow"
+    },
+    {
+      "id": "DA_BeltSmith1",
+      "name": "Beltsmith"
+    },
+    {
+      "id": "DA_BeltSmith2",
+      "name": "Beltsmith II"
+    },
+    {
+      "id": "DA_BigGrabBag",
+      "name": "Big Grab Bag"
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_BigSolo",
+      "name": "Big Solo",
+      "clue": "The band bonuses on your Heartsteel Biases are increased by 150%. You also get Sett, Kayn and Ezreal."
+    },
+    {
+      "id": "DA_BirthdayPresent",
+      "name": "Birthday Present"
+    },
+    {
+      "id": "DA_BirthdayReunion",
+      "name": "Birthday Reunion"
+    },
+    {
+      "id": "DA_Elise19_HeroAugment",
+      "name": "Bite Marks"
+    },
+    {
+      "id": "DA_VIPAccess",
+      "name": "Blind Box"
+    },
+    {
+      "id": "DA_VIPAccessII",
+      "name": "Blind Box II"
+    },
+    {
+      "id": "DA_BodyguardTraining",
+      "name": "Bodyguard Training"
+    },
+    {
+      "id": "DA_BonusGift",
+      "name": "Bonus Gifts"
+    },
+    {
+      "id": "DA_BonusGiftPlus",
+      "name": "Bonus Gifts+"
+    },
+    {
+      "id": "DA_BoosterBox",
+      "name": "Booster Box"
+    },
+    {
+      "id": "DA_BoosterPack",
+      "name": "Booster Pack"
+    },
+    {
+      "id": "DA_BoosterPackPlus",
+      "name": "Booster Pack+"
+    },
+    {
+      "id": "DA_BoosterPackPlusPlus",
+      "name": "Booster Pack++"
+    },
+    {
+      "id": "DA_BoxingLessons",
+      "name": "Boxing Lessons"
+    },
+    {
+      "id": "DA_BranchingOut",
+      "name": "Branching Out"
+    },
+    {
+      "id": "DA_BranchingOutPlus",
+      "name": "Branching Out+"
+    },
+    {
+      "id": "DA_BuildABud",
+      "name": "Build A Bud"
+    },
+    {
+      "id": "DA_BundleOShrooms",
+      "name": "Bundle o' Shrooms II"
+    },
+    {
+      "id": "DA_BuriedTreasuresIII",
+      "name": "Buried Treasures III"
+    },
+    {
+      "id": "DA_CalculatedLoss",
+      "name": "Calculated Loss"
+    },
+    {
+      "id": "DA_CallToChaos",
+      "name": "Call To Chaos"
+    },
+    {
+      "id": "DA_CalledShot",
+      "name": "Called Shot"
+    },
+    {
+      "id": "DA_CapitalGainsI",
+      "name": "Capital Gains"
+    },
+    {
+      "id": "DA_CapitalGainsII",
+      "name": "Capital Gains II"
+    },
+    {
+      "id": "DA_CaretakersAlly",
+      "name": "Caretaker's Ally"
+    },
+    {
+      "id": "DA_CaretakersFavor",
+      "name": "Caretaker's Favor"
+    },
+    {
+      "id": "DA_CarveAPath",
+      "name": "Carve a Path"
+    },
+    {
+      "id": "DA_CasterApprentice",
+      "name": "Caster Apprentice"
+    },
+    {
+      "id": "DA_CelestialBlessingI",
+      "name": "Celestial Blessing"
+    },
+    {
+      "id": "DA_CelestialBlessingII",
+      "name": "Celestial Blessing II"
+    },
+    {
+      "id": "DA_CelestialBlessingIII",
+      "name": "Celestial Blessing III"
+    },
+    {
+      "id": "DA_ChaliceOfPowerAugment",
+      "name": "Chalice of Power"
+    },
+    {
+      "id": "DA_ChampDelivery",
+      "name": "Champ Delivery"
+    },
+    {
+      "id": "DA_ChampDeliveryPlus",
+      "name": "Champ Delivery+"
+    },
+    {
+      "id": "DA_ChampDeliveryPlusPlus",
+      "name": "Champ Delivery++"
+    },
+    {
+      "id": "DA_ChampionAirdrop",
+      "name": "Champion Airdrop"
+    },
+    {
+      "id": "DA_CheatCode",
+      "name": "Cheat Code"
+    },
+    {
+      "id": "DA_CheatCodeGold",
+      "name": "Cheat Code II"
+    },
+    {
+      "id": "DA_CheatCodePrismatic",
+      "name": "Cheat Code III"
+    },
+    {
+      "id": "DA_19_ChoreographerCirclet",
+      "name": "Choreographer Circlet",
+      "clue": "Get Garen and the Emblem for his dance class alongside a Giant’s Belt."
+    },
+    {
+      "id": "DA_19_ChoreographerCrown",
+      "name": "Choreographer Crown",
+      "clue": "Syndra, an Adaptive Helm and the Emblem for Choreographer come together."
+    },
+    {
+      "id": "DA_19_VirtuososCirclet",
+      "name": "Classical Circlet"
+    },
+    {
+      "id": "DA_19_VirtuososCrown",
+      "name": "Classical Crown"
+    },
+    {
+      "id": "DA_ClearMind",
+      "name": "Clear Mind"
+    },
+    {
+      "id": "DA_Cloning",
+      "name": "Cloning"
+    },
+    {
+      "id": "DA_ClutteredMind",
+      "name": "Cluttered Mind"
+    },
+    {
+      "id": "DA_CognitiveOverload",
+      "name": "Cognitive Overload"
+    },
+    {
+      "id": "DA_ComebackStory",
+      "name": "Comeback Story"
+    },
+    {
+      "id": "DA_CommerceCore",
+      "name": "Commerce Core"
+    },
+    {
+      "id": "DA_ComponentQuest",
+      "name": "Component Quest"
+    },
+    {
+      "id": "DA_ConstructACompanion",
+      "name": "Construct a Companion"
+    },
+    {
+      "id": "DA_CookingPot",
+      "name": "Cooking Pot"
+    },
+    {
+      "id": "DA_Corrosion",
+      "name": "Corrosion"
+    },
+    {
+      "id": "DA_CraftedCrafting",
+      "name": "Crafted Crafting"
+    },
+    {
+      "id": "DA_CritQuintessence",
+      "name": "Crit Rune+"
+    },
+    {
+      "id": "DA_CryMeARiver",
+      "name": "Cry Me A River"
+    },
+    {
+      "id": "DA_CursedCrown",
+      "name": "Cursed Crown"
+    },
+    {
+      "id": "DA_CyberneticImplants_Gold",
+      "name": "Cybernetic Implants"
+    },
+    {
+      "id": "DA_CyberneticUplink_Gold",
+      "name": "Cybernetic Uplink"
+    },
+    {
+      "id": "DA_Choreographer19_DanceParty",
+      "name": "Dance Party"
+    },
+    {
+      "id": "DA_Lillia19_HeroAugment",
+      "name": "Dancin' n' Prancin'",
+      "clue": "You get a Lillia. Your top copy dances around the board as a Magic Fighter, applying magic damage that stacks over time."
+    },
+    {
+      "id": "DA_DeadlierBlades",
+      "name": "Deadlier Blades"
+    },
+    {
+      "id": "DA_DeadlierCaps",
+      "name": "Deadlier Caps"
+    },
+    {
+      "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+      "name": "Death by a Thousand Cuts"
+    },
+    {
+      "id": "DA_DemonVision19_Deathbringer",
+      "name": "Deathbringer"
+    },
+    {
+      "id": "DA_Jazz19_DigOnThis",
+      "name": "Dig on This"
+    },
+    {
+      "id": "DA_DoubleTrouble",
+      "name": "Double Trouble"
+    },
+    {
+      "id": "DA_Dummify",
+      "name": "Dummify"
+    },
+    {
+      "id": "DA_DuoQueue",
+      "name": "Duo Queue"
+    },
+    {
+      "id": "DA_DuplicatorDeal",
+      "name": "Duplicator Deal"
+    },
+    {
+      "id": "DA_EarlyLearnings",
+      "name": "Early Learnings"
+    },
+    {
+      "id": "DA_ElectrochargeI",
+      "name": "Electrocharge"
+    },
+    {
+      "id": "DA_ElectrochargeII",
+      "name": "Electrocharge II"
+    },
+    {
+      "id": "DA_EpicRolldown",
+      "name": "Epic Rolldown"
+    },
+    {
+      "id": "DA_Epoch",
+      "name": "Epoch"
+    },
+    {
+      "id": "DA_EpochPlus",
+      "name": "Epoch+"
+    },
+    {
+      "id": "DA_ThatsThatEspresso",
+      "name": "Espresso"
+    },
+    {
+      "id": "DA_ExclusiveCustomization",
+      "name": "Exclusive Customization"
+    },
+    {
+      "id": "DA_ExpectedUnexpectedness",
+      "name": "Expected Unexpectedness"
+    },
+    {
+      "id": "DA_Expedition",
+      "name": "Expedition"
+    },
+    {
+      "id": "DA_ExtraBuckles",
+      "name": "Extra Buckles",
+      "clue": "Start with a health component. Taking a total of 75,000 damage earns two more copies of it."
+    },
+    {
+      "id": "DA_FeelingLucky",
+      "name": "Feeling Lucky+"
+    },
+    {
+      "id": "DA_FighterApprentice",
+      "name": "Fighter Apprentice"
+    },
+    {
+      "id": "DA_FighterFlight",
+      "name": "Fighter Flight"
+    },
+    {
+      "id": "DA_FighterFlightII",
+      "name": "Fighter Flight II"
+    },
+    {
+      "id": "DA_FindYourCenter",
+      "name": "Find Your Center"
+    },
+    {
+      "id": "DA_Flexible",
+      "name": "Flexible"
+    },
+    {
+      "id": "DA_FlowingTears",
+      "name": "Flowing Tears",
+      "clue": "Start with a mana component. Once your board has spent 7,000 mana, you get two additional copies."
+    },
+    {
+      "id": "DA_FocusedFire",
+      "name": "Focused Fire"
+    },
+    {
+      "id": "DA_IonicSpark19_ForeverBurningBrighter",
+      "name": "Forever Burning Brighter"
+    },
+    {
+      "id": "DA_ForgeAFriend",
+      "name": "Forge A Friend"
+    },
+    {
+      "id": "DA_ForgedInStrength",
+      "name": "Forged In Strength"
+    },
+    {
+      "id": "DA_18_FOURcing",
+      "name": "FOURcing",
+      "clue": "A random four-cost joins your bench. For every item you equip on that unit, your team gains 100 health."
+    },
+    {
+      "id": "DA_FrontlineFoundation",
+      "name": "Frontline Foundation"
+    },
+    {
+      "id": "DA_FutureFocused",
+      "name": "Future Focused"
+    },
+    {
+      "id": "DA_Pentakill19_GatheringStorm",
+      "name": "Gathering Storm"
+    },
+    {
+      "id": "DA_GiantAndMighty",
+      "name": "Giant and Mighty"
+    },
+    {
+      "id": "DA_GildedSteel",
+      "name": "Gilded Steel"
+    },
+    {
+      "id": "DA_GlassCannon_Silver",
+      "name": "Glass Cannon",
+      "clue": "Back-row starters trade one fifth of their starting health for sixteen percent more damage amplification."
+    },
+    {
+      "id": "DA_GlassCannon_Gold",
+      "name": "Glass Cannon II"
+    },
+    {
+      "id": "DA_GoldDestiny",
+      "name": "Gold Destiny"
+    },
+    {
+      "id": "DA_GoldDestinyPlus",
+      "name": "Gold Destiny+"
+    },
+    {
+      "id": "DA_GoldenGamble",
+      "name": "Golden Gamble"
+    },
+    {
+      "id": "DA_GoldenGamblePlus",
+      "name": "Golden Gamble+"
+    },
+    {
+      "id": "DA_GoldenGamblePlusPlus",
+      "name": "Golden Gamble++"
+    },
+    {
+      "id": "DA_GoodForSomethingI",
+      "name": "Good For Something"
+    },
+    {
+      "id": "DA_GoodFOURtune",
+      "name": "Good FOURtune"
+    },
+    {
+      "id": "DA_GroupHugI",
+      "name": "Group Hug"
+    },
+    {
+      "id": "DA_GroupHugII",
+      "name": "Group Hug II"
+    },
+    {
+      "id": "DA_HardBargain",
+      "name": "Hard Bargain"
+    },
+    {
+      "id": "DA_Kennen19_HeroAugment",
+      "name": "He's Electric",
+      "clue": "You get a Kennen. Your strongest copy becomes a Magic Assassin, and each kill permanently adds true damage to his cast."
+    },
+    {
+      "id": "DA_HealingOrbsI",
+      "name": "Healing Orbs"
+    },
+    {
+      "id": "DA_HealingOrbsII",
+      "name": "Healing Orbs II"
+    },
+    {
+      "id": "DA_HeartOfSteel",
+      "name": "Heart of Steel"
+    },
+    {
+      "id": "DA_19_HeartsteelCirclet",
+      "name": "Heartsteel Circlet",
+      "clue": "Pick up K’Sante alongside Sparring Gloves and an Emblem for his band."
+    },
+    {
+      "id": "DA_19_HeartsteelCrown",
+      "name": "Heartsteel Crown",
+      "clue": "This bundle gives K’Sante, a Steadfast Heart and a Heartsteel Emblem."
+    },
+    {
+      "id": "DA_19_HeartsteelPrismaticTour",
+      "name": "Heartsteel Prismatic Tour"
+    },
+    {
+      "id": "DA_19_HeartsteelPrismaticTourPlus",
+      "name": "Heartsteel Prismatic Tour+"
+    },
+    {
+      "id": "DA_HedgeFund",
+      "name": "Hedge Fund"
+    },
+    {
+      "id": "DA_HeroicGrabBag",
+      "name": "Heroic Grab Bag"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlus",
+      "name": "Heroic Grab Bag+"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlusPlus",
+      "name": "Heroic Grab Bag++"
+    },
+    {
+      "id": "DA_Renegade19_HighRolling",
+      "name": "High Rolling"
+    },
+    {
+      "id": "DA_19_HitmakerCirclet",
+      "name": "Hitmaker Circlet"
+    },
+    {
+      "id": "DA_19_HitmakerCrown",
+      "name": "Hitmaker Crown"
+    },
+    {
+      "id": "DA_HoldTheLine",
+      "name": "Hold the Line"
+    },
+    {
+      "id": "DA_Hustler",
+      "name": "Hustler"
+    },
+    {
+      "id": "DA_19_IllBeatsCirclet",
+      "name": "Illbeats Circlet"
+    },
+    {
+      "id": "DA_19_IllBeatsCrown",
+      "name": "Illbeats Crown"
+    },
+    {
+      "id": "DA_Classical19_CombatAugment",
+      "name": "Immortalized in Theater"
+    },
+    {
+      "id": "DA_InfinityProtection",
+      "name": "Infinity Protection"
+    },
+    {
+      "id": "DA_InvestedPlus",
+      "name": "Invested+"
+    },
+    {
+      "id": "DA_InvestedPlusPlus",
+      "name": "Invested++"
+    },
+    {
+      "id": "DA_InvestmentStrategyI",
+      "name": "Investment Strategy"
+    },
+    {
+      "id": "DA_InvestmentStrategy",
+      "name": "Investment Strategy II"
+    },
+    {
+      "id": "DA_19_IonicSparkCirclet",
+      "name": "Ionic Spark Circlet",
+      "clue": "A rod, Briar and an Emblem for Ionic Spark are the three rewards."
+    },
+    {
+      "id": "DA_19_IonicSparkCrown",
+      "name": "Ionic Spark Crown",
+      "clue": "Elise, a Negatron Cloak and an Ionic Spark Emblem are bundled together."
+    },
+    {
+      "id": "DA_19_IonicSparkPrismaticTour",
+      "name": "Ionic Spark Prismatic Tour"
+    },
+    {
+      "id": "DA_19_IonicSparkPrismaticTourPlus",
+      "name": "Ionic Spark Prismatic Tour+"
+    },
+    {
+      "id": "DA_IronAssets",
+      "name": "Iron Assets"
+    },
+    {
+      "id": "DA_ItsMeBaby",
+      "name": "It's Me, Baby"
+    },
+    {
+      "id": "DA_ItemGrabBag",
+      "name": "Item Grab Bag"
+    },
+    {
+      "id": "DA_19_JazzCirclet",
+      "name": "Jazz Circlet",
+      "clue": "Get Bard alongside a Recurve Bow and the Jazz Emblem."
+    },
+    {
+      "id": "DA_19_JazzCrown",
+      "name": "Jazz Crown",
+      "clue": "Get Galio alongside Spirit Visage and the Jazz Emblem."
+    },
+    {
+      "id": "DA_JeweledLotus_I",
+      "name": "Jeweled Lotus"
+    },
+    {
+      "id": "DA_JeweledLotus_II",
+      "name": "Jeweled Lotus II"
+    },
+    {
+      "id": "DA_19_KDACirclet",
+      "name": "K/DA Circlet"
+    },
+    {
+      "id": "DA_19_KDACrown",
+      "name": "K/DA Crown"
+    },
+    {
+      "id": "DA_19_KDAPrismaticTour",
+      "name": "K/DA Prismatic Tour"
+    },
+    {
+      "id": "DA_19_KDAPrismaticTourPlus",
+      "name": "K/DA Prismatic Tour+"
+    },
+    {
+      "id": "DA_Steamroll",
+      "name": "Keeping Tempo"
+    },
+    {
+      "id": "DA_KickStart",
+      "name": "Kick Start"
+    },
+    {
+      "id": "DA_Kingslayer",
+      "name": "Kingslayer"
+    },
+    {
+      "id": "DA_KnowledgeDownload",
+      "name": "Knowledge Download"
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "Knowledge Download II"
+    },
+    {
+      "id": "DA_LateGameScaling",
+      "name": "Late Game Scaling"
+    },
+    {
+      "id": "DA_LateGameSpecialist",
+      "name": "Late Game Specialist"
+    },
+    {
+      "id": "DA_LatentForge",
+      "name": "Latent Forge"
+    },
+    {
+      "id": "DA_LegionOfThrees",
+      "name": "Legion Of Threes"
+    },
+    {
+      "id": "DA_LevelUp",
+      "name": "Level Up!"
+    },
+    {
+      "id": "DA_Renekton19_HeroAugment",
+      "name": "Lifeguard on Duty"
+    },
+    {
+      "id": "DA_IonicSpark19_LightUpTheSky",
+      "name": "Light up the Sky"
+    },
+    {
+      "id": "DA_LivingForge",
+      "name": "Living Forge"
+    },
+    {
+      "id": "DA_LuckyGloves",
+      "name": "Lucky Gloves"
+    },
+    {
+      "id": "DA_LuckyGlovesPlus",
+      "name": "Lucky Gloves+"
+    },
+    {
+      "id": "DA_LuxurySubscription",
+      "name": "Luxury Subscription"
+    },
+    {
+      "id": "DA_MadScience",
+      "name": "Mad Science"
+    },
+    {
+      "id": "DA_MagicRoll",
+      "name": "Magic Roll"
+    },
+    {
+      "id": "DA_MakeshiftArmorI",
+      "name": "Makeshift Armor"
+    },
+    {
+      "id": "DA_MakeshiftArmorII",
+      "name": "Makeshift Armor II"
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrack",
+      "name": "Management Track"
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrackPlus",
+      "name": "Management Track+"
+    },
+    {
+      "id": "DA_MarksmanApprentice",
+      "name": "Marksman Apprentice",
+      "clue": "A Recurve Bow comes first; a B.F. Sword follows three player fights later."
+    },
+    {
+      "id": "DA_MaxBuild",
+      "name": "Max Build"
+    },
+    {
+      "id": "DA_Min_Max",
+      "name": "Min-Max"
+    },
+    {
+      "id": "DA_MissedConnections",
+      "name": "Missed Connections"
+    },
+    {
+      "id": "DA_MoneyHungry_NotBroken",
+      "name": "Money Hungry"
+    },
+    {
+      "id": "DA_MoneyHungryPlus",
+      "name": "Money Hungry+"
+    },
+    {
+      "id": "DA_MoneyMonsoon",
+      "name": "Money Monsoon"
+    },
+    {
+      "id": "DA_NestingAnvils",
+      "name": "Nesting Anvils"
+    },
+    {
+      "id": "DA_NestingAnvilsPlus",
+      "name": "Nesting Anvils+"
+    },
+    {
+      "id": "DA_NoScoutNoPivot",
+      "name": "NO SCOUT NO PIVOT"
+    },
+    {
+      "id": "DA_OneBuffTwoBuff",
+      "name": "One Buff Two Buff"
+    },
+    {
+      "id": "DA_OneTwosThree",
+      "name": "One Twos Three"
+    },
+    {
+      "id": "DA_OneTwoFive",
+      "name": "One, Two, Five!"
+    },
+    {
+      "id": "DA_IonicSpark19_OurHeartsAligned",
+      "name": "Our Hearts Aligned"
+    },
+    {
+      "id": "DA_TrueDamage19_PainIntoPassion",
+      "name": "Pain into Passion"
+    },
+    {
+      "id": "DA_PandorasBench",
+      "name": "Pandora's Bench"
+    },
+    {
+      "id": "DA_PandorasBox",
+      "name": "Pandora's Box"
+    },
+    {
+      "id": "DA_PandorasItemsI",
+      "name": "Pandora's Items"
+    },
+    {
+      "id": "DA_PandorasItemsIIMinus",
+      "name": "Pandora's Items II"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlus",
+      "name": "Pandora's Items II+"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlusPlus",
+      "name": "Pandora's Items II++"
+    },
+    {
+      "id": "DA_PandorasItemsIII",
+      "name": "Pandora's Items III"
+    },
+    {
+      "id": "DA_PartialAscension",
+      "name": "Partial Ascension"
+    },
+    {
+      "id": "DA_PatienceIsAVirtue",
+      "name": "Patience Is A Virtue"
+    },
+    {
+      "id": "DA_PatientStudy",
+      "name": "Patient Study"
+    },
+    {
+      "id": "DA_19_PentakillCirclet",
+      "name": "Pentakill Circlet"
+    },
+    {
+      "id": "DA_19_PentakillCrown",
+      "name": "Pentakill Crown"
+    },
+    {
+      "id": "DA_19_PentakillPrismaticTour",
+      "name": "Pentakill Prismatic Tour"
+    },
+    {
+      "id": "DA_19_PentakillPrismaticTourPlus",
+      "name": "Pentakill Prismatic Tour+"
+    },
+    {
+      "id": "DA_Pilfer",
+      "name": "Pilfer"
+    },
+    {
+      "id": "DA_Pinata",
+      "name": "Piñata"
+    },
+    {
+      "id": "DA_PlotArmor",
+      "name": "Plot Armor"
+    },
+    {
+      "id": "DA_PortableForge",
+      "name": "Portable Forge"
+    },
+    {
+      "id": "DA_PrismaticDestiny",
+      "name": "Prismatic Destiny"
+    },
+    {
+      "id": "DA_PrismaticDestinyPlus",
+      "name": "Prismatic Destiny+"
+    },
+    {
+      "id": "DA_PrismaticTicket",
+      "name": "Prismatic Ticket"
+    },
+    {
+      "id": "DA_PromisedProtection",
+      "name": "Promised Protection"
+    },
+    {
+      "id": "DA_Sett19_HeroAugment",
+      "name": "Punch Line"
+    },
+    {
+      "id": "DA_19_PyramidScheme",
+      "name": "Pyramid Scheme"
+    },
+    {
+      "id": "DA_QuickStreaks",
+      "name": "Quick Streaks"
+    },
+    {
+      "id": "DA_RadiantRascal",
+      "name": "Radiant Rascal"
+    },
+    {
+      "id": "DA_RadiantRelic",
+      "name": "Radiant Relics"
+    },
+    {
+      "id": "DA_RanduinsOmenAugment",
+      "name": "Randuin's Omen"
+    },
+    {
+      "id": "DA_19_RareCollection",
+      "name": "Rare Collection",
+      "clue": "Every distinct unlockable champion on the board adds 40 health and 3% attack speed to your team."
+    },
+    {
+      "id": "DA_Recombobulator",
+      "name": "Recombobulator"
+    },
+    {
+      "id": "DA_19_RenegadeCirclet",
+      "name": "Renegade Circlet"
+    },
+    {
+      "id": "DA_19_RenegadeCrown",
+      "name": "Renegade Crown"
+    },
+    {
+      "id": "DA_Replication",
+      "name": "Replication"
+    },
+    {
+      "id": "DA_Glitterbomb19_RerollExe",
+      "name": "reroll.exe"
+    },
+    {
+      "id": "DA_ReunionShowI",
+      "name": "Reunion Show"
+    },
+    {
+      "id": "DA_ReunionShowII",
+      "name": "Reunion Show II"
+    },
+    {
+      "id": "DA_DemonVision19_RockAllNite",
+      "name": "Rock All Nite"
+    },
+    {
+      "id": "DA_19_DemonVisionCirclet",
+      "name": "Rock Circlet",
+      "clue": "Swain arrives with a rod and an Emblem for Rock."
+    },
+    {
+      "id": "DA_19_DemonVisionCrown",
+      "name": "Rock Crown",
+      "clue": "The bundle brings Camille, Hand of Justice and a Rock Emblem."
+    },
+    {
+      "id": "DA_RollingForDays",
+      "name": "Rolling For Days"
+    },
+    {
+      "id": "DA_Royalties",
+      "name": "Royalties"
+    },
+    {
+      "id": "DA_KDA19_RunningWild",
+      "name": "Running Wild"
+    },
+    {
+      "id": "DA_Omelas",
+      "name": "Sacrificial Dummy"
+    },
+    {
+      "id": "DA_SalvageBin",
+      "name": "Salvage Bin"
+    },
+    {
+      "id": "DA_SalvageBinPlus",
+      "name": "Salvage Bin+"
+    },
+    {
+      "id": "DA_SeraphimsStaff",
+      "name": "Seraphim's Staff"
+    },
+    {
+      "id": "DA_ShimmerscaleEssence",
+      "name": "Shimmerscale Essence"
+    },
+    {
+      "id": "DA_ShoppingSpree",
+      "name": "Shopping Spree"
+    },
+    {
+      "id": "DA_SilverDestiny",
+      "name": "Silver Destiny"
+    },
+    {
+      "id": "DA_SilverDestinyPlus",
+      "name": "Silver Destiny+"
+    },
+    {
+      "id": "DA_SilverDestinyPlusPlus",
+      "name": "Silver Destiny++"
+    },
+    {
+      "id": "DA_SilverSpoon",
+      "name": "Silver Spoon"
+    },
+    {
+      "id": "DA_Slammin",
+      "name": "Slammin'"
+    },
+    {
+      "id": "DA_SlamminPlus",
+      "name": "Slammin'+"
+    },
+    {
+      "id": "DA_19_MosherCirclet",
+      "name": "Slayer Circlet",
+      "clue": "The rewards are Briar, a Chain Vest and a Slayer Emblem."
+    },
+    {
+      "id": "DA_19_MosherCrown",
+      "name": "Slayer Crown",
+      "clue": "The rewards are Camille, Titan’s Resolve and a Slayer Emblem."
+    },
+    {
+      "id": "DA_SliceOfLife",
+      "name": "Slice of Life"
+    },
+    {
+      "id": "DA_SlightlyMagicRoll",
+      "name": "Slightly Magic Roll"
+    },
+    {
+      "id": "DA_SmallGrabBag",
+      "name": "Small Grab Bag"
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_SmallSquad",
+      "name": "Small Squad"
+    },
+    {
+      "id": "DA_SoloLeveling",
+      "name": "Solo Leveling"
+    },
+    {
+      "id": "DA_SoloPlate",
+      "name": "Solo Plate"
+    },
+    {
+      "id": "DA_SoulAwakening",
+      "name": "Soul Awakening"
+    },
+    {
+      "id": "DA_SpeedyDoubleKill",
+      "name": "Speedy Double Kill"
+    },
+    {
+      "id": "DA_SpiritOfRedemption",
+      "name": "Spirit Of Redemption"
+    },
+    {
+      "id": "DA_SpreadingRoots",
+      "name": "Spreading Roots"
+    },
+    {
+      "id": "DA_SpreadingRootsPlus",
+      "name": "Spreading Roots+"
+    },
+    {
+      "id": "DA_StaffSmith1",
+      "name": "Staffsmith"
+    },
+    {
+      "id": "DA_Staffsmith",
+      "name": "Staffsmith II"
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeeting",
+      "name": "Stakeholder Management"
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+      "name": "Stakeholder Management+"
+    },
+    {
+      "id": "DA_StarOfTheShow",
+      "name": "Star of the Show"
+    },
+    {
+      "id": "DA_KDA19_StarPower",
+      "name": "Star Power"
+    },
+    {
+      "id": "DA_StatsOnStats",
+      "name": "Stats On Stats"
+    },
+    {
+      "id": "DA_StatsOnStatsII",
+      "name": "Stats On Stats II"
+    },
+    {
+      "id": "DA_DangerousDuet",
+      "name": "Strange Duet"
+    },
+    {
+      "id": "DA_DangerousDuetII",
+      "name": "Strange Duet II"
+    },
+    {
+      "id": "DA_DangerousDuetIII",
+      "name": "Strange Duet III"
+    },
+    {
+      "id": "DA_SubmitToThePit",
+      "name": "Submit to the Pit"
+    },
+    {
+      "id": "DA_SweetTreats",
+      "name": "Sweet Treats"
+    },
+    {
+      "id": "DA_19_SwiftstrikerCirclet",
+      "name": "Swiftstriker Circlet"
+    },
+    {
+      "id": "DA_19_SwiftstrikerCrown",
+      "name": "Swiftstriker Crown"
+    },
+    {
+      "id": "DA_SwordOverflow",
+      "name": "Sword Overflow"
+    },
+    {
+      "id": "DA_SwordSmith1",
+      "name": "Swordsmith"
+    },
+    {
+      "id": "DA_Swordsmith",
+      "name": "Swordsmith II"
+    },
+    {
+      "id": "DA_TacticiansKitchen",
+      "name": "Tactician's Kitchen"
+    },
+    {
+      "id": "DA_TankApprentice",
+      "name": "Tank Apprentice",
+      "clue": "Get a Giant’s Belt immediately. Three fights against other players later, collect a Negatron Cloak."
+    },
+    {
+      "id": "DA_TeamBuilding",
+      "name": "Team Building",
+      "clue": "Get a Lesser Champion Duplicator right away, with a second one after five player fights."
+    },
+    {
+      "id": "DA_TheDrop",
+      "name": "The Drop"
+    },
+    {
+      "id": "DA_TheDropGold",
+      "name": "The Drop II"
+    },
+    {
+      "id": "DA_TheGoldenDragon",
+      "name": "The Golden Dragon"
+    },
+    {
+      "id": "DA_GoldenEgg",
+      "name": "The Golden Egg"
+    },
+    {
+      "id": "DA_Heavenscale19_TheImmortalJourney",
+      "name": "The Immortal Journey"
+    },
+    {
+      "id": "DA_TheTower",
+      "name": "The Tower"
+    },
+    {
+      "id": "DA_TheTraitTree",
+      "name": "The Trait Tree"
+    },
+    {
+      "id": "DA_TheTraitTreePlus",
+      "name": "The Trait Tree+"
+    },
+    {
+      "id": "DA_ThreeStepsAhead",
+      "name": "Three Steps Ahead"
+    },
+    {
+      "id": "DA_Annie19_HeroAugment",
+      "name": "Tibbers! I Can't See the Stage"
+    },
+    {
+      "id": "DA_TimeSkip",
+      "name": "Time Skip"
+    },
+    {
+      "id": "DA_TonsOfStatsI",
+      "name": "Tons of Stats! (I)"
+    },
+    {
+      "id": "DA_TonsOfStatsII",
+      "name": "TONS of Stats! (II)"
+    },
+    {
+      "id": "DA_TradeSector",
+      "name": "Trade Sector"
+    },
+    {
+      "id": "DA_TradeSectorPlus",
+      "name": "Trade Sector+"
+    },
+    {
+      "id": "DA_TraitLadder",
+      "name": "Trait Ladder"
+    },
+    {
+      "id": "DA_19_TrueDamageCirclet",
+      "name": "True Damage Circlet",
+      "clue": "Get Ekko, a health component and an Emblem for True Damage."
+    },
+    {
+      "id": "DA_19_TrueDamageCrown",
+      "name": "True Damage Crown",
+      "clue": "Get Senna, Infinity Edge and an Emblem for True Damage."
+    },
+    {
+      "id": "DA_19_TrueDamagePrismaticTour",
+      "name": "True Damage Prismatic Tour"
+    },
+    {
+      "id": "DA_TwinGuardians",
+      "name": "Twin Guardians"
+    },
+    {
+      "id": "DA_URF",
+      "name": "U.R.F"
+    },
+    {
+      "id": "DA_Oceansong19_EconAugment",
+      "name": "Unearthed Treasure"
+    },
+    {
+      "id": "DA_UpwardMobility",
+      "name": "Upward Mobility"
+    },
+    {
+      "id": "DA_UrfsGrabBag",
+      "name": "Urf's Grab Bag"
+    },
+    {
+      "id": "DA_VerticalityI",
+      "name": "Verticality",
+      "clue": "Matching a trait with another ally gives a champion attack damage, ability power and both defenses for each such ally."
+    },
+    {
+      "id": "DA_VerticalityII",
+      "name": "Verticality II"
+    },
+    {
+      "id": "DA_VerticalityIII",
+      "name": "Verticality III"
+    },
+    {
+      "id": "DA_WandOverflow",
+      "name": "Wand Overflow"
+    },
+    {
+      "id": "DA_Warpath",
+      "name": "Warpath"
+    },
+    {
+      "id": "DA_WeStickTogether",
+      "name": "We Stick Together"
+    },
+    {
+      "id": "DA_18_WeightTheWorth",
+      "name": "Weight The Worth"
+    },
+    {
+      "id": "DA_WorldTour",
+      "name": "World Tour"
+    },
+    {
+      "id": "DA_WorththeWait",
+      "name": "Worth the Wait"
+    },
+    {
+      "id": "DA_WorththeWaitII",
+      "name": "Worth the Wait II"
+    },
+    {
+      "id": "DA_WovenMagic",
+      "name": "Woven Magic"
+    },
+    {
+      "id": "DA_YoungAndWildAndFree",
+      "name": "Young and Wild and Free"
+    },
+    {
+      "id": "DA_ZekesHeraldAugment",
+      "name": "Zeke's Herald"
+    },
+    {
+      "id": "DA_ZZRotAugment",
+      "name": "Zz'Rot Portal"
+    }
+  ]
+}
