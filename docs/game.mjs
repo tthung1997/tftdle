@@ -93,6 +93,37 @@ export function getPuzzle(set, mode, day) {
   return { mode, number, answer, options, trait };
 }
 
+export function getScorecard(set, date, progress) {
+  const modes = Object.fromEntries(Object.keys(MODES).map((mode) => [mode, { played: 0, solved: 0 }]));
+  const total = { played: 0, solved: 0 };
+  const solvedDays = new Set();
+  for (const [key, history] of Object.entries(progress)) {
+    const [setId, day, mode] = key.split('/');
+    if (setId !== set.id || !Object.hasOwn(modes, mode) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || day > date) continue;
+    const puzzle = getPuzzle(set, mode, day);
+    const guesses = cleanGuesses(history, puzzle);
+    if (!guesses.length) continue;
+    modes[mode].played++;
+    total.played++;
+    if (isSolved(guesses, puzzle.answer.id)) {
+      modes[mode].solved++;
+      total.solved++;
+      solvedDays.add(day);
+    }
+  }
+  let point = solvedDays.has(date) ? date : shiftDay(date, -1);
+  let streak = 0;
+  while (solvedDays.has(point)) {
+    streak++;
+    point = shiftDay(point, -1);
+  }
+  const recentDays = Array.from({ length: 7 }, (_, i) => {
+    const day = shiftDay(date, i - 6);
+    return { day, solved: solvedDays.has(day) };
+  });
+  return { modes, total, streak, recentDays };
+}
+
 export function getModeClues({ mode, answer }, guessCount, revealed = []) {
   let rules;
   switch (mode) {
