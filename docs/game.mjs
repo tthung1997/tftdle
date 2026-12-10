@@ -1,16 +1,54 @@
 export const MODES = {
-  classic: { name: 'Classic', label: 'Compare the stats', title: 'Name that champion.', intro: 'Compare each guess with the mystery champion. Every row brings you closer.' },
-  ability: { name: 'Ability', label: 'Read the spell', title: 'Who casts this?', intro: 'Identify the champion from what their ability does.' },
-  item: { name: 'Item', label: 'Read the loadout', title: 'Whose items are these?', intro: 'Identify the champion from three highly rated items.' },
-  trait: { name: 'Trait', label: 'Fill the lineup', title: 'Who’s missing?', intro: 'Name the champion missing from the trait lineup.' },
-  augment: { name: 'Augment', label: 'Read the effect', title: 'Name that augment.', intro: 'Identify the augment from its effect.' },
+  classic: { name: 'Classic', title: 'Guess the champion', intro: 'Compare each guess with the mystery champion.' },
+  ability: { name: 'Ability', title: 'Who casts this?', intro: 'Identify the champion from what their ability does.' },
+  item: { name: 'Item', title: 'Whose items?', intro: 'Identify the champion from three highly rated items.' },
+  trait: { name: 'Trait', title: 'Who’s missing?', intro: 'Name the champion missing from the trait lineup.' },
+  augment: { name: 'Augment', title: 'Guess the augment', intro: 'Identify the augment from its effect.' },
 };
 
-export const MAX_GUESSES = 8;
+export const CLASSIC_COLUMNS = [
+  { key: 'name', label: 'Unit' },
+  { key: 'origins', label: 'Origin' },
+  { key: 'classes', label: 'Class' },
+  { key: 'role', label: 'Role' },
+  { key: 'gender', label: 'Gender' },
+  { key: 'range', label: 'Range' },
+  { key: 'cost', label: 'Cost' },
+];
+export const GENDERS = ['Female', 'Male', 'Nonbinary'];
 export const DAY_MS = 86_400_000;
-export const dayKey = (date = new Date()) => date.toISOString().slice(0, 10);
+const pacificZone = 'America/Los_Angeles';
+const pacificDate = new Intl.DateTimeFormat('en-US', { timeZone: pacificZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+const pacificOffset = new Intl.DateTimeFormat('en-US', { timeZone: pacificZone, timeZoneName: 'longOffset' });
+
+export function dayKey(date = new Date()) {
+  const { year, month, day } = Object.fromEntries(pacificDate.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${year}-${month}-${day}`;
+}
+
+export const shiftDay = (day, days) => new Date(Date.parse(day) + days * DAY_MS).toISOString().slice(0, 10);
+
+export function nextResetAt(day) {
+  const midnight = `${shiftDay(day, 1)}T00:00:00`;
+  const offsetAt = (time) => pacificOffset.formatToParts(time).find(({ type }) => type === 'timeZoneName').value.slice(3);
+  // Recover the offset at Pacific midnight, not at the UTC date boundary.
+  const estimate = Date.parse(midnight + offsetAt(Date.parse(`${midnight}Z`)));
+  return Date.parse(midnight + offsetAt(estimate));
+}
+
 export const puzzleNumber = (start, day) => Math.max(0, Math.floor((Date.parse(day) - Date.parse(start)) / DAY_MS)) + 1;
 export const normalize = (text) => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9+]/g, '');
+
+export const isDataDragonVersion = (version) => typeof version === 'string' && /^\d+\.\d+\.\d+$/.test(version);
+
+export function dataDragonImageUrl({ dataDragonVersion }, asset) {
+  if (!isDataDragonVersion(dataDragonVersion)
+    || typeof asset?.group !== 'string' || !/^[a-z0-9_-]+$/i.test(asset.group)
+    || typeof asset.icon !== 'string' || !/^[a-z0-9_+-]+\.png$/i.test(asset.icon)) return null;
+  return `https://ddragon.leagueoflegends.com/cdn/${dataDragonVersion}/img/${asset.group}/${encodeURIComponent(asset.icon)}`;
+}
+
+export const championPortraitUrl = (pack, { portrait }) => dataDragonImageUrl(pack, portrait);
 
 function hash(text) {
   let value = 2166136261;
@@ -55,6 +93,28 @@ export function getPuzzle(set, mode, day) {
   return { mode, number, answer, options, trait };
 }
 
+export function getModeClues({ mode, answer }, guessCount, revealed = []) {
+  let rules;
+  switch (mode) {
+    case 'ability':
+      rules = [['Class', 3, () => answer.classes.join(', ') || 'None'], ['Origin', 5, () => answer.origins.join(', ') || 'None']];
+      break;
+    case 'item':
+      rules = [['Origin', 1, () => answer.origins.join(', ') || 'None'], ['Ability name', 3, () => answer.ability.name]];
+      break;
+    case 'trait':
+      rules = [['Gold cost', 3, () => `${answer.cost}g`]];
+      break;
+    default:
+      return [];
+  }
+  return rules.map(([label, threshold, value]) => ({
+    label,
+    remaining: Math.max(0, threshold - guessCount),
+    value: guessCount >= threshold && revealed.includes(label) ? value() : null,
+  }));
+}
+
 export function compareUnits(guess, answer) {
   const compareList = (given, target) => {
     const overlap = given.filter((entry) => target.includes(entry)).length;
@@ -62,14 +122,19 @@ export function compareUnits(guess, answer) {
     return overlap ? 'partial' : 'miss';
   };
   const compareNumber = (given, target) => given === target ? 'match' : given < target ? 'up' : 'down';
-  return [
-    { key: 'name', label: 'Champion', value: guess.name, state: guess.id === answer.id ? 'match' : 'miss' },
-    { key: 'origins', label: 'Origin', value: guess.origins.join(', ') || 'None', state: compareList(guess.origins, answer.origins) },
-    { key: 'classes', label: 'Class', value: guess.classes.join(', ') || 'None', state: compareList(guess.classes, answer.classes) },
-    { key: 'role', label: 'Role', value: guess.role, state: guess.role === answer.role ? 'match' : 'miss' },
-    { key: 'range', label: 'Range', value: String(guess.range), state: compareNumber(guess.range, answer.range) },
-    { key: 'cost', label: 'Cost', value: String(guess.cost), state: compareNumber(guess.cost, answer.cost) },
-  ];
+  const facts = {
+    name: { value: guess.name, state: guess.id === answer.id ? 'match' : 'miss' },
+    origins: { value: guess.origins.join(', ') || 'None', state: compareList(guess.origins, answer.origins) },
+    classes: { value: guess.classes.join(', ') || 'None', state: compareList(guess.classes, answer.classes) },
+    role: { value: guess.role, state: guess.role === answer.role ? 'match' : 'miss' },
+    gender: {
+      value: guess.gender || '—',
+      state: !guess.gender || !answer.gender ? 'unknown' : guess.gender === answer.gender ? 'match' : 'miss',
+    },
+    range: { value: String(guess.range), state: compareNumber(guess.range, answer.range) },
+    cost: { value: String(guess.cost), state: compareNumber(guess.cost, answer.cost) },
+  };
+  return CLASSIC_COLUMNS.map((column) => ({ ...column, ...facts[column.key] }));
 }
 
 export function findOptions(options, guesses, query) {
@@ -78,10 +143,7 @@ export function findOptions(options, guesses, query) {
     .sort((a, b) => Number(normalize(b.name).startsWith(needle)) - Number(normalize(a.name).startsWith(needle)) || a.name.localeCompare(b.name));
 }
 
-export function puzzleState(guesses, answerId) {
-  if (guesses.includes(answerId)) return 'won';
-  return guesses.length >= MAX_GUESSES ? 'lost' : 'playing';
-}
+export const isSolved = (guesses, answerId) => guesses.includes(answerId);
 
 export function cleanGuesses(input, puzzle) {
   if (!Array.isArray(input)) return [];
@@ -90,19 +152,18 @@ export function cleanGuesses(input, puzzle) {
   for (const id of input) {
     if (!known.has(id) || guesses.includes(id)) continue;
     guesses.push(id);
-    if (puzzleState(guesses, puzzle.answer.id) !== 'playing') break;
+    if (id === puzzle.answer.id) break;
   }
   return guesses;
 }
 
 export function shareResult(set, puzzle, guesses) {
-  const state = puzzleState(guesses, puzzle.answer.id);
-  const tiles = { match: '🟩', partial: '🟨', miss: '⬛', up: '⬆️', down: '⬇️' };
+  const tiles = { match: '🟩', partial: '🟨', miss: '⬛', up: '⬆️', down: '⬇️', unknown: '⬜' };
   const rows = guesses.map((id) => {
     const guess = puzzle.options.find((option) => option.id === id);
     return puzzle.mode === 'classic'
       ? compareUnits(guess, puzzle.answer).map((cell) => tiles[cell.state]).join('')
       : tiles[id === puzzle.answer.id ? 'match' : 'miss'];
   });
-  return `tftdle · Set ${set.id} · ${MODES[puzzle.mode].name} #${puzzle.number}\n${state === 'won' ? guesses.length : 'X'}/${MAX_GUESSES}\n${rows.join(puzzle.mode === 'classic' ? '\n' : '')}`;
+  return `tftdle · Set ${set.id} · ${MODES[puzzle.mode].name} #${puzzle.number}\n${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}\n${rows.join(puzzle.mode === 'classic' ? '\n' : '')}`;
 }

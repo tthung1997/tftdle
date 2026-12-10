@@ -1,6 +1,6 @@
 # tftdle
 
-A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), or Augment (effect clues). Each mode resets at midnight UTC. Scores stay in your browser.
+A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), or Augment (effect clues). Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ With Node.js 20 or newer, run `npm start` and open http://127.0.0.1:4173/tftdle/
 
 1. Push this folder to a GitHub repository on `main`.
 2. In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, then `main` and `/docs`, and save.
-3. Open the GitHub Pages URL shown in Settings. The app works under a repository path; all assets and pack URLs are relative.
+3. Open the GitHub Pages URL shown in Settings. The app works under a repository path: local assets and packs use relative URLs, while portraits load directly from Riot's CDN.
 
 Before making the site public, review [Riot’s developer policies](https://developer.riotgames.com/policies/general) and register the project as required.
 
@@ -20,15 +20,23 @@ Create a JSON data pack in the same format as `docs/data/19.json`, then run `npm
 
 | Field | Contents |
 | --- | --- |
-| `id`, `name`, `patch`, `start` | Set ID as a string, display name, patch, and UTC release date (`YYYY-MM-DD`). Use a new ID, such as `19-2`, for a second snapshot of the same set. |
+| `id`, `name`, `patch`, `start` | Set ID as a string, display name, patch, and first puzzle date in Pacific time (`YYYY-MM-DD`). Use a new ID, such as `19-2`, for a second snapshot of the same set. |
 | `sources` | Named HTTPS links for the patch data and loadout source. |
-| `units` | ID, unique display name, `cost` in gold, `range` in hexes, `role`, `origins`, `classes`, and `ability.name`. Add `ability.clue` and a unique three-name `items` loadout to units that should appear as Ability and Item answers. |
-| `augments` | ID, unique display name, and an optional original `clue` for the answer pool. |
+| `dataDragonVersion` | Optional pinned Data Dragon build, such as `16.24.1`. Required for champion portraits, item icons, or augment images. |
+| `itemIcons` | Optional map from ranked item display names to `{ "group": "...", "icon": "....png" }`. Use `image.group` and `image.full` from the pinned TFT item feed; requires `dataDragonVersion`. |
+| `units` | ID, unique display name, `cost` in gold, `range` in hexes, `role`, `origins`, `classes`, and `ability.name`. Optional `gender` (`Female`, `Male`, or `Nonbinary`) adds a Classic clue. Omit it when character lore does not establish a label; the comparison then stays neutral. Add `ability.clue` and a unique three-name `items` loadout to units that should appear as Ability and Item answers. An optional `portrait` object takes `group` and `icon` from that unit's `image.group` and `image.icon` in the pinned TFT champion feed, matched by ID. |
+| `augments` | ID, unique display name, and an optional original `clue` for the answer pool. Optional `image` takes `group` and `icon` from `image.group` and `image.full` in the pinned TFT augment feed. |
 
 Keep published packs immutable so yesterday’s score can still be interpreted. Classic draws from the full unit roster, Trait from groups with at least three members, and the other modes from units and augments with authored hints or pinned loadouts. Both the command and test suite validate pack completeness.
 
 ## Data and artwork
 
-Riot Data Dragon supplies roster IDs, names and costs and the augment catalog. DataTFT supplies unit roles, traits, ranges, ability facts and the fixed December 2026 item-ranking snapshot. The published clues use original wording. The site uses original record-sleeve artwork and monograms instead of redistributing Riot or DataTFT images. Item clues are historical associations, not live recommendations.
+[Riot Data Dragon's TFT champion feed for build 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-champion.json) supplies Set 19 roster IDs, names, costs, and portrait metadata. Data Dragon also supplies the augment catalog and [TFT item icon metadata](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-item.json). Portraits and item icons load directly from Riot's CDN and aren't bundled with the app. Board art has no visible caption unless the image is unavailable; names remain available to screen readers. The stage artwork is original.
+
+Ability unlocks Class after three guesses and Origin after five. Item unlocks Origin after one and Ability name after three; Trait unlocks gold cost after three. Clues only reveal when selected. Augment is an effect-only puzzle; [Data Dragon augment icons](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-augments.json) appear in suggestions, submitted guesses, and the solve, not in the prompt.
+
+DataTFT supplies unit roles, traits, ranges, ability facts, and the fixed December 2026 item-ranking snapshot. The published clues use original wording. Item clues are historical associations, not live recommendations.
+
+Set 19's Classic gender clues are curated from fictional character lore and biographies, not Riot's Data Dragon feed. Baron Nashor has no assigned label because the lore does not establish one.
 
 This fan project isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

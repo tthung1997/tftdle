@@ -1,7 +1,9 @@
 # tftdle design
 
-The dark sleeve and lavender scorecard borrow their contrast from a record jacket and its printed insert. Prismatic Tour's music theme is carried by the original vinyl illustration and five-track navigation, not by borrowed game art.
+The five modes share a compact cobalt header, one search control, and one play surface. Icons replace auxiliary control labels; mode names and playable clues stay visible. Move explanations and the color key into How to play.
 
-- Midnight purple is the page background; lavender is for secondary copy and borders; acid lime marks the current track, countdown, and unlocked hints. The play surface uses light paper with dark ink.
-- Color is never the only answer signal. Every comparison tile has a mark and accessible text, and numeric tiles indicate the direction of the answer.
-- On narrow screens the tracks keep their labels, the illustration recedes behind the title, and the guide follows the guess board rather than crowding it.
+- Navy surrounds cobalt and slate-blue surfaces. Gold marks the primary action, current mode icon, countdown, and revealed clues. The interface uses a system sans with tabular countdown and guess counts.
+- Green means exact, amber means partial, red means incorrect, and slate means not compared. Only Range and Cost show big directional arrows, and only when they differ. Screen reader labels and high-contrast border styles preserve the feedback without the use of color.
+- Center captionless champion portraits and item icons on the boards. Outside Classic, give each guess its own row with larger centered art above its name. Let Trait lineups fill the clue panel on desktop and wrap on narrow screens. Use seven equal-width, labeled Classic columns at every viewport, with no horizontal scrolling. Honor screen safe areas.
+- Unlock clues at their guess thresholds but reveal them only on request. Show augment art in suggestions, guesses, and results, never alongside the unanswered effect clue.
+- Give a solve its own panel: framed answer art, the guess count, time to reset, and actions to continue or share. Outside Classic, show the correct guess there rather than repeating it below.

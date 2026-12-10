@@ -3,10 +3,15 @@
   "name": "Prismatic Tour",
   "patch": "19.1",
   "start": "2026-12-02",
+  "dataDragonVersion": "16.24.1",
   "sources": [
     {
-      "name": "Riot Data Dragon",
+      "name": "Riot Data Dragon (roster, champion portraits, and item and augment icons)",
       "url": "https://developer.riotgames.com/docs/tft#data-dragon"
+    },
+    {
+      "name": "League of Legends Wiki Universe (Classic gender clues)",
+      "url": "https://wiki.leagueoflegends.com/en-us/Universe"
     },
     {
       "name": "DataTFT Set 19 database",
@@ -17,9 +22,45 @@
       "url": "https://www.datatft.com/best-in-slot?view=hero&sort=rating&cost=all&heroType=all&equip=common"
     }
   ],
+  "itemIcons": {
+    "Adaptive Helm": { "group": "tft-item", "icon": "DA_AdaptiveHelm.png" },
+    "Archangel's Staff": { "group": "tft-item", "icon": "DA_ArchangelsStaff.png" },
+    "Bloodthirster": { "group": "tft-item", "icon": "DA_Bloodthirster.png" },
+    "Blue Buff": { "group": "tft-item", "icon": "DA_BlueBuff.png" },
+    "Crownguard": { "group": "tft-item", "icon": "DA_Crownguard.png" },
+    "Deathblade": { "group": "tft-item", "icon": "DA_Deathblade.png" },
+    "Edge of Night": { "group": "tft-item", "icon": "DA_EdgeOfNight.png" },
+    "Evenshroud": { "group": "tft-item", "icon": "DA_Evenshroud.png" },
+    "Gargoyle Stoneplate": { "group": "tft-item", "icon": "DA_GargoyleStoneplate.png" },
+    "Giant Slayer": { "group": "tft-item", "icon": "DA_GiantSlayer.png" },
+    "Guinsoo's Rageblade": { "group": "tft-item", "icon": "DA_GuinsoosRageblade.png" },
+    "Hand of Justice": { "group": "tft-item", "icon": "DA_HandOfJustice.png" },
+    "Hextech Gunblade": { "group": "tft-item", "icon": "DA_HextechGunblade.png" },
+    "Infinity Edge": { "group": "tft-item", "icon": "DA_InfinityEdge.png" },
+    "Ionic Spark": { "group": "tft-item", "icon": "DA_IonicSpark.png" },
+    "Jeweled Gauntlet": { "group": "tft-item", "icon": "DA_JeweledGauntlet.png" },
+    "Kraken's Fury": { "group": "tft-item", "icon": "DA_KrakensFury.png" },
+    "Last Whisper": { "group": "tft-item", "icon": "DA_LastWhisper.png" },
+    "Morellonomicon": { "group": "tft-item", "icon": "DA_Morellonomicon.png" },
+    "Nashor's Tooth": { "group": "tft-item", "icon": "DA_NashorsTooth.png" },
+    "Protector's Vow": { "group": "tft-item", "icon": "DA_ProtectorsVow.png" },
+    "Rabadon's Deathcap": { "group": "tft-item", "icon": "DA_RabadonsDeathcap.png" },
+    "Red Buff": { "group": "tft-item", "icon": "DA_RedBuff.png" },
+    "Spear of Shojin": { "group": "tft-item", "icon": "DA_SpearOfShojin.png" },
+    "Spirit Visage": { "group": "tft-item", "icon": "DA_SpiritVisage.png" },
+    "Sterak's Gage": { "group": "tft-item", "icon": "DA_SteraksGage.png" },
+    "Striker's Flail": { "group": "tft-item", "icon": "DA_StrikersFlail.png" },
+    "Sunfire Cape": { "group": "tft-item", "icon": "DA_SunfireCape.png" },
+    "Thief's Gloves": { "group": "tft-item", "icon": "DA_ThiefsGloves.png" },
+    "Titan's Resolve": { "group": "tft-item", "icon": "DA_TitansResolve.png" },
+    "Void Staff": { "group": "tft-item", "icon": "DA_VoidStaff.png" },
+    "Warmog's Armor": { "group": "tft-item", "icon": "DA_WarmogsArmor.png" }
+  },
   "units": [
     {
       "id": "DA_19_Ahri",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_19_Ahri.png" },
       "name": "Ahri",
       "cost": 4,
       "range": 4,
@@ -37,6 +78,8 @@
     },
     {
       "id": "DA_AkaliKDA19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_AkaliKDA19.png" },
       "name": "Akali (K/DA)",
       "cost": 5,
       "range": 1,
@@ -52,6 +95,8 @@
     },
     {
       "id": "DA_Akali_TrueDamage19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Akali_TrueDamage19.png" },
       "name": "Akali (True Damage)",
       "cost": 5,
       "range": 1,
@@ -68,6 +113,8 @@
     },
     {
       "id": "DA_Alistar19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Alistar19.png" },
       "name": "Alistar",
       "cost": 4,
       "range": 1,
@@ -82,6 +129,8 @@
     },
     {
       "id": "DA_Alune19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Alune19.png" },
       "name": "Alune",
       "cost": 4,
       "range": 4,
@@ -99,6 +148,8 @@
     },
     {
       "id": "DA_Amumu19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Amumu19.png" },
       "name": "Amumu",
       "cost": 3,
       "range": 1,
@@ -113,6 +164,8 @@
     },
     {
       "id": "DA_Annie19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Annie19.png" },
       "name": "Annie",
       "cost": 2,
       "range": 1,
@@ -135,6 +188,8 @@
     },
     {
       "id": "DA_Aphelios19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Aphelios19.png" },
       "name": "Aphelios",
       "cost": 5,
       "range": 5,
@@ -155,6 +210,8 @@
     },
     {
       "id": "DA_Ashe19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Ashe19.png" },
       "name": "Ashe",
       "cost": 2,
       "range": 5,
@@ -177,6 +234,8 @@
     },
     {
       "id": "DA_Aurora19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Aurora19.png" },
       "name": "Aurora",
       "cost": 4,
       "range": 4,
@@ -198,6 +257,8 @@
     },
     {
       "id": "DA_Bard19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Bard19.png" },
       "name": "Bard",
       "cost": 3,
       "range": 4,
@@ -220,6 +281,7 @@
     },
     {
       "id": "DA_BaronNashor19",
+      "portrait": { "group": "tft-champion", "icon": "DA_BaronNashor19.png" },
       "name": "Baron Nashor",
       "cost": 7,
       "range": 2,
@@ -235,6 +297,8 @@
     },
     {
       "id": "DA_Braum19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Braum19.png" },
       "name": "Braum",
       "cost": 3,
       "range": 1,
@@ -251,6 +315,8 @@
     },
     {
       "id": "DA_Briar19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Briar19.png" },
       "name": "Briar",
       "cost": 3,
       "range": 1,
@@ -272,6 +338,8 @@
     },
     {
       "id": "DA_Camille19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Camille19.png" },
       "name": "Camille",
       "cost": 2,
       "range": 1,
@@ -288,6 +356,8 @@
     },
     {
       "id": "DA_DrMundo19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_DrMundo19.png" },
       "name": "Dr. Mundo",
       "cost": 5,
       "range": 1,
@@ -305,6 +375,8 @@
     },
     {
       "id": "DA_Draven19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Draven19.png" },
       "name": "Draven",
       "cost": 3,
       "range": 4,
@@ -321,6 +393,8 @@
     },
     {
       "id": "DA_Ekko19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Ekko19.png" },
       "name": "Ekko",
       "cost": 3,
       "range": 1,
@@ -344,6 +418,8 @@
     },
     {
       "id": "DA_Elise19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Elise19.png" },
       "name": "Elise",
       "cost": 1,
       "range": 1,
@@ -366,6 +442,8 @@
     },
     {
       "id": "DA_Evelynn19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Evelynn19.png" },
       "name": "Evelynn",
       "cost": 3,
       "range": 1,
@@ -387,6 +465,8 @@
     },
     {
       "id": "DA_Ezreal19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Ezreal19.png" },
       "name": "Ezreal",
       "cost": 2,
       "range": 4,
@@ -403,6 +483,8 @@
     },
     {
       "id": "DA_Galio19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Galio19.png" },
       "name": "Galio",
       "cost": 3,
       "range": 1,
@@ -424,6 +506,8 @@
     },
     {
       "id": "DA_Garen19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Garen19.png" },
       "name": "Garen",
       "cost": 4,
       "range": 1,
@@ -445,6 +529,8 @@
     },
     {
       "id": "DA_Gnar19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Gnar19.png" },
       "name": "Gnar",
       "cost": 1,
       "range": 4,
@@ -462,6 +548,8 @@
     },
     {
       "id": "DA_Gragas19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Gragas19.png" },
       "name": "Gragas",
       "cost": 2,
       "range": 1,
@@ -483,6 +571,8 @@
     },
     {
       "id": "DA_Graves19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Graves19.png" },
       "name": "Graves",
       "cost": 4,
       "range": 2,
@@ -504,6 +594,8 @@
     },
     {
       "id": "DA_Gwen19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Gwen19.png" },
       "name": "Gwen",
       "cost": 5,
       "range": 2,
@@ -525,6 +617,8 @@
     },
     {
       "id": "DA_Illaoi19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Illaoi19.png" },
       "name": "Illaoi",
       "cost": 2,
       "range": 1,
@@ -546,6 +640,8 @@
     },
     {
       "id": "DA_Janna19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Janna19.png" },
       "name": "Janna",
       "cost": 5,
       "range": 4,
@@ -568,6 +664,8 @@
     },
     {
       "id": "DA_Jax19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Jax19.png" },
       "name": "Jax",
       "cost": 2,
       "range": 1,
@@ -590,6 +688,8 @@
     },
     {
       "id": "DA_Jhin19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Jhin19.png" },
       "name": "Jhin",
       "cost": 4,
       "range": 5,
@@ -607,6 +707,8 @@
     },
     {
       "id": "DA_Jinx19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Jinx19.png" },
       "name": "Jinx",
       "cost": 4,
       "range": 4,
@@ -624,6 +726,8 @@
     },
     {
       "id": "DA_KSante19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_KSante19.png" },
       "name": "K'Sante",
       "cost": 3,
       "range": 1,
@@ -640,6 +744,8 @@
     },
     {
       "id": "DA_Kaisa19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Kaisa19.png" },
       "name": "Kai'Sa",
       "cost": 3,
       "range": 5,
@@ -656,6 +762,8 @@
     },
     {
       "id": "DA_Karthus19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Karthus19.png" },
       "name": "Karthus",
       "cost": 2,
       "range": 4,
@@ -672,6 +780,8 @@
     },
     {
       "id": "DA_Katarina19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Katarina19.png" },
       "name": "Katarina",
       "cost": 1,
       "range": 1,
@@ -689,6 +799,8 @@
     },
     {
       "id": "DA_Kayle19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Kayle19.png" },
       "name": "Kayle",
       "cost": 4,
       "range": 4,
@@ -711,6 +823,8 @@
     },
     {
       "id": "DA_Kayn19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Kayn19.png" },
       "name": "Kayn",
       "cost": 1,
       "range": 1,
@@ -728,6 +842,8 @@
     },
     {
       "id": "DA_Kennen19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Kennen19.png" },
       "name": "Kennen",
       "cost": 1,
       "range": 1,
@@ -750,6 +866,8 @@
     },
     {
       "id": "DA_Kobuko19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Kobuko19.png" },
       "name": "Kobuko",
       "cost": 1,
       "range": 1,
@@ -767,6 +885,8 @@
     },
     {
       "id": "DA_LeeSin19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_LeeSin19.png" },
       "name": "Lee Sin",
       "cost": 5,
       "range": 1,
@@ -781,6 +901,8 @@
     },
     {
       "id": "DA_Leona19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Leona19.png" },
       "name": "Leona",
       "cost": 4,
       "range": 1,
@@ -803,6 +925,8 @@
     },
     {
       "id": "DA_Lillia19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Lillia19.png" },
       "name": "Lillia",
       "cost": 1,
       "range": 1,
@@ -825,6 +949,8 @@
     },
     {
       "id": "DA_Locke19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Locke19.png" },
       "name": "Locke",
       "cost": 4,
       "range": 1,
@@ -841,6 +967,8 @@
     },
     {
       "id": "DA_Lucian19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Lucian19.png" },
       "name": "Lucian",
       "cost": 2,
       "range": 4,
@@ -858,6 +986,8 @@
     },
     {
       "id": "DA_Lulu19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Lulu19.png" },
       "name": "Lulu",
       "cost": 2,
       "range": 4,
@@ -879,6 +1009,8 @@
     },
     {
       "id": "DA_Lux19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Lux19.png" },
       "name": "Lux",
       "cost": 2,
       "range": 4,
@@ -896,6 +1028,8 @@
     },
     {
       "id": "DA_Malzahar19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Malzahar19.png" },
       "name": "Malzahar",
       "cost": 3,
       "range": 4,
@@ -917,6 +1051,8 @@
     },
     {
       "id": "DA_Mel19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Mel19.png" },
       "name": "Mel",
       "cost": 4,
       "range": 4,
@@ -933,6 +1069,8 @@
     },
     {
       "id": "DA_MissFortune19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_MissFortune19.png" },
       "name": "Miss Fortune",
       "cost": 5,
       "range": 4,
@@ -950,6 +1088,8 @@
     },
     {
       "id": "DA_Mordekaiser19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Mordekaiser19.png" },
       "name": "Mordekaiser",
       "cost": 5,
       "range": 1,
@@ -969,6 +1109,8 @@
     },
     {
       "id": "DA_Nasus19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Nasus19.png" },
       "name": "Nasus",
       "cost": 2,
       "range": 1,
@@ -985,6 +1127,8 @@
     },
     {
       "id": "DA_Neeko19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Neeko19.png" },
       "name": "Neeko",
       "cost": 1,
       "range": 4,
@@ -1003,6 +1147,8 @@
     },
     {
       "id": "DA_Nidalee19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Nidalee19.png" },
       "name": "Nidalee",
       "cost": 5,
       "range": 5,
@@ -1019,6 +1165,8 @@
     },
     {
       "id": "DA_Nunu19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Nunu19.png" },
       "name": "Nunu & Willump",
       "cost": 5,
       "range": 1,
@@ -1040,6 +1188,8 @@
     },
     {
       "id": "DA_Olaf19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Olaf19.png" },
       "name": "Olaf",
       "cost": 1,
       "range": 1,
@@ -1063,6 +1213,8 @@
     },
     {
       "id": "DA_Pyke19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Pyke19.png" },
       "name": "Pyke",
       "cost": 5,
       "range": 1,
@@ -1084,6 +1236,8 @@
     },
     {
       "id": "DA_Qiyana19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Qiyana19.png" },
       "name": "Qiyana",
       "cost": 2,
       "range": 1,
@@ -1105,6 +1259,8 @@
     },
     {
       "id": "DA_Rakan19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Rakan19.png" },
       "name": "Rakan",
       "cost": 7,
       "range": 2,
@@ -1121,6 +1277,8 @@
     },
     {
       "id": "DA_Rell19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Rell19.png" },
       "name": "Rell",
       "cost": 5,
       "range": 1,
@@ -1137,6 +1295,8 @@
     },
     {
       "id": "DA_RenataGlasc19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_RenataGlasc19.png" },
       "name": "Renata Glasc",
       "cost": 2,
       "range": 4,
@@ -1158,6 +1318,8 @@
     },
     {
       "id": "DA_Renekton19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Renekton19.png" },
       "name": "Renekton",
       "cost": 2,
       "range": 1,
@@ -1174,6 +1336,8 @@
     },
     {
       "id": "DA_Samira19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Samira19.png" },
       "name": "Samira",
       "cost": 2,
       "range": 4,
@@ -1196,6 +1360,8 @@
     },
     {
       "id": "DA_Senna19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Senna19.png" },
       "name": "Senna",
       "cost": 3,
       "range": 4,
@@ -1212,6 +1378,8 @@
     },
     {
       "id": "DA_Seraphine19_Indie",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Seraphine19_Indie.png" },
       "name": "Seraphine",
       "cost": 2,
       "range": 4,
@@ -1231,6 +1399,8 @@
     },
     {
       "id": "DA_Sett19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Sett19.png" },
       "name": "Sett",
       "cost": 1,
       "range": 1,
@@ -1253,6 +1423,8 @@
     },
     {
       "id": "DA_Shyvana19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Shyvana19.png" },
       "name": "Shyvana",
       "cost": 4,
       "range": 1,
@@ -1269,6 +1441,8 @@
     },
     {
       "id": "DA_Smeech19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Smeech19.png" },
       "name": "Smeech",
       "cost": 7,
       "range": 1,
@@ -1285,6 +1459,8 @@
     },
     {
       "id": "DA_Sona19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Sona19.png" },
       "name": "Sona",
       "cost": 7,
       "range": 5,
@@ -1307,6 +1483,8 @@
     },
     {
       "id": "DA_Swain19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Swain19.png" },
       "name": "Swain",
       "cost": 3,
       "range": 1,
@@ -1329,6 +1507,8 @@
     },
     {
       "id": "DA_Syndra19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Syndra19.png" },
       "name": "Syndra",
       "cost": 3,
       "range": 4,
@@ -1345,6 +1525,8 @@
     },
     {
       "id": "DA_Taliyah19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Taliyah19.png" },
       "name": "Taliyah",
       "cost": 5,
       "range": 4,
@@ -1362,6 +1544,8 @@
     },
     {
       "id": "DA_Taric19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Taric19.png" },
       "name": "Taric",
       "cost": 1,
       "range": 1,
@@ -1379,6 +1563,8 @@
     },
     {
       "id": "DA_Teemo19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Teemo19.png" },
       "name": "Teemo",
       "cost": 5,
       "range": 4,
@@ -1394,6 +1580,8 @@
     },
     {
       "id": "DA_Thresh19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Thresh19.png" },
       "name": "Thresh",
       "cost": 4,
       "range": 1,
@@ -1411,6 +1599,8 @@
     },
     {
       "id": "DA_Tibbers19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Tibbers19.png" },
       "name": "Tibbers",
       "cost": 3,
       "range": 1,
@@ -1432,6 +1622,8 @@
     },
     {
       "id": "DA_Tristana19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Tristana19.png" },
       "name": "Tristana",
       "cost": 2,
       "range": 4,
@@ -1448,6 +1640,8 @@
     },
     {
       "id": "DA_TwistedFate19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_TwistedFate19.png" },
       "name": "Twisted Fate",
       "cost": 5,
       "range": 4,
@@ -1464,6 +1658,8 @@
     },
     {
       "id": "DA_Varus19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Varus19.png" },
       "name": "Varus",
       "cost": 1,
       "range": 4,
@@ -1481,6 +1677,8 @@
     },
     {
       "id": "DA_Vayne19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Vayne19.png" },
       "name": "Vayne",
       "cost": 4,
       "range": 5,
@@ -1498,6 +1696,8 @@
     },
     {
       "id": "DA_Vi19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Vi19.png" },
       "name": "Vi",
       "cost": 5,
       "range": 1,
@@ -1515,6 +1715,8 @@
     },
     {
       "id": "DA_Viego19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Viego19.png" },
       "name": "Viego",
       "cost": 3,
       "range": 1,
@@ -1537,6 +1739,8 @@
     },
     {
       "id": "DA_Vladimir19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Vladimir19.png" },
       "name": "Vladimir",
       "cost": 5,
       "range": 2,
@@ -1558,6 +1762,8 @@
     },
     {
       "id": "DA_Wukong19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Wukong19.png" },
       "name": "Wukong",
       "cost": 4,
       "range": 1,
@@ -1572,6 +1778,8 @@
     },
     {
       "id": "DA_Xayah19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Xayah19.png" },
       "name": "Xayah",
       "cost": 4,
       "range": 4,
@@ -1593,6 +1801,8 @@
     },
     {
       "id": "DA_Yasuo19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Yasuo19.png" },
       "name": "Yasuo",
       "cost": 4,
       "range": 1,
@@ -1614,6 +1824,8 @@
     },
     {
       "id": "DA_Yone19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Yone19.png" },
       "name": "Yone",
       "cost": 4,
       "range": 1,
@@ -1630,6 +1842,8 @@
     },
     {
       "id": "DA_Yorick19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Yorick19.png" },
       "name": "Yorick",
       "cost": 4,
       "range": 1,
@@ -1647,6 +1861,8 @@
     },
     {
       "id": "DA_Yunara19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Yunara19.png" },
       "name": "Yunara",
       "cost": 1,
       "range": 4,
@@ -1664,6 +1880,8 @@
     },
     {
       "id": "DA_Yuumi19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Yuumi19.png" },
       "name": "Yuumi",
       "cost": 4,
       "range": 4,
@@ -1680,6 +1898,8 @@
     },
     {
       "id": "DA_Zac19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Zac19.png" },
       "name": "Zac",
       "cost": 4,
       "range": 1,
@@ -1696,6 +1916,8 @@
     },
     {
       "id": "DA_Zeri19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Zeri19.png" },
       "name": "Zeri",
       "cost": 5,
       "range": 4,
@@ -1712,6 +1934,8 @@
     },
     {
       "id": "DA_Ziggs19",
+      "gender": "Male",
+      "portrait": { "group": "tft-champion", "icon": "DA_Ziggs19.png" },
       "name": "Ziggs",
       "cost": 1,
       "range": 4,
@@ -1735,6 +1959,8 @@
     },
     {
       "id": "DA_Zoe19",
+      "gender": "Female",
+      "portrait": { "group": "tft-champion", "icon": "DA_Zoe19.png" },
       "name": "Zoe",
       "cost": 1,
       "range": 4,
@@ -1754,1407 +1980,1749 @@
   "augments": [
     {
       "id": "DA_ThreeFourTime",
+      "image": { "group": "tft-augment", "icon": "DA_ThreeFourTime.png" },
       "name": "3/4 Time"
     },
     {
       "id": "DA_FourFourTime",
+      "image": { "group": "tft-augment", "icon": "DA_FourFourTime.png" },
       "name": "4/4 Time"
     },
     {
       "id": "DA_AdvancedLoan",
+      "image": { "group": "tft-augment", "icon": "DA_AdvancedLoan.png" },
       "name": "Advanced Loan",
       "clue": "Take 24 gold now at the price of dropping your next augment choice by one tier."
     },
     {
       "id": "DA_AdvancedLoanPlus",
+      "image": { "group": "tft-augment", "icon": "DA_AdvancedLoanPlus.png" },
       "name": "Advanced Loan+",
       "clue": "Take 33 gold now at the price of dropping your next augment choice by one tier."
     },
     {
       "id": "DA_19_AimHigh",
+      "image": { "group": "tft-augment", "icon": "DA_19_AimHigh.png" },
       "name": "Aim High",
       "clue": "Your first two purchases of different unlockable five-costs each come with an item recommended for that champion."
     },
     {
       "id": "DA_AllThatShimmers",
+      "image": { "group": "tft-augment", "icon": "DA_AllThatShimmers.png" },
       "name": "All That Shimmers",
       "clue": "Select a gold-producing Artifact and get a tool to take equipped items off a unit."
     },
     {
       "id": "DA_AllThatShimmers+",
+      "image": { "group": "tft-augment", "icon": "DA_AllThatShimmers+.png" },
       "name": "All That Shimmers+",
       "clue": "Select a gold-producing Artifact and receive both a Magnetic Remover and four gold."
     },
     {
       "id": "DA_ArcaneViktory",
+      "image": { "group": "tft-augment", "icon": "DA_ArcaneViktory.png" },
       "name": "Arcane Viktor-y"
     },
     {
       "id": "DA_19_ArcanistCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_ArcanistCirclet.png" },
       "name": "Arcanist Circlet",
       "clue": "The three rewards are Swain, a Tear of the Goddess and an Emblem for Arcanist."
     },
     {
       "id": "DA_19_ArcanistCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_ArcanistCrown.png" },
       "name": "Arcanist Crown",
       "clue": "Pair Swain and an Arcanist Emblem with a completed Jeweled Gauntlet."
     },
     {
       "id": "DA_ArmedAndGenerous",
+      "image": { "group": "tft-augment", "icon": "DA_ArmedAndGenerous.png" },
       "name": "Armed and Generous",
       "clue": "Get a Hextech Gunblade. Its ally healing can reach a second ally for three quarters of the usual amount."
     },
     {
       "id": "DA_ArmorStand",
+      "image": { "group": "tft-augment", "icon": "DA_ArmorStand.png" },
       "name": "Armor Stand",
       "clue": "A training dummy joins with Thief’s Gloves, but its rolls are always tank items."
     },
     {
       "id": "DA_Ascension",
+      "image": { "group": "tft-augment", "icon": "DA_Ascension.png" },
       "name": "Ascension",
       "clue": "Your team’s damage amplification jumps by 35% after the fight has lasted twelve seconds."
     },
     {
       "id": "DA_AugmentedPower",
+      "image": { "group": "tft-augment", "icon": "DA_AugmentedPower.png" },
       "name": "Augmented Power"
     },
     {
       "id": "DA_Olaf19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Olaf19_HeroAugment.png" },
       "name": "Axe Crescendo",
       "clue": "You get an Olaf. Your strongest copy switches to a ranged marksman whose single-target spell grows stronger each time he casts."
     },
     {
       "id": "DA_BacklineBlueprint",
+      "image": { "group": "tft-augment", "icon": "DA_BacklineBlueprint.png" },
       "name": "Backline Blueprint"
     },
     {
       "id": "DA_BackupBows",
+      "image": { "group": "tft-augment", "icon": "DA_BackupBows.png" },
       "name": "Backup Bows"
     },
     {
       "id": "DA_BandOfThieves",
+      "image": { "group": "tft-augment", "icon": "DA_BandOfThieves.png" },
       "name": "Band of Thieves"
     },
     {
       "id": "DA_BandOfThievesII",
+      "image": { "group": "tft-augment", "icon": "DA_BandOfThievesII.png" },
       "name": "Band of Thieves II"
     },
     {
       "id": "DA_BandOfThievesIIPlus",
+      "image": { "group": "tft-augment", "icon": "DA_BandOfThievesIIPlus.png" },
       "name": "Band of Thieves II+"
     },
     {
       "id": "DA_BandOfThievesIIPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_BandOfThievesIIPlusPlus.png" },
       "name": "Band of Thieves II++"
     },
     {
       "id": "DA_BaronsLair",
+      "image": { "group": "tft-augment", "icon": "DA_BaronsLair.png" },
       "name": "Baron's Lair"
     },
     {
       "id": "DA_BattleOfTheBands",
+      "image": { "group": "tft-augment", "icon": "DA_BattleOfTheBands.png" },
       "name": "Battle of the Bands"
     },
     {
       "id": "DA_19_OceanSongCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_OceanSongCirclet.png" },
       "name": "Beach Pop Circlet"
     },
     {
       "id": "DA_19_OceanSongCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_OceanSongCrown.png" },
       "name": "Beach Pop Crown"
     },
     {
       "id": "DA_BeltOverflow",
+      "image": { "group": "tft-augment", "icon": "DA_BeltOverflow.png" },
       "name": "Belt Overflow"
     },
     {
       "id": "DA_BeltSmith1",
+      "image": { "group": "tft-augment", "icon": "DA_BeltSmith1.png" },
       "name": "Beltsmith"
     },
     {
       "id": "DA_BeltSmith2",
+      "image": { "group": "tft-augment", "icon": "DA_BeltSmith2.png" },
       "name": "Beltsmith II"
     },
     {
       "id": "DA_BigGrabBag",
+      "image": { "group": "tft-augment", "icon": "DA_BigGrabBag.png" },
       "name": "Big Grab Bag"
     },
     {
       "id": "DA_Augment19_Heartsteel_BigSolo",
+      "image": { "group": "tft-augment", "icon": "DA_Augment19_Heartsteel_BigSolo.png" },
       "name": "Big Solo",
       "clue": "The band bonuses on your Heartsteel Biases are increased by 150%. You also get Sett, Kayn and Ezreal."
     },
     {
       "id": "DA_BirthdayPresent",
+      "image": { "group": "tft-augment", "icon": "DA_BirthdayPresent.png" },
       "name": "Birthday Present"
     },
     {
       "id": "DA_BirthdayReunion",
+      "image": { "group": "tft-augment", "icon": "DA_BirthdayReunion.png" },
       "name": "Birthday Reunion"
     },
     {
       "id": "DA_Elise19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Elise19_HeroAugment.png" },
       "name": "Bite Marks"
     },
     {
       "id": "DA_VIPAccess",
+      "image": { "group": "tft-augment", "icon": "DA_VIPAccess.png" },
       "name": "Blind Box"
     },
     {
       "id": "DA_VIPAccessII",
+      "image": { "group": "tft-augment", "icon": "DA_VIPAccessII.png" },
       "name": "Blind Box II"
     },
     {
       "id": "DA_BodyguardTraining",
+      "image": { "group": "tft-augment", "icon": "DA_BodyguardTraining.png" },
       "name": "Bodyguard Training"
     },
     {
       "id": "DA_BonusGift",
+      "image": { "group": "tft-augment", "icon": "DA_BonusGift.png" },
       "name": "Bonus Gifts"
     },
     {
       "id": "DA_BonusGiftPlus",
+      "image": { "group": "tft-augment", "icon": "DA_BonusGiftPlus.png" },
       "name": "Bonus Gifts+"
     },
     {
       "id": "DA_BoosterBox",
+      "image": { "group": "tft-augment", "icon": "DA_BoosterBox.png" },
       "name": "Booster Box"
     },
     {
       "id": "DA_BoosterPack",
+      "image": { "group": "tft-augment", "icon": "DA_BoosterPack.png" },
       "name": "Booster Pack"
     },
     {
       "id": "DA_BoosterPackPlus",
+      "image": { "group": "tft-augment", "icon": "DA_BoosterPackPlus.png" },
       "name": "Booster Pack+"
     },
     {
       "id": "DA_BoosterPackPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_BoosterPackPlusPlus.png" },
       "name": "Booster Pack++"
     },
     {
       "id": "DA_BoxingLessons",
+      "image": { "group": "tft-augment", "icon": "DA_BoxingLessons.png" },
       "name": "Boxing Lessons"
     },
     {
       "id": "DA_BranchingOut",
+      "image": { "group": "tft-augment", "icon": "DA_BranchingOut.png" },
       "name": "Branching Out"
     },
     {
       "id": "DA_BranchingOutPlus",
+      "image": { "group": "tft-augment", "icon": "DA_BranchingOutPlus.png" },
       "name": "Branching Out+"
     },
     {
       "id": "DA_BuildABud",
+      "image": { "group": "tft-augment", "icon": "DA_BuildABud.png" },
       "name": "Build A Bud"
     },
     {
       "id": "DA_BundleOShrooms",
+      "image": { "group": "tft-augment", "icon": "DA_BundleOShrooms.png" },
       "name": "Bundle o' Shrooms II"
     },
     {
       "id": "DA_BuriedTreasuresIII",
+      "image": { "group": "tft-augment", "icon": "DA_BuriedTreasuresIII.png" },
       "name": "Buried Treasures III"
     },
     {
       "id": "DA_CalculatedLoss",
+      "image": { "group": "tft-augment", "icon": "DA_CalculatedLoss.png" },
       "name": "Calculated Loss"
     },
     {
       "id": "DA_CallToChaos",
+      "image": { "group": "tft-augment", "icon": "DA_CallToChaos.png" },
       "name": "Call To Chaos"
     },
     {
       "id": "DA_CalledShot",
+      "image": { "group": "tft-augment", "icon": "DA_CalledShot.png" },
       "name": "Called Shot"
     },
     {
       "id": "DA_CapitalGainsI",
+      "image": { "group": "tft-augment", "icon": "DA_CapitalGainsI.png" },
       "name": "Capital Gains"
     },
     {
       "id": "DA_CapitalGainsII",
+      "image": { "group": "tft-augment", "icon": "DA_CapitalGainsII.png" },
       "name": "Capital Gains II"
     },
     {
       "id": "DA_CaretakersAlly",
+      "image": { "group": "tft-augment", "icon": "DA_CaretakersAlly.png" },
       "name": "Caretaker's Ally"
     },
     {
       "id": "DA_CaretakersFavor",
+      "image": { "group": "tft-augment", "icon": "DA_CaretakersFavor.png" },
       "name": "Caretaker's Favor"
     },
     {
       "id": "DA_CarveAPath",
+      "image": { "group": "tft-augment", "icon": "DA_CarveAPath.png" },
       "name": "Carve a Path"
     },
     {
       "id": "DA_CasterApprentice",
+      "image": { "group": "tft-augment", "icon": "DA_CasterApprentice.png" },
       "name": "Caster Apprentice"
     },
     {
       "id": "DA_CelestialBlessingI",
+      "image": { "group": "tft-augment", "icon": "DA_CelestialBlessingI.png" },
       "name": "Celestial Blessing"
     },
     {
       "id": "DA_CelestialBlessingII",
+      "image": { "group": "tft-augment", "icon": "DA_CelestialBlessingII.png" },
       "name": "Celestial Blessing II"
     },
     {
       "id": "DA_CelestialBlessingIII",
+      "image": { "group": "tft-augment", "icon": "DA_CelestialBlessingIII.png" },
       "name": "Celestial Blessing III"
     },
     {
       "id": "DA_ChaliceOfPowerAugment",
+      "image": { "group": "tft-augment", "icon": "DA_ChaliceOfPowerAugment.png" },
       "name": "Chalice of Power"
     },
     {
       "id": "DA_ChampDelivery",
+      "image": { "group": "tft-augment", "icon": "DA_ChampDelivery.png" },
       "name": "Champ Delivery"
     },
     {
       "id": "DA_ChampDeliveryPlus",
+      "image": { "group": "tft-augment", "icon": "DA_ChampDeliveryPlus.png" },
       "name": "Champ Delivery+"
     },
     {
       "id": "DA_ChampDeliveryPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_ChampDeliveryPlusPlus.png" },
       "name": "Champ Delivery++"
     },
     {
       "id": "DA_ChampionAirdrop",
+      "image": { "group": "tft-augment", "icon": "DA_ChampionAirdrop.png" },
       "name": "Champion Airdrop"
     },
     {
       "id": "DA_CheatCode",
+      "image": { "group": "tft-augment", "icon": "DA_CheatCode.png" },
       "name": "Cheat Code"
     },
     {
       "id": "DA_CheatCodeGold",
+      "image": { "group": "tft-augment", "icon": "DA_CheatCodeGold.png" },
       "name": "Cheat Code II"
     },
     {
       "id": "DA_CheatCodePrismatic",
+      "image": { "group": "tft-augment", "icon": "DA_CheatCodePrismatic.png" },
       "name": "Cheat Code III"
     },
     {
       "id": "DA_19_ChoreographerCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_ChoreographerCirclet.png" },
       "name": "Choreographer Circlet",
       "clue": "Get Garen and the Emblem for his dance class alongside a Giant’s Belt."
     },
     {
       "id": "DA_19_ChoreographerCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_ChoreographerCrown.png" },
       "name": "Choreographer Crown",
       "clue": "Syndra, an Adaptive Helm and the Emblem for Choreographer come together."
     },
     {
       "id": "DA_19_VirtuososCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_VirtuososCirclet.png" },
       "name": "Classical Circlet"
     },
     {
       "id": "DA_19_VirtuososCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_VirtuososCrown.png" },
       "name": "Classical Crown"
     },
     {
       "id": "DA_ClearMind",
+      "image": { "group": "tft-augment", "icon": "DA_ClearMind.png" },
       "name": "Clear Mind"
     },
     {
       "id": "DA_Cloning",
+      "image": { "group": "tft-augment", "icon": "DA_Cloning.png" },
       "name": "Cloning"
     },
     {
       "id": "DA_ClutteredMind",
+      "image": { "group": "tft-augment", "icon": "DA_ClutteredMind.png" },
       "name": "Cluttered Mind"
     },
     {
       "id": "DA_CognitiveOverload",
+      "image": { "group": "tft-augment", "icon": "DA_CognitiveOverload.png" },
       "name": "Cognitive Overload"
     },
     {
       "id": "DA_ComebackStory",
+      "image": { "group": "tft-augment", "icon": "DA_ComebackStory.png" },
       "name": "Comeback Story"
     },
     {
       "id": "DA_CommerceCore",
+      "image": { "group": "tft-augment", "icon": "DA_CommerceCore.png" },
       "name": "Commerce Core"
     },
     {
       "id": "DA_ComponentQuest",
+      "image": { "group": "tft-augment", "icon": "DA_ComponentQuest.png" },
       "name": "Component Quest"
     },
     {
       "id": "DA_ConstructACompanion",
+      "image": { "group": "tft-augment", "icon": "DA_ConstructACompanion.png" },
       "name": "Construct a Companion"
     },
     {
       "id": "DA_CookingPot",
+      "image": { "group": "tft-augment", "icon": "DA_CookingPot.png" },
       "name": "Cooking Pot"
     },
     {
       "id": "DA_Corrosion",
+      "image": { "group": "tft-augment", "icon": "DA_Corrosion.png" },
       "name": "Corrosion"
     },
     {
       "id": "DA_CraftedCrafting",
+      "image": { "group": "tft-augment", "icon": "DA_CraftedCrafting.png" },
       "name": "Crafted Crafting"
     },
     {
       "id": "DA_CritQuintessence",
+      "image": { "group": "tft-augment", "icon": "DA_CritQuintessence.png" },
       "name": "Crit Rune+"
     },
     {
       "id": "DA_CryMeARiver",
+      "image": { "group": "tft-augment", "icon": "DA_CryMeARiver.png" },
       "name": "Cry Me A River"
     },
     {
       "id": "DA_CursedCrown",
+      "image": { "group": "tft-augment", "icon": "DA_CursedCrown.png" },
       "name": "Cursed Crown"
     },
     {
       "id": "DA_CyberneticImplants_Gold",
+      "image": { "group": "tft-augment", "icon": "DA_CyberneticImplants_Gold.png" },
       "name": "Cybernetic Implants"
     },
     {
       "id": "DA_CyberneticUplink_Gold",
+      "image": { "group": "tft-augment", "icon": "DA_CyberneticUplink_Gold.png" },
       "name": "Cybernetic Uplink"
     },
     {
       "id": "DA_Choreographer19_DanceParty",
+      "image": { "group": "tft-augment", "icon": "DA_Choreographer19_DanceParty.png" },
       "name": "Dance Party"
     },
     {
       "id": "DA_Lillia19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Lillia19_HeroAugment.png" },
       "name": "Dancin' n' Prancin'",
       "clue": "You get a Lillia. Your top copy dances around the board as a Magic Fighter, applying magic damage that stacks over time."
     },
     {
       "id": "DA_DeadlierBlades",
+      "image": { "group": "tft-augment", "icon": "DA_DeadlierBlades.png" },
       "name": "Deadlier Blades"
     },
     {
       "id": "DA_DeadlierCaps",
+      "image": { "group": "tft-augment", "icon": "DA_DeadlierCaps.png" },
       "name": "Deadlier Caps"
     },
     {
       "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+      "image": { "group": "tft-augment", "icon": "DA_Swiftstriker19_DeathByAThousandCuts.png" },
       "name": "Death by a Thousand Cuts"
     },
     {
       "id": "DA_DemonVision19_Deathbringer",
+      "image": { "group": "tft-augment", "icon": "DA_DemonVision19_Deathbringer.png" },
       "name": "Deathbringer"
     },
     {
       "id": "DA_Jazz19_DigOnThis",
+      "image": { "group": "tft-augment", "icon": "DA_Jazz19_DigOnThis.png" },
       "name": "Dig on This"
     },
     {
       "id": "DA_DoubleTrouble",
+      "image": { "group": "tft-augment", "icon": "DA_DoubleTrouble.png" },
       "name": "Double Trouble"
     },
     {
       "id": "DA_Dummify",
+      "image": { "group": "tft-augment", "icon": "DA_Dummify.png" },
       "name": "Dummify"
     },
     {
       "id": "DA_DuoQueue",
+      "image": { "group": "tft-augment", "icon": "DA_DuoQueue.png" },
       "name": "Duo Queue"
     },
     {
       "id": "DA_DuplicatorDeal",
+      "image": { "group": "tft-augment", "icon": "DA_DuplicatorDeal.png" },
       "name": "Duplicator Deal"
     },
     {
       "id": "DA_EarlyLearnings",
+      "image": { "group": "tft-augment", "icon": "DA_EarlyLearnings.png" },
       "name": "Early Learnings"
     },
     {
       "id": "DA_ElectrochargeI",
+      "image": { "group": "tft-augment", "icon": "DA_ElectrochargeI.png" },
       "name": "Electrocharge"
     },
     {
       "id": "DA_ElectrochargeII",
+      "image": { "group": "tft-augment", "icon": "DA_ElectrochargeII.png" },
       "name": "Electrocharge II"
     },
     {
       "id": "DA_EpicRolldown",
+      "image": { "group": "tft-augment", "icon": "DA_EpicRolldown.png" },
       "name": "Epic Rolldown"
     },
     {
       "id": "DA_Epoch",
+      "image": { "group": "tft-augment", "icon": "DA_Epoch.png" },
       "name": "Epoch"
     },
     {
       "id": "DA_EpochPlus",
+      "image": { "group": "tft-augment", "icon": "DA_EpochPlus.png" },
       "name": "Epoch+"
     },
     {
       "id": "DA_ThatsThatEspresso",
+      "image": { "group": "tft-augment", "icon": "DA_ThatsThatEspresso.png" },
       "name": "Espresso"
     },
     {
       "id": "DA_ExclusiveCustomization",
+      "image": { "group": "tft-augment", "icon": "DA_ExclusiveCustomization.png" },
       "name": "Exclusive Customization"
     },
     {
       "id": "DA_ExpectedUnexpectedness",
+      "image": { "group": "tft-augment", "icon": "DA_ExpectedUnexpectedness.png" },
       "name": "Expected Unexpectedness"
     },
     {
       "id": "DA_Expedition",
+      "image": { "group": "tft-augment", "icon": "DA_Expedition.png" },
       "name": "Expedition"
     },
     {
       "id": "DA_ExtraBuckles",
+      "image": { "group": "tft-augment", "icon": "DA_ExtraBuckles.png" },
       "name": "Extra Buckles",
       "clue": "Start with a health component. Taking a total of 75,000 damage earns two more copies of it."
     },
     {
       "id": "DA_FeelingLucky",
+      "image": { "group": "tft-augment", "icon": "DA_FeelingLucky.png" },
       "name": "Feeling Lucky+"
     },
     {
       "id": "DA_FighterApprentice",
+      "image": { "group": "tft-augment", "icon": "DA_FighterApprentice.png" },
       "name": "Fighter Apprentice"
     },
     {
       "id": "DA_FighterFlight",
+      "image": { "group": "tft-augment", "icon": "DA_FighterFlight.png" },
       "name": "Fighter Flight"
     },
     {
       "id": "DA_FighterFlightII",
+      "image": { "group": "tft-augment", "icon": "DA_FighterFlightII.png" },
       "name": "Fighter Flight II"
     },
     {
       "id": "DA_FindYourCenter",
+      "image": { "group": "tft-augment", "icon": "DA_FindYourCenter.png" },
       "name": "Find Your Center"
     },
     {
       "id": "DA_Flexible",
+      "image": { "group": "tft-augment", "icon": "DA_Flexible.png" },
       "name": "Flexible"
     },
     {
       "id": "DA_FlowingTears",
+      "image": { "group": "tft-augment", "icon": "DA_FlowingTears.png" },
       "name": "Flowing Tears",
       "clue": "Start with a mana component. Once your board has spent 7,000 mana, you get two additional copies."
     },
     {
       "id": "DA_FocusedFire",
+      "image": { "group": "tft-augment", "icon": "DA_FocusedFire.png" },
       "name": "Focused Fire"
     },
     {
       "id": "DA_IonicSpark19_ForeverBurningBrighter",
+      "image": { "group": "tft-augment", "icon": "DA_IonicSpark19_ForeverBurningBrighter.png" },
       "name": "Forever Burning Brighter"
     },
     {
       "id": "DA_ForgeAFriend",
+      "image": { "group": "tft-augment", "icon": "DA_ForgeAFriend.png" },
       "name": "Forge A Friend"
     },
     {
       "id": "DA_ForgedInStrength",
+      "image": { "group": "tft-augment", "icon": "DA_ForgedInStrength.png" },
       "name": "Forged In Strength"
     },
     {
       "id": "DA_18_FOURcing",
+      "image": { "group": "tft-augment", "icon": "DA_18_FOURcing.png" },
       "name": "FOURcing",
       "clue": "A random four-cost joins your bench. For every item you equip on that unit, your team gains 100 health."
     },
     {
       "id": "DA_FrontlineFoundation",
+      "image": { "group": "tft-augment", "icon": "DA_FrontlineFoundation.png" },
       "name": "Frontline Foundation"
     },
     {
       "id": "DA_FutureFocused",
+      "image": { "group": "tft-augment", "icon": "DA_FutureFocused.png" },
       "name": "Future Focused"
     },
     {
       "id": "DA_Pentakill19_GatheringStorm",
+      "image": { "group": "tft-augment", "icon": "DA_Pentakill19_GatheringStorm.png" },
       "name": "Gathering Storm"
     },
     {
       "id": "DA_GiantAndMighty",
+      "image": { "group": "tft-augment", "icon": "DA_GiantAndMighty.png" },
       "name": "Giant and Mighty"
     },
     {
       "id": "DA_GildedSteel",
+      "image": { "group": "tft-augment", "icon": "DA_GildedSteel.png" },
       "name": "Gilded Steel"
     },
     {
       "id": "DA_GlassCannon_Silver",
+      "image": { "group": "tft-augment", "icon": "DA_GlassCannon_Silver.png" },
       "name": "Glass Cannon",
       "clue": "Back-row starters trade one fifth of their starting health for sixteen percent more damage amplification."
     },
     {
       "id": "DA_GlassCannon_Gold",
+      "image": { "group": "tft-augment", "icon": "DA_GlassCannon_Gold.png" },
       "name": "Glass Cannon II"
     },
     {
       "id": "DA_GoldDestiny",
+      "image": { "group": "tft-augment", "icon": "DA_GoldDestiny.png" },
       "name": "Gold Destiny"
     },
     {
       "id": "DA_GoldDestinyPlus",
+      "image": { "group": "tft-augment", "icon": "DA_GoldDestinyPlus.png" },
       "name": "Gold Destiny+"
     },
     {
       "id": "DA_GoldenGamble",
+      "image": { "group": "tft-augment", "icon": "DA_GoldenGamble.png" },
       "name": "Golden Gamble"
     },
     {
       "id": "DA_GoldenGamblePlus",
+      "image": { "group": "tft-augment", "icon": "DA_GoldenGamblePlus.png" },
       "name": "Golden Gamble+"
     },
     {
       "id": "DA_GoldenGamblePlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_GoldenGamblePlusPlus.png" },
       "name": "Golden Gamble++"
     },
     {
       "id": "DA_GoodForSomethingI",
+      "image": { "group": "tft-augment", "icon": "DA_GoodForSomethingI.png" },
       "name": "Good For Something"
     },
     {
       "id": "DA_GoodFOURtune",
+      "image": { "group": "tft-augment", "icon": "DA_GoodFOURtune.png" },
       "name": "Good FOURtune"
     },
     {
       "id": "DA_GroupHugI",
+      "image": { "group": "tft-augment", "icon": "DA_GroupHugI.png" },
       "name": "Group Hug"
     },
     {
       "id": "DA_GroupHugII",
+      "image": { "group": "tft-augment", "icon": "DA_GroupHugII.png" },
       "name": "Group Hug II"
     },
     {
       "id": "DA_HardBargain",
+      "image": { "group": "tft-augment", "icon": "DA_HardBargain.png" },
       "name": "Hard Bargain"
     },
     {
       "id": "DA_Kennen19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Kennen19_HeroAugment.png" },
       "name": "He's Electric",
       "clue": "You get a Kennen. Your strongest copy becomes a Magic Assassin, and each kill permanently adds true damage to his cast."
     },
     {
       "id": "DA_HealingOrbsI",
+      "image": { "group": "tft-augment", "icon": "DA_HealingOrbsI.png" },
       "name": "Healing Orbs"
     },
     {
       "id": "DA_HealingOrbsII",
+      "image": { "group": "tft-augment", "icon": "DA_HealingOrbsII.png" },
       "name": "Healing Orbs II"
     },
     {
       "id": "DA_HeartOfSteel",
+      "image": { "group": "tft-augment", "icon": "DA_HeartOfSteel.png" },
       "name": "Heart of Steel"
     },
     {
       "id": "DA_19_HeartsteelCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_HeartsteelCirclet.png" },
       "name": "Heartsteel Circlet",
       "clue": "Pick up K’Sante alongside Sparring Gloves and an Emblem for his band."
     },
     {
       "id": "DA_19_HeartsteelCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_HeartsteelCrown.png" },
       "name": "Heartsteel Crown",
       "clue": "This bundle gives K’Sante, a Steadfast Heart and a Heartsteel Emblem."
     },
     {
       "id": "DA_19_HeartsteelPrismaticTour",
+      "image": { "group": "tft-augment", "icon": "DA_19_HeartsteelPrismaticTour.png" },
       "name": "Heartsteel Prismatic Tour"
     },
     {
       "id": "DA_19_HeartsteelPrismaticTourPlus",
+      "image": { "group": "tft-augment", "icon": "DA_19_HeartsteelPrismaticTourPlus.png" },
       "name": "Heartsteel Prismatic Tour+"
     },
     {
       "id": "DA_HedgeFund",
+      "image": { "group": "tft-augment", "icon": "DA_HedgeFund.png" },
       "name": "Hedge Fund"
     },
     {
       "id": "DA_HeroicGrabBag",
+      "image": { "group": "tft-augment", "icon": "DA_HeroicGrabBag.png" },
       "name": "Heroic Grab Bag"
     },
     {
       "id": "DA_HeroicGrabBagPlus",
+      "image": { "group": "tft-augment", "icon": "DA_HeroicGrabBagPlus.png" },
       "name": "Heroic Grab Bag+"
     },
     {
       "id": "DA_HeroicGrabBagPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_HeroicGrabBagPlusPlus.png" },
       "name": "Heroic Grab Bag++"
     },
     {
       "id": "DA_Renegade19_HighRolling",
+      "image": { "group": "tft-augment", "icon": "DA_Renegade19_HighRolling.png" },
       "name": "High Rolling"
     },
     {
       "id": "DA_19_HitmakerCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_HitmakerCirclet.png" },
       "name": "Hitmaker Circlet"
     },
     {
       "id": "DA_19_HitmakerCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_HitmakerCrown.png" },
       "name": "Hitmaker Crown"
     },
     {
       "id": "DA_HoldTheLine",
+      "image": { "group": "tft-augment", "icon": "DA_HoldTheLine.png" },
       "name": "Hold the Line"
     },
     {
       "id": "DA_Hustler",
+      "image": { "group": "tft-augment", "icon": "DA_Hustler.png" },
       "name": "Hustler"
     },
     {
       "id": "DA_19_IllBeatsCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_IllBeatsCirclet.png" },
       "name": "Illbeats Circlet"
     },
     {
       "id": "DA_19_IllBeatsCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_IllBeatsCrown.png" },
       "name": "Illbeats Crown"
     },
     {
       "id": "DA_Classical19_CombatAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Classical19_CombatAugment.png" },
       "name": "Immortalized in Theater"
     },
     {
       "id": "DA_InfinityProtection",
+      "image": { "group": "tft-augment", "icon": "DA_InfinityProtection.png" },
       "name": "Infinity Protection"
     },
     {
       "id": "DA_InvestedPlus",
+      "image": { "group": "tft-augment", "icon": "DA_InvestedPlus.png" },
       "name": "Invested+"
     },
     {
       "id": "DA_InvestedPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_InvestedPlusPlus.png" },
       "name": "Invested++"
     },
     {
       "id": "DA_InvestmentStrategyI",
+      "image": { "group": "tft-augment", "icon": "DA_InvestmentStrategyI.png" },
       "name": "Investment Strategy"
     },
     {
       "id": "DA_InvestmentStrategy",
+      "image": { "group": "tft-augment", "icon": "DA_InvestmentStrategy.png" },
       "name": "Investment Strategy II"
     },
     {
       "id": "DA_19_IonicSparkCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_IonicSparkCirclet.png" },
       "name": "Ionic Spark Circlet",
       "clue": "A rod, Briar and an Emblem for Ionic Spark are the three rewards."
     },
     {
       "id": "DA_19_IonicSparkCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_IonicSparkCrown.png" },
       "name": "Ionic Spark Crown",
       "clue": "Elise, a Negatron Cloak and an Ionic Spark Emblem are bundled together."
     },
     {
       "id": "DA_19_IonicSparkPrismaticTour",
+      "image": { "group": "tft-augment", "icon": "DA_19_IonicSparkPrismaticTour.png" },
       "name": "Ionic Spark Prismatic Tour"
     },
     {
       "id": "DA_19_IonicSparkPrismaticTourPlus",
+      "image": { "group": "tft-augment", "icon": "DA_19_IonicSparkPrismaticTourPlus.png" },
       "name": "Ionic Spark Prismatic Tour+"
     },
     {
       "id": "DA_IronAssets",
+      "image": { "group": "tft-augment", "icon": "DA_IronAssets.png" },
       "name": "Iron Assets"
     },
     {
       "id": "DA_ItsMeBaby",
+      "image": { "group": "tft-augment", "icon": "DA_ItsMeBaby.png" },
       "name": "It's Me, Baby"
     },
     {
       "id": "DA_ItemGrabBag",
+      "image": { "group": "tft-augment", "icon": "DA_ItemGrabBag.png" },
       "name": "Item Grab Bag"
     },
     {
       "id": "DA_19_JazzCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_JazzCirclet.png" },
       "name": "Jazz Circlet",
       "clue": "Get Bard alongside a Recurve Bow and the Jazz Emblem."
     },
     {
       "id": "DA_19_JazzCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_JazzCrown.png" },
       "name": "Jazz Crown",
       "clue": "Get Galio alongside Spirit Visage and the Jazz Emblem."
     },
     {
       "id": "DA_JeweledLotus_I",
+      "image": { "group": "tft-augment", "icon": "DA_JeweledLotus_I.png" },
       "name": "Jeweled Lotus"
     },
     {
       "id": "DA_JeweledLotus_II",
+      "image": { "group": "tft-augment", "icon": "DA_JeweledLotus_II.png" },
       "name": "Jeweled Lotus II"
     },
     {
       "id": "DA_19_KDACirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_KDACirclet.png" },
       "name": "K/DA Circlet"
     },
     {
       "id": "DA_19_KDACrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_KDACrown.png" },
       "name": "K/DA Crown"
     },
     {
       "id": "DA_19_KDAPrismaticTour",
+      "image": { "group": "tft-augment", "icon": "DA_19_KDAPrismaticTour.png" },
       "name": "K/DA Prismatic Tour"
     },
     {
       "id": "DA_19_KDAPrismaticTourPlus",
+      "image": { "group": "tft-augment", "icon": "DA_19_KDAPrismaticTourPlus.png" },
       "name": "K/DA Prismatic Tour+"
     },
     {
       "id": "DA_Steamroll",
+      "image": { "group": "tft-augment", "icon": "DA_Steamroll.png" },
       "name": "Keeping Tempo"
     },
     {
       "id": "DA_KickStart",
+      "image": { "group": "tft-augment", "icon": "DA_KickStart.png" },
       "name": "Kick Start"
     },
     {
       "id": "DA_Kingslayer",
+      "image": { "group": "tft-augment", "icon": "DA_Kingslayer.png" },
       "name": "Kingslayer"
     },
     {
       "id": "DA_KnowledgeDownload",
+      "image": { "group": "tft-augment", "icon": "DA_KnowledgeDownload.png" },
       "name": "Knowledge Download"
     },
     {
       "id": "DA_GainGold",
+      "image": { "group": "tft-augment", "icon": "DA_GainGold.png" },
       "name": "Knowledge Download II"
     },
     {
       "id": "DA_LateGameScaling",
+      "image": { "group": "tft-augment", "icon": "DA_LateGameScaling.png" },
       "name": "Late Game Scaling"
     },
     {
       "id": "DA_LateGameSpecialist",
+      "image": { "group": "tft-augment", "icon": "DA_LateGameSpecialist.png" },
       "name": "Late Game Specialist"
     },
     {
       "id": "DA_LatentForge",
+      "image": { "group": "tft-augment", "icon": "DA_LatentForge.png" },
       "name": "Latent Forge"
     },
     {
       "id": "DA_LegionOfThrees",
+      "image": { "group": "tft-augment", "icon": "DA_LegionOfThrees.png" },
       "name": "Legion Of Threes"
     },
     {
       "id": "DA_LevelUp",
+      "image": { "group": "tft-augment", "icon": "DA_LevelUp.png" },
       "name": "Level Up!"
     },
     {
       "id": "DA_Renekton19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Renekton19_HeroAugment.png" },
       "name": "Lifeguard on Duty"
     },
     {
       "id": "DA_IonicSpark19_LightUpTheSky",
+      "image": { "group": "tft-augment", "icon": "DA_IonicSpark19_LightUpTheSky.png" },
       "name": "Light up the Sky"
     },
     {
       "id": "DA_LivingForge",
+      "image": { "group": "tft-augment", "icon": "DA_LivingForge.png" },
       "name": "Living Forge"
     },
     {
       "id": "DA_LuckyGloves",
+      "image": { "group": "tft-augment", "icon": "DA_LuckyGloves.png" },
       "name": "Lucky Gloves"
     },
     {
       "id": "DA_LuckyGlovesPlus",
+      "image": { "group": "tft-augment", "icon": "DA_LuckyGlovesPlus.png" },
       "name": "Lucky Gloves+"
     },
     {
       "id": "DA_LuxurySubscription",
+      "image": { "group": "tft-augment", "icon": "DA_LuxurySubscription.png" },
       "name": "Luxury Subscription"
     },
     {
       "id": "DA_MadScience",
+      "image": { "group": "tft-augment", "icon": "DA_MadScience.png" },
       "name": "Mad Science"
     },
     {
       "id": "DA_MagicRoll",
+      "image": { "group": "tft-augment", "icon": "DA_MagicRoll.png" },
       "name": "Magic Roll"
     },
     {
       "id": "DA_MakeshiftArmorI",
+      "image": { "group": "tft-augment", "icon": "DA_MakeshiftArmorI.png" },
       "name": "Makeshift Armor"
     },
     {
       "id": "DA_MakeshiftArmorII",
+      "image": { "group": "tft-augment", "icon": "DA_MakeshiftArmorII.png" },
       "name": "Makeshift Armor II"
     },
     {
       "id": "DA_Augment19_Manager_ManagementTrack",
+      "image": { "group": "tft-augment", "icon": "DA_Augment19_Manager_ManagementTrack.png" },
       "name": "Management Track"
     },
     {
       "id": "DA_Augment19_Manager_ManagementTrackPlus",
+      "image": { "group": "tft-augment", "icon": "DA_Augment19_Manager_ManagementTrackPlus.png" },
       "name": "Management Track+"
     },
     {
       "id": "DA_MarksmanApprentice",
+      "image": { "group": "tft-augment", "icon": "DA_MarksmanApprentice.png" },
       "name": "Marksman Apprentice",
       "clue": "A Recurve Bow comes first; a B.F. Sword follows three player fights later."
     },
     {
       "id": "DA_MaxBuild",
+      "image": { "group": "tft-augment", "icon": "DA_MaxBuild.png" },
       "name": "Max Build"
     },
     {
       "id": "DA_Min_Max",
+      "image": { "group": "tft-augment", "icon": "DA_Min_Max.png" },
       "name": "Min-Max"
     },
     {
       "id": "DA_MissedConnections",
+      "image": { "group": "tft-augment", "icon": "DA_MissedConnections.png" },
       "name": "Missed Connections"
     },
     {
       "id": "DA_MoneyHungry_NotBroken",
+      "image": { "group": "tft-augment", "icon": "DA_MoneyHungry_NotBroken.png" },
       "name": "Money Hungry"
     },
     {
       "id": "DA_MoneyHungryPlus",
+      "image": { "group": "tft-augment", "icon": "DA_MoneyHungryPlus.png" },
       "name": "Money Hungry+"
     },
     {
       "id": "DA_MoneyMonsoon",
+      "image": { "group": "tft-augment", "icon": "DA_MoneyMonsoon.png" },
       "name": "Money Monsoon"
     },
     {
       "id": "DA_NestingAnvils",
+      "image": { "group": "tft-augment", "icon": "DA_NestingAnvils.png" },
       "name": "Nesting Anvils"
     },
     {
       "id": "DA_NestingAnvilsPlus",
+      "image": { "group": "tft-augment", "icon": "DA_NestingAnvilsPlus.png" },
       "name": "Nesting Anvils+"
     },
     {
       "id": "DA_NoScoutNoPivot",
+      "image": { "group": "tft-augment", "icon": "DA_NoScoutNoPivot.png" },
       "name": "NO SCOUT NO PIVOT"
     },
     {
       "id": "DA_OneBuffTwoBuff",
+      "image": { "group": "tft-augment", "icon": "DA_OneBuffTwoBuff.png" },
       "name": "One Buff Two Buff"
     },
     {
       "id": "DA_OneTwosThree",
+      "image": { "group": "tft-augment", "icon": "DA_OneTwosThree.png" },
       "name": "One Twos Three"
     },
     {
       "id": "DA_OneTwoFive",
+      "image": { "group": "tft-augment", "icon": "DA_OneTwoFive.png" },
       "name": "One, Two, Five!"
     },
     {
       "id": "DA_IonicSpark19_OurHeartsAligned",
+      "image": { "group": "tft-augment", "icon": "DA_IonicSpark19_OurHeartsAligned.png" },
       "name": "Our Hearts Aligned"
     },
     {
       "id": "DA_TrueDamage19_PainIntoPassion",
+      "image": { "group": "tft-augment", "icon": "DA_TrueDamage19_PainIntoPassion.png" },
       "name": "Pain into Passion"
     },
     {
       "id": "DA_PandorasBench",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasBench.png" },
       "name": "Pandora's Bench"
     },
     {
       "id": "DA_PandorasBox",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasBox.png" },
       "name": "Pandora's Box"
     },
     {
       "id": "DA_PandorasItemsI",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasItemsI.png" },
       "name": "Pandora's Items"
     },
     {
       "id": "DA_PandorasItemsIIMinus",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasItemsIIMinus.png" },
       "name": "Pandora's Items II"
     },
     {
       "id": "DA_PandorasItemsIIPlus",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasItemsIIPlus.png" },
       "name": "Pandora's Items II+"
     },
     {
       "id": "DA_PandorasItemsIIPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasItemsIIPlusPlus.png" },
       "name": "Pandora's Items II++"
     },
     {
       "id": "DA_PandorasItemsIII",
+      "image": { "group": "tft-augment", "icon": "DA_PandorasItemsIII.png" },
       "name": "Pandora's Items III"
     },
     {
       "id": "DA_PartialAscension",
+      "image": { "group": "tft-augment", "icon": "DA_PartialAscension.png" },
       "name": "Partial Ascension"
     },
     {
       "id": "DA_PatienceIsAVirtue",
+      "image": { "group": "tft-augment", "icon": "DA_PatienceIsAVirtue.png" },
       "name": "Patience Is A Virtue"
     },
     {
       "id": "DA_PatientStudy",
+      "image": { "group": "tft-augment", "icon": "DA_PatientStudy.png" },
       "name": "Patient Study"
     },
     {
       "id": "DA_19_PentakillCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_PentakillCirclet.png" },
       "name": "Pentakill Circlet"
     },
     {
       "id": "DA_19_PentakillCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_PentakillCrown.png" },
       "name": "Pentakill Crown"
     },
     {
       "id": "DA_19_PentakillPrismaticTour",
+      "image": { "group": "tft-augment", "icon": "DA_19_PentakillPrismaticTour.png" },
       "name": "Pentakill Prismatic Tour"
     },
     {
       "id": "DA_19_PentakillPrismaticTourPlus",
+      "image": { "group": "tft-augment", "icon": "DA_19_PentakillPrismaticTourPlus.png" },
       "name": "Pentakill Prismatic Tour+"
     },
     {
       "id": "DA_Pilfer",
+      "image": { "group": "tft-augment", "icon": "DA_Pilfer.png" },
       "name": "Pilfer"
     },
     {
       "id": "DA_Pinata",
+      "image": { "group": "tft-augment", "icon": "DA_Pinata.png" },
       "name": "Piñata"
     },
     {
       "id": "DA_PlotArmor",
+      "image": { "group": "tft-augment", "icon": "DA_PlotArmor.png" },
       "name": "Plot Armor"
     },
     {
       "id": "DA_PortableForge",
+      "image": { "group": "tft-augment", "icon": "DA_PortableForge.png" },
       "name": "Portable Forge"
     },
     {
       "id": "DA_PrismaticDestiny",
+      "image": { "group": "tft-augment", "icon": "DA_PrismaticDestiny.png" },
       "name": "Prismatic Destiny"
     },
     {
       "id": "DA_PrismaticDestinyPlus",
+      "image": { "group": "tft-augment", "icon": "DA_PrismaticDestinyPlus.png" },
       "name": "Prismatic Destiny+"
     },
     {
       "id": "DA_PrismaticTicket",
+      "image": { "group": "tft-augment", "icon": "DA_PrismaticTicket.png" },
       "name": "Prismatic Ticket"
     },
     {
       "id": "DA_PromisedProtection",
+      "image": { "group": "tft-augment", "icon": "DA_PromisedProtection.png" },
       "name": "Promised Protection"
     },
     {
       "id": "DA_Sett19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Sett19_HeroAugment.png" },
       "name": "Punch Line"
     },
     {
       "id": "DA_19_PyramidScheme",
+      "image": { "group": "tft-augment", "icon": "DA_19_PyramidScheme.png" },
       "name": "Pyramid Scheme"
     },
     {
       "id": "DA_QuickStreaks",
+      "image": { "group": "tft-augment", "icon": "DA_QuickStreaks.png" },
       "name": "Quick Streaks"
     },
     {
       "id": "DA_RadiantRascal",
+      "image": { "group": "tft-augment", "icon": "DA_RadiantRascal.png" },
       "name": "Radiant Rascal"
     },
     {
       "id": "DA_RadiantRelic",
+      "image": { "group": "tft-augment", "icon": "DA_RadiantRelic.png" },
       "name": "Radiant Relics"
     },
     {
       "id": "DA_RanduinsOmenAugment",
+      "image": { "group": "tft-augment", "icon": "DA_RanduinsOmenAugment.png" },
       "name": "Randuin's Omen"
     },
     {
       "id": "DA_19_RareCollection",
+      "image": { "group": "tft-augment", "icon": "DA_19_RareCollection.png" },
       "name": "Rare Collection",
       "clue": "Every distinct unlockable champion on the board adds 40 health and 3% attack speed to your team."
     },
     {
       "id": "DA_Recombobulator",
+      "image": { "group": "tft-augment", "icon": "DA_Recombobulator.png" },
       "name": "Recombobulator"
     },
     {
       "id": "DA_19_RenegadeCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_RenegadeCirclet.png" },
       "name": "Renegade Circlet"
     },
     {
       "id": "DA_19_RenegadeCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_RenegadeCrown.png" },
       "name": "Renegade Crown"
     },
     {
       "id": "DA_Replication",
+      "image": { "group": "tft-augment", "icon": "DA_Replication.png" },
       "name": "Replication"
     },
     {
       "id": "DA_Glitterbomb19_RerollExe",
+      "image": { "group": "tft-augment", "icon": "DA_Glitterbomb19_RerollExe.png" },
       "name": "reroll.exe"
     },
     {
       "id": "DA_ReunionShowI",
+      "image": { "group": "tft-augment", "icon": "DA_ReunionShowI.png" },
       "name": "Reunion Show"
     },
     {
       "id": "DA_ReunionShowII",
+      "image": { "group": "tft-augment", "icon": "DA_ReunionShowII.png" },
       "name": "Reunion Show II"
     },
     {
       "id": "DA_DemonVision19_RockAllNite",
+      "image": { "group": "tft-augment", "icon": "DA_DemonVision19_RockAllNite.png" },
       "name": "Rock All Nite"
     },
     {
       "id": "DA_19_DemonVisionCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_DemonVisionCirclet.png" },
       "name": "Rock Circlet",
       "clue": "Swain arrives with a rod and an Emblem for Rock."
     },
     {
       "id": "DA_19_DemonVisionCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_DemonVisionCrown.png" },
       "name": "Rock Crown",
       "clue": "The bundle brings Camille, Hand of Justice and a Rock Emblem."
     },
     {
       "id": "DA_RollingForDays",
+      "image": { "group": "tft-augment", "icon": "DA_RollingForDays.png" },
       "name": "Rolling For Days"
     },
     {
       "id": "DA_Royalties",
+      "image": { "group": "tft-augment", "icon": "DA_Royalties.png" },
       "name": "Royalties"
     },
     {
       "id": "DA_KDA19_RunningWild",
+      "image": { "group": "tft-augment", "icon": "DA_KDA19_RunningWild.png" },
       "name": "Running Wild"
     },
     {
       "id": "DA_Omelas",
+      "image": { "group": "tft-augment", "icon": "DA_Omelas.png" },
       "name": "Sacrificial Dummy"
     },
     {
       "id": "DA_SalvageBin",
+      "image": { "group": "tft-augment", "icon": "DA_SalvageBin.png" },
       "name": "Salvage Bin"
     },
     {
       "id": "DA_SalvageBinPlus",
+      "image": { "group": "tft-augment", "icon": "DA_SalvageBinPlus.png" },
       "name": "Salvage Bin+"
     },
     {
       "id": "DA_SeraphimsStaff",
+      "image": { "group": "tft-augment", "icon": "DA_SeraphimsStaff.png" },
       "name": "Seraphim's Staff"
     },
     {
       "id": "DA_ShimmerscaleEssence",
+      "image": { "group": "tft-augment", "icon": "DA_ShimmerscaleEssence.png" },
       "name": "Shimmerscale Essence"
     },
     {
       "id": "DA_ShoppingSpree",
+      "image": { "group": "tft-augment", "icon": "DA_ShoppingSpree.png" },
       "name": "Shopping Spree"
     },
     {
       "id": "DA_SilverDestiny",
+      "image": { "group": "tft-augment", "icon": "DA_SilverDestiny.png" },
       "name": "Silver Destiny"
     },
     {
       "id": "DA_SilverDestinyPlus",
+      "image": { "group": "tft-augment", "icon": "DA_SilverDestinyPlus.png" },
       "name": "Silver Destiny+"
     },
     {
       "id": "DA_SilverDestinyPlusPlus",
+      "image": { "group": "tft-augment", "icon": "DA_SilverDestinyPlusPlus.png" },
       "name": "Silver Destiny++"
     },
     {
       "id": "DA_SilverSpoon",
+      "image": { "group": "tft-augment", "icon": "DA_SilverSpoon.png" },
       "name": "Silver Spoon"
     },
     {
       "id": "DA_Slammin",
+      "image": { "group": "tft-augment", "icon": "DA_Slammin.png" },
       "name": "Slammin'"
     },
     {
       "id": "DA_SlamminPlus",
+      "image": { "group": "tft-augment", "icon": "DA_SlamminPlus.png" },
       "name": "Slammin'+"
     },
     {
       "id": "DA_19_MosherCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_MosherCirclet.png" },
       "name": "Slayer Circlet",
       "clue": "The rewards are Briar, a Chain Vest and a Slayer Emblem."
     },
     {
       "id": "DA_19_MosherCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_MosherCrown.png" },
       "name": "Slayer Crown",
       "clue": "The rewards are Camille, Titan’s Resolve and a Slayer Emblem."
     },
     {
       "id": "DA_SliceOfLife",
+      "image": { "group": "tft-augment", "icon": "DA_SliceOfLife.png" },
       "name": "Slice of Life"
     },
     {
       "id": "DA_SlightlyMagicRoll",
+      "image": { "group": "tft-augment", "icon": "DA_SlightlyMagicRoll.png" },
       "name": "Slightly Magic Roll"
     },
     {
       "id": "DA_SmallGrabBag",
+      "image": { "group": "tft-augment", "icon": "DA_SmallGrabBag.png" },
       "name": "Small Grab Bag"
     },
     {
       "id": "DA_Augment19_Heartsteel_SmallSquad",
+      "image": { "group": "tft-augment", "icon": "DA_Augment19_Heartsteel_SmallSquad.png" },
       "name": "Small Squad"
     },
     {
       "id": "DA_SoloLeveling",
+      "image": { "group": "tft-augment", "icon": "DA_SoloLeveling.png" },
       "name": "Solo Leveling"
     },
     {
       "id": "DA_SoloPlate",
+      "image": { "group": "tft-augment", "icon": "DA_SoloPlate.png" },
       "name": "Solo Plate"
     },
     {
       "id": "DA_SoulAwakening",
+      "image": { "group": "tft-augment", "icon": "DA_SoulAwakening.png" },
       "name": "Soul Awakening"
     },
     {
       "id": "DA_SpeedyDoubleKill",
+      "image": { "group": "tft-augment", "icon": "DA_SpeedyDoubleKill.png" },
       "name": "Speedy Double Kill"
     },
     {
       "id": "DA_SpiritOfRedemption",
+      "image": { "group": "tft-augment", "icon": "DA_SpiritOfRedemption.png" },
       "name": "Spirit Of Redemption"
     },
     {
       "id": "DA_SpreadingRoots",
+      "image": { "group": "tft-augment", "icon": "DA_SpreadingRoots.png" },
       "name": "Spreading Roots"
     },
     {
       "id": "DA_SpreadingRootsPlus",
+      "image": { "group": "tft-augment", "icon": "DA_SpreadingRootsPlus.png" },
       "name": "Spreading Roots+"
     },
     {
       "id": "DA_StaffSmith1",
+      "image": { "group": "tft-augment", "icon": "DA_StaffSmith1.png" },
       "name": "Staffsmith"
     },
     {
       "id": "DA_Staffsmith",
+      "image": { "group": "tft-augment", "icon": "DA_Staffsmith.png" },
       "name": "Staffsmith II"
     },
     {
       "id": "DA_Augment19_Manager_StakeholderMeeting",
+      "image": { "group": "tft-augment", "icon": "DA_Augment19_Manager_StakeholderMeeting.png" },
       "name": "Stakeholder Management"
     },
     {
       "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+      "image": { "group": "tft-augment", "icon": "DA_Augment19_Manager_StakeholderMeetingLate.png" },
       "name": "Stakeholder Management+"
     },
     {
       "id": "DA_StarOfTheShow",
+      "image": { "group": "tft-augment", "icon": "DA_StarOfTheShow.png" },
       "name": "Star of the Show"
     },
     {
       "id": "DA_KDA19_StarPower",
+      "image": { "group": "tft-augment", "icon": "DA_KDA19_StarPower.png" },
       "name": "Star Power"
     },
     {
       "id": "DA_StatsOnStats",
+      "image": { "group": "tft-augment", "icon": "DA_StatsOnStats.png" },
       "name": "Stats On Stats"
     },
     {
       "id": "DA_StatsOnStatsII",
+      "image": { "group": "tft-augment", "icon": "DA_StatsOnStatsII.png" },
       "name": "Stats On Stats II"
     },
     {
       "id": "DA_DangerousDuet",
+      "image": { "group": "tft-augment", "icon": "DA_DangerousDuet.png" },
       "name": "Strange Duet"
     },
     {
       "id": "DA_DangerousDuetII",
+      "image": { "group": "tft-augment", "icon": "DA_DangerousDuetII.png" },
       "name": "Strange Duet II"
     },
     {
       "id": "DA_DangerousDuetIII",
+      "image": { "group": "tft-augment", "icon": "DA_DangerousDuetIII.png" },
       "name": "Strange Duet III"
     },
     {
       "id": "DA_SubmitToThePit",
+      "image": { "group": "tft-augment", "icon": "DA_SubmitToThePit.png" },
       "name": "Submit to the Pit"
     },
     {
       "id": "DA_SweetTreats",
+      "image": { "group": "tft-augment", "icon": "DA_SweetTreats.png" },
       "name": "Sweet Treats"
     },
     {
       "id": "DA_19_SwiftstrikerCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_SwiftstrikerCirclet.png" },
       "name": "Swiftstriker Circlet"
     },
     {
       "id": "DA_19_SwiftstrikerCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_SwiftstrikerCrown.png" },
       "name": "Swiftstriker Crown"
     },
     {
       "id": "DA_SwordOverflow",
+      "image": { "group": "tft-augment", "icon": "DA_SwordOverflow.png" },
       "name": "Sword Overflow"
     },
     {
       "id": "DA_SwordSmith1",
+      "image": { "group": "tft-augment", "icon": "DA_SwordSmith1.png" },
       "name": "Swordsmith"
     },
     {
       "id": "DA_Swordsmith",
+      "image": { "group": "tft-augment", "icon": "DA_Swordsmith.png" },
       "name": "Swordsmith II"
     },
     {
       "id": "DA_TacticiansKitchen",
+      "image": { "group": "tft-augment", "icon": "DA_TacticiansKitchen.png" },
       "name": "Tactician's Kitchen"
     },
     {
       "id": "DA_TankApprentice",
+      "image": { "group": "tft-augment", "icon": "DA_TankApprentice.png" },
       "name": "Tank Apprentice",
       "clue": "Get a Giant’s Belt immediately. Three fights against other players later, collect a Negatron Cloak."
     },
     {
       "id": "DA_TeamBuilding",
+      "image": { "group": "tft-augment", "icon": "DA_TeamBuilding.png" },
       "name": "Team Building",
       "clue": "Get a Lesser Champion Duplicator right away, with a second one after five player fights."
     },
     {
       "id": "DA_TheDrop",
+      "image": { "group": "tft-augment", "icon": "DA_TheDrop.png" },
       "name": "The Drop"
     },
     {
       "id": "DA_TheDropGold",
+      "image": { "group": "tft-augment", "icon": "DA_TheDropGold.png" },
       "name": "The Drop II"
     },
     {
       "id": "DA_TheGoldenDragon",
+      "image": { "group": "tft-augment", "icon": "DA_TheGoldenDragon.png" },
       "name": "The Golden Dragon"
     },
     {
       "id": "DA_GoldenEgg",
+      "image": { "group": "tft-augment", "icon": "DA_GoldenEgg.png" },
       "name": "The Golden Egg"
     },
     {
       "id": "DA_Heavenscale19_TheImmortalJourney",
+      "image": { "group": "tft-augment", "icon": "DA_Heavenscale19_TheImmortalJourney.png" },
       "name": "The Immortal Journey"
     },
     {
       "id": "DA_TheTower",
+      "image": { "group": "tft-augment", "icon": "DA_TheTower.png" },
       "name": "The Tower"
     },
     {
       "id": "DA_TheTraitTree",
+      "image": { "group": "tft-augment", "icon": "DA_TheTraitTree.png" },
       "name": "The Trait Tree"
     },
     {
       "id": "DA_TheTraitTreePlus",
+      "image": { "group": "tft-augment", "icon": "DA_TheTraitTreePlus.png" },
       "name": "The Trait Tree+"
     },
     {
       "id": "DA_ThreeStepsAhead",
+      "image": { "group": "tft-augment", "icon": "DA_ThreeStepsAhead.png" },
       "name": "Three Steps Ahead"
     },
     {
       "id": "DA_Annie19_HeroAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Annie19_HeroAugment.png" },
       "name": "Tibbers! I Can't See the Stage"
     },
     {
       "id": "DA_TimeSkip",
+      "image": { "group": "tft-augment", "icon": "DA_TimeSkip.png" },
       "name": "Time Skip"
     },
     {
       "id": "DA_TonsOfStatsI",
+      "image": { "group": "tft-augment", "icon": "DA_TonsOfStatsI.png" },
       "name": "Tons of Stats! (I)"
     },
     {
       "id": "DA_TonsOfStatsII",
+      "image": { "group": "tft-augment", "icon": "DA_TonsOfStatsII.png" },
       "name": "TONS of Stats! (II)"
     },
     {
       "id": "DA_TradeSector",
+      "image": { "group": "tft-augment", "icon": "DA_TradeSector.png" },
       "name": "Trade Sector"
     },
     {
       "id": "DA_TradeSectorPlus",
+      "image": { "group": "tft-augment", "icon": "DA_TradeSectorPlus.png" },
       "name": "Trade Sector+"
     },
     {
       "id": "DA_TraitLadder",
+      "image": { "group": "tft-augment", "icon": "DA_TraitLadder.png" },
       "name": "Trait Ladder"
     },
     {
       "id": "DA_19_TrueDamageCirclet",
+      "image": { "group": "tft-augment", "icon": "DA_19_TrueDamageCirclet.png" },
       "name": "True Damage Circlet",
       "clue": "Get Ekko, a health component and an Emblem for True Damage."
     },
     {
       "id": "DA_19_TrueDamageCrown",
+      "image": { "group": "tft-augment", "icon": "DA_19_TrueDamageCrown.png" },
       "name": "True Damage Crown",
       "clue": "Get Senna, Infinity Edge and an Emblem for True Damage."
     },
     {
       "id": "DA_19_TrueDamagePrismaticTour",
+      "image": { "group": "tft-augment", "icon": "DA_19_TrueDamagePrismaticTour.png" },
       "name": "True Damage Prismatic Tour"
     },
     {
       "id": "DA_TwinGuardians",
+      "image": { "group": "tft-augment", "icon": "DA_TwinGuardians.png" },
       "name": "Twin Guardians"
     },
     {
       "id": "DA_URF",
+      "image": { "group": "tft-augment", "icon": "DA_URF.png" },
       "name": "U.R.F"
     },
     {
       "id": "DA_Oceansong19_EconAugment",
+      "image": { "group": "tft-augment", "icon": "DA_Oceansong19_EconAugment.png" },
       "name": "Unearthed Treasure"
     },
     {
       "id": "DA_UpwardMobility",
+      "image": { "group": "tft-augment", "icon": "DA_UpwardMobility.png" },
       "name": "Upward Mobility"
     },
     {
       "id": "DA_UrfsGrabBag",
+      "image": { "group": "tft-augment", "icon": "DA_UrfsGrabBag.png" },
       "name": "Urf's Grab Bag"
     },
     {
       "id": "DA_VerticalityI",
+      "image": { "group": "tft-augment", "icon": "DA_VerticalityI.png" },
       "name": "Verticality",
       "clue": "Matching a trait with another ally gives a champion attack damage, ability power and both defenses for each such ally."
     },
     {
       "id": "DA_VerticalityII",
+      "image": { "group": "tft-augment", "icon": "DA_VerticalityII.png" },
       "name": "Verticality II"
     },
     {
       "id": "DA_VerticalityIII",
+      "image": { "group": "tft-augment", "icon": "DA_VerticalityIII.png" },
       "name": "Verticality III"
     },
     {
       "id": "DA_WandOverflow",
+      "image": { "group": "tft-augment", "icon": "DA_WandOverflow.png" },
       "name": "Wand Overflow"
     },
     {
       "id": "DA_Warpath",
+      "image": { "group": "tft-augment", "icon": "DA_Warpath.png" },
       "name": "Warpath"
     },
     {
       "id": "DA_WeStickTogether",
+      "image": { "group": "tft-augment", "icon": "DA_WeStickTogether.png" },
       "name": "We Stick Together"
     },
     {
       "id": "DA_18_WeightTheWorth",
+      "image": { "group": "tft-augment", "icon": "DA_18_WeightTheWorth.png" },
       "name": "Weight The Worth"
     },
     {
       "id": "DA_WorldTour",
+      "image": { "group": "tft-augment", "icon": "DA_WorldTour.png" },
       "name": "World Tour"
     },
     {
       "id": "DA_WorththeWait",
+      "image": { "group": "tft-augment", "icon": "DA_WorththeWait.png" },
       "name": "Worth the Wait"
     },
     {
       "id": "DA_WorththeWaitII",
+      "image": { "group": "tft-augment", "icon": "DA_WorththeWaitII.png" },
       "name": "Worth the Wait II"
     },
     {
       "id": "DA_WovenMagic",
+      "image": { "group": "tft-augment", "icon": "DA_WovenMagic.png" },
       "name": "Woven Magic"
     },
     {
       "id": "DA_YoungAndWildAndFree",
+      "image": { "group": "tft-augment", "icon": "DA_YoungAndWildAndFree.png" },
       "name": "Young and Wild and Free"
     },
     {
       "id": "DA_ZekesHeraldAugment",
+      "image": { "group": "tft-augment", "icon": "DA_ZekesHeraldAugment.png" },
       "name": "Zeke's Herald"
     },
     {
       "id": "DA_ZZRotAugment",
+      "image": { "group": "tft-augment", "icon": "DA_ZZRotAugment.png" },
       "name": "Zz'Rot Portal"
     }
   ]
