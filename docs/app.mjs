@@ -211,9 +211,6 @@ function renderPrompt() {
     }
     prompt.append(items);
   } else if (mode === 'trait') {
-    const label = node('span', 'prompt-label', trait.id);
-    label.insertAdjacentHTML('afterbegin', svg('trait'));
-    prompt.append(label);
     const lineup = node('ul', 'lineup');
     lineup.style.setProperty('--lineup-size', trait.members.length);
     const missing = node('li', 'missing', '?');

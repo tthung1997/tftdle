@@ -93,14 +93,13 @@ svg { display: block; width: 1em; height: 1em; }
 .unknown { --tile-line: #7788ad; background: var(--raised); color: var(--text); }
 
 .prompt { margin-bottom: 14px; padding: 15px; color: var(--text); background: #202d57; border: 1px solid #4b619e; border-radius: 7px; }
-.prompt-label, .prompt-icon { display: inline-flex; align-items: center; gap: 6px; color: #ced9ff; font-weight: 730; }
-.prompt-icon { float: left; margin: 3px 9px 0 0; font-size: 19px; }
+.prompt-icon { display: inline-flex; align-items: center; float: left; margin: 3px 9px 0 0; color: #ced9ff; font-size: 19px; font-weight: 730; }
 .prompt p { max-width: 70ch; font-size: 15px; line-height: 1.55; }
 .item-list, .lineup, .guess-list, .legend, .hints, .stats-list, .stats-calendar, .help-notes, .source-list { list-style: none; padding: 0; margin: 0; }
 .item-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
 .item-list li { flex: 0 1 92px; font-size: 13px; font-weight: 680; }
 .item-icon { width: min(84px, 100%); color: var(--focus); background: var(--recess); border: 1px solid #8d9bd8; font-size: 28px; }
-.lineup { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 66px), 1fr)); max-width: calc(var(--lineup-size) * 103px - 7px); gap: 7px; margin-top: 9px; }
+.lineup { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 66px), 1fr)); max-width: calc(var(--lineup-size) * 103px - 7px); gap: 7px; }
 .lineup li { position: relative; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 4px; border: 1px solid #5b6da2; border-radius: 5px; background: var(--recess); font-size: 13px; font-weight: 650; }
 .lineup .labeled-art, .lineup .avatar { width: 100%; }
 .lineup .missing { border-style: dashed; color: var(--gold); font-size: 21px; }
