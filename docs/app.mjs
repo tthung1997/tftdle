@@ -1,6 +1,6 @@
 import {
-  MODES, MAX_GUESSES, DAY_MS, dayKey, normalize, getPuzzle, compareUnits,
-  findOptions, puzzleState, cleanGuesses, shareResult,
+  MODES, CLASSIC_COLUMNS, DAY_MS, dayKey, normalize, getPuzzle, compareUnits,
+  findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues,
 } from './game.mjs';
 
 const icons = {
@@ -13,8 +13,14 @@ const icons = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.3 2.3 0 1 1 3.4 2L12 12v1.4m0 2.6h.01"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
-  enter: '<path d="M20 5v5a3 3 0 0 1-3 3H5m4-4-4 4 4 4"/>',
+  enter: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/>',
+  lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  cost: '<circle cx="12" cy="12" r="8"/><path d="m12 8 3 4-3 4-3-4Z"/>',
+  share: '<path d="M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  up: '<path d="M12 21V3m-8 8 8-8 8 8" stroke-width="3"/>',
+  down: '<path d="M12 3v18m-8-8 8 8 8-8" stroke-width="3"/>',
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const $ = (id) => document.getElementById(id);
@@ -27,9 +33,17 @@ const node = (tag, className, text) => {
 const modeIds = Object.keys(MODES);
 const storageKey = 'draft-dossier:progress:v1'; // Keep progress saved before the rename.
 const dateFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
-const cellMarks = { match: '✓', partial: '≈', miss: '×', up: '↑', down: '↓' };
-const cellLabels = { match: 'Exact match', partial: 'Partial match', miss: 'Not a match', up: 'Answer is higher', down: 'Answer is lower' };
-const compareKeys = ['Champion', 'Origin', 'Class', 'Role', 'Range', 'Cost'];
+const cellLabels = { match: 'Exact match', partial: 'Partial match', miss: 'Not a match', up: 'Answer is higher', down: 'Answer is lower', unknown: 'Not compared' };
+const comparisonWraps = new Map([
+  ['Choreographer', 'Cho\u00adre\u00adog\u00adra\u00adpher'],
+  ['Damage', 'Dam\u00adage'],
+  ['Fighter', 'Fight\u00ader'],
+  ['Freestyle', 'Free\u00adstyle'],
+  ['Juggernaut', 'Jug\u00adger\u00adnaut'],
+  ['Marksman', 'Marks\u00adman'],
+  ['Specialist', 'Spe\u00adcial\u00adist'],
+  ['Swiftstriker', 'Swift\u00adstrik\u00ader'],
+]);
 const guessInput = $('guess');
 const suggestions = $('suggestions');
 const dialog = $('dialog');
@@ -60,8 +74,9 @@ function getProgress() {
 }
 
 const currentKey = () => `${set.id}/${date}/${mode}`;
-function saveProgress() {
-  sessionProgress = { ...getProgress(), [currentKey()]: guesses };
+const cluesKey = () => `clues/${currentKey()}`;
+function saveProgress(key, values) {
+  sessionProgress = { ...getProgress(), [key]: values };
   if (storageUnavailable) return;
   try {
     localStorage.setItem(storageKey, JSON.stringify(sessionProgress));
@@ -75,10 +90,40 @@ function initials(name) {
   return name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 }
 
-function badge(entry) {
-  const chip = node('span', 'avatar', initials(entry.name));
+function loadIcon(chip, url, size, alt = '', fallback) {
+  const showFallback = () => fallback?.classList.remove('sr-only');
+  if (!url) return showFallback();
+  const image = node('img');
+  image.alt = alt;
+  image.width = image.height = size;
+  image.addEventListener('load', () => {
+    chip.replaceChildren(image);
+    if (fallback) {
+      chip.removeAttribute('aria-hidden');
+      fallback.remove();
+    }
+  }, { once: true });
+  if (fallback) image.addEventListener('error', showFallback, { once: true });
+  image.src = url;
+}
+
+function labeledArt(chip, name, url, size) {
+  const art = node('span', 'labeled-art');
+  const fallback = node('span', 'sr-only', name);
+  art.title = name;
   chip.setAttribute('aria-hidden', 'true');
+  art.append(chip, fallback);
+  loadIcon(chip, url, size, name, fallback);
+  return art;
+}
+
+function badge(entry, labeled = false) {
+  const chip = node('span', 'avatar', initials(entry.name));
   if (entry.cost) chip.dataset.cost = entry.cost;
+  const url = mode === 'augment' ? dataDragonImageUrl(set, entry.image) : championPortraitUrl(set, entry);
+  if (labeled) return labeledArt(chip, entry.name, url, 52);
+  chip.setAttribute('aria-hidden', 'true');
+  loadIcon(chip, url, 52);
   return chip;
 }
 
@@ -115,7 +160,12 @@ function showOptions(showAll = false) {
     item.setAttribute('role', 'option');
     item.setAttribute('aria-selected', 'false');
     item.append(badge(entry), node('span', '', entry.name));
-    if (entry.cost) item.append(node('small', 'option-cost', `${entry.cost}g`));
+    if (entry.cost) {
+      const cost = node('small', 'option-cost', entry.cost);
+      cost.setAttribute('aria-label', `${entry.cost} gold`);
+      cost.insertAdjacentHTML('afterbegin', svg('cost'));
+      item.append(cost);
+    }
     item.addEventListener('pointerdown', (event) => event.preventDefault());
     item.addEventListener('click', () => submitGuess(entry));
     return item;
@@ -130,193 +180,250 @@ function renderPrompt() {
   prompt.hidden = mode === 'classic';
   const { answer, trait } = puzzle;
   if (mode === 'ability' || mode === 'augment') {
-    prompt.append(node('span', 'prompt-label', mode === 'ability' ? 'ABILITY CLUE' : 'AUGMENT EFFECT'), node('p', '', mode === 'ability' ? answer.ability.clue : answer.clue));
+    const icon = node('span', 'prompt-icon');
+    icon.innerHTML = svg(mode);
+    prompt.append(icon, node('p', '', mode === 'ability' ? answer.ability.clue : answer.clue));
   } else if (mode === 'item') {
-    prompt.append(node('span', 'prompt-label', 'THREE RANKED ITEMS'));
     const items = node('ul', 'item-list');
+    items.setAttribute('aria-label', 'Ranked items');
     for (const name of answer.items) {
       const item = node('li');
       const icon = node('span', 'item-icon');
       icon.innerHTML = svg('item');
-      item.append(icon, node('span', '', name));
+      item.append(labeledArt(icon, name, dataDragonImageUrl(set, set.itemIcons?.[name]), 84));
       items.append(item);
     }
-    prompt.append(items, node('small', 'prompt-note', `From a fixed Set ${set.id} rankings snapshot.`));
+    prompt.append(items);
   } else if (mode === 'trait') {
-    prompt.append(node('span', 'prompt-label', `TRAIT LINEUP / ${trait.id}`));
+    const label = node('span', 'prompt-label', trait.id);
+    label.insertAdjacentHTML('afterbegin', svg('trait'));
+    prompt.append(label);
     const lineup = node('ul', 'lineup');
+    lineup.style.setProperty('--lineup-size', trait.members.length);
+    const missing = node('li', 'missing', '?');
+    missing.append(node('span', 'sr-only', 'Missing champion'));
     lineup.append(...[...trait.members].sort((a, b) => a.name.localeCompare(b.name)).filter((unit) => unit.id !== answer.id)
-      .map((unit) => node('li', '', unit.name)), node('li', 'missing', '? Missing champion'));
+      .map((unit) => {
+        const member = node('li');
+        member.append(badge(unit, true));
+        return member;
+      }), missing);
     prompt.append(lineup);
   }
 }
 
-function renderGuide() {
-  const guide = $('guide');
-  guide.replaceChildren();
-  if (mode === 'classic') {
-    $('guide-title').textContent = 'Reading the clues';
-    const list = node('ul', 'legend');
-    for (const [state, title, detail] of [
-      ['match', 'Exact match', 'Same attribute'],
-      ['partial', 'Partial match', 'At least one shared trait'],
-      ['miss', 'No match', 'Different attribute'],
-      ['up', 'Higher or lower', 'Follow the arrow for cost or range'],
-    ]) {
-      const item = node('li');
-      const mark = node('span', `legend-mark ${state}`, state === 'up' ? '↕' : cellMarks[state]);
-      mark.setAttribute('aria-hidden', 'true');
-      const copy = node('span', 'legend-copy');
-      copy.append(node('b', '', title), node('small', '', detail));
-      item.append(mark, copy);
-      list.append(item);
-    }
-    guide.append(list);
-    return;
-  }
-  $('guide-title').textContent = 'Encore clues';
-  const answer = puzzle.answer;
-  const clueSteps = {
-    ability: [['Combat role', answer.role], ['Gold cost', `${answer.cost}g`]],
-    item: [['Origin', answer.origins?.join(', ') || 'No origin'], ['Ability name', answer.ability?.name]],
-    trait: [['Gold cost', `${answer.cost}g`], ['Attack range', `${answer.range} hex${answer.range === 1 ? '' : 'es'}`]],
-    augment: [['First letter', answer.name[0]], ['Name length', `${answer.name.trim().split(/\s+/).length} word${answer.name.trim().split(/\s+/).length === 1 ? '' : 's'}`]],
-  }[mode];
+function renderClues(focusLabel) {
+  const clues = $('clues');
+  clues.replaceChildren();
+  const saved = getProgress()[cluesKey()];
+  const revealed = Array.isArray(saved) ? saved : [];
+  const steps = getModeClues(puzzle, guesses.length, revealed);
+  clues.hidden = !steps.length;
+  if (!steps.length) return;
   const hints = node('ul', 'hints');
-  for (const [index, [name, answerText]] of clueSteps.entries()) {
-    const threshold = index === 0 ? 3 : 5;
-    const detail = guesses.length >= threshold ? answerText : `Opens after ${threshold} guesses`;
-    const item = node('li');
-    item.append(node('span', '', name), node('b', guesses.length >= threshold ? 'unlocked' : '', detail));
+  let revealedValue;
+  for (const { label, remaining, value } of steps) {
+    const item = node('li', remaining ? 'locked' : value ? 'revealed' : 'unlocked');
+    item.append(node('span', '', label));
+    if (remaining) {
+      const detail = node('b', '', remaining);
+      const units = remaining === 1 ? 'guess' : 'guesses';
+      detail.title = `${remaining} ${units} to unlock`;
+      detail.insertAdjacentHTML('afterbegin', svg('lock'));
+      detail.append(node('span', 'sr-only', ` ${units} to unlock`));
+      item.append(detail);
+    } else if (value) {
+      const detail = node('b', '', value);
+      if (label === focusLabel) {
+        detail.tabIndex = -1;
+        revealedValue = detail;
+      }
+      item.append(detail);
+    } else {
+      const button = node('button', 'reveal-clue', 'Reveal');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Reveal ${label.toLowerCase()} clue`);
+      button.addEventListener('click', () => {
+        const latest = getProgress()[cluesKey()];
+        saveProgress(cluesKey(), [...new Set([...(Array.isArray(latest) ? latest : []), label])]);
+        if (storageUnavailable) $('status').textContent = 'Progress can’t be saved on this device.';
+        renderClues(label);
+      });
+      item.append(button);
+    }
     hints.append(item);
   }
-  guide.append(node('p', 'hint-intro', 'Extra clues unlock as you play.'), hints);
+  clues.append(hints);
+  revealedValue?.focus();
 }
 
 function renderHistory() {
   const history = $('history');
   history.replaceChildren();
   const entries = guesses.map((id) => puzzle.options.find((entry) => entry.id === id)).reverse();
+  if (!entries.length) return;
   if (mode === 'classic') {
     const table = node('table', 'comparison');
+    table.setAttribute('role', 'table');
     table.setAttribute('aria-label', 'Champion comparison, newest guess first');
-    const heading = table.createTHead().insertRow();
-    for (const label of compareKeys) {
+    const head = table.createTHead();
+    head.setAttribute('role', 'rowgroup');
+    const heading = head.insertRow();
+    heading.setAttribute('role', 'row');
+    for (const { key, label } of CLASSIC_COLUMNS) {
       const cell = node('th', '', label);
+      cell.id = `column-${key}`;
       cell.scope = 'col';
+      cell.setAttribute('role', 'columnheader');
       heading.append(cell);
     }
     const body = table.createTBody();
-    if (!entries.length) {
-      const row = body.insertRow();
-      for (const _ of compareKeys) row.append(node('td', 'empty-cell', '—'));
-    }
+    body.setAttribute('role', 'rowgroup');
     for (const guess of entries) {
       const row = body.insertRow();
+      row.setAttribute('role', 'row');
       for (const cell of compareUnits(guess, puzzle.answer)) {
         const td = node('td', cell.state);
-        td.append(node('span', 'cell-value', cell.value));
-        td.append(node('span', 'sr-only', `, ${cellLabels[cell.state]}`));
-        const mark = node('span', 'cell-mark', cellMarks[cell.state]);
-        mark.setAttribute('aria-hidden', 'true');
-        td.append(mark);
+        td.dataset.field = cell.key;
+        td.setAttribute('role', 'cell');
+        td.setAttribute('headers', `column-${cell.key}`);
+        td.title = `${cell.label}: ${cell.value} (${cellLabels[cell.state]})`;
+        const tile = node('div', cell.key === 'name' ? 'tile champion-tile' : 'tile');
+        if (cell.key === 'name') tile.append(badge(guess, true));
+        const fact = node('span', 'cell-fact');
+        if (cell.key !== 'name') {
+          const value = cell.value.replace(/[A-Za-z]+/g, (word) => comparisonWraps.get(word) ?? word);
+          fact.append(node('span', 'cell-value', value));
+        }
+        fact.append(node('span', 'sr-only', `, ${cellLabels[cell.state]}`));
+        if (cell.state === 'up' || cell.state === 'down') fact.insertAdjacentHTML('beforeend', svg(cell.state));
+        tile.append(fact);
+        td.append(tile);
         row.append(td);
       }
     }
     history.append(table);
-  } else if (entries.length) {
+  } else {
     const list = node('ul', 'guess-list');
     for (const guess of entries) {
-      const correct = guess.id === puzzle.answer.id;
-      const item = node('li', correct ? 'match' : 'miss');
-      item.append(badge(guess), node('b', '', guess.name), node('span', 'guess-match', correct ? '✓ Correct' : '× Not a match'));
+      if (guess.id === puzzle.answer.id) continue;
+      const item = node('li', 'miss');
+      item.append(badge(guess), node('b', '', guess.name), node('span', 'sr-only', ', Not a match'));
       list.append(item);
     }
-    history.append(list);
+    if (list.children.length) history.append(list);
   }
 }
 
-function renderResult(state) {
+function renderResult(solved) {
   const result = $('result');
   result.replaceChildren();
-  result.hidden = state === 'playing';
-  if (state === 'playing') return;
-  const won = state === 'won';
-  result.className = `result ${won ? 'win' : 'loss'}`;
-  const info = node('div');
-  const heading = node('h3', '', won ? `${puzzle.answer.name} is right!` : `The answer was ${puzzle.answer.name}.`);
+  result.hidden = !solved;
+  if (!solved) return;
+  const emblem = node('div', 'result-emblem');
+  emblem.append(badge(puzzle.answer));
+  const heading = node('h3', '', puzzle.answer.name);
+  heading.id = 'result-title';
   heading.tabIndex = -1;
-  const description = won ? `Solved in ${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}.` : 'Out of guesses for this track. The other daily puzzles are still open.';
-  info.append(heading, node('p', '', description));
-  const share = node('button', 'share', 'Share result ↗');
+  const summary = node('p', 'result-summary', `Solved in ${guesses.length} ${guesses.length === 1 ? 'guess' : 'guesses'}`);
+  summary.id = 'result-summary';
+  heading.setAttribute('aria-describedby', summary.id);
+
+  const reset = node('div', 'result-reset');
+  const countdown = node('b', '', $('countdown').textContent);
+  countdown.id = 'result-countdown';
+  reset.append(node('span', '', 'Next puzzle in'), countdown);
+
+  const actions = node('div', 'result-actions');
+  const progress = getProgress();
+  const current = modeIds.indexOf(mode);
+  const nextMode = [...modeIds.slice(current + 1), ...modeIds.slice(0, current)].find((id) => {
+    const nextPuzzle = getPuzzle(set, id, date);
+    const history = cleanGuesses(progress[`${set.id}/${date}/${id}`], nextPuzzle);
+    return !isSolved(history, nextPuzzle.answer.id);
+  });
+  if (nextMode) {
+    const next = node('a', 'result-next', `Next: ${MODES[nextMode].name}`);
+    next.href = `${location.search}#${nextMode}`;
+    next.insertAdjacentHTML('beforeend', svg('enter'));
+    actions.append(next);
+  } else {
+    actions.append(node('span', 'result-complete', 'All five solved'));
+  }
+
+  const message = node('p', 'result-message');
+  message.setAttribute('role', 'status');
+  const copyArea = node('div', 'result-copy');
+  const share = node('button', 'share', 'Share');
+  share.setAttribute('aria-label', 'Share result');
+  share.insertAdjacentHTML('afterbegin', svg('share'));
   share.type = 'button';
   share.addEventListener('click', async () => {
     const text = `${shareResult(set, puzzle, guesses)}\n${location.href}`;
     try {
       await navigator.clipboard.writeText(text);
-      $('status').textContent = 'Spoiler-free result copied.';
+      copyArea.replaceChildren();
+      message.textContent = 'Result copied.';
     } catch {
       const field = node('textarea', 'share-text', text);
       field.readOnly = true;
       field.setAttribute('aria-label', 'Spoiler-free result to copy');
-      result.querySelector('textarea')?.remove();
-      result.append(field);
+      copyArea.replaceChildren(field);
       field.select();
-      $('status').textContent = 'Clipboard unavailable. Copy the selected text.';
+      message.textContent = 'Clipboard unavailable. Copy the selected text.';
     }
   });
-  result.append(info, share);
+  actions.append(share);
+  result.append(emblem, heading, summary, reset, actions, message, copyArea);
 }
 
 function updateBoard() {
-  const state = puzzleState(guesses, puzzle.answer.id);
-  $('attempt-count').replaceChildren(document.createTextNode(`${guesses.length} `), node('span', '', `/ ${MAX_GUESSES}`));
-  $('guess-form').hidden = state !== 'playing';
-  $('board-note').textContent = mode === 'classic' ? 'Make a guess to reveal comparison clues.' : 'Use the clue below to narrow down your guess.';
-  renderGuide();
+  const solved = isSolved(guesses, puzzle.answer.id);
+  $('attempt-count').textContent = guesses.length;
+  $('guess-form').hidden = solved;
+  renderClues();
   renderHistory();
-  renderResult(state);
+  renderResult(solved);
 }
 
 function drawMode() {
   puzzle = getPuzzle(set, mode, date);
   guesses = cleanGuesses(getProgress()[currentKey()], puzzle);
-  $('set-title').textContent = `Set ${set.id} / ${set.name}`;
+  $('set-title').textContent = `Set ${set.id}: ${set.name}`;
   $('edition-date').textContent = `#${String(puzzle.number).padStart(3, '0')} · ${dateFormat.format(new Date(`${date}T00:00:00Z`))}`;
   $('mode-title').textContent = MODES[mode].title;
-  $('mode-intro').textContent = MODES[mode].intro;
-  const index = modeIds.indexOf(mode);
-  $('track').textContent = `SIDE ${index < 3 ? 'A' : 'B'} / 0${index + 1}`;
   document.title = `${MODES[mode].name} · tftdle`;
   for (const link of $('modes').children) {
     if (link.dataset.mode === mode) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   guessInput.value = '';
-  guessInput.placeholder = `Type ${mode === 'augment' ? 'an augment' : 'a champion'} name…`;
+  guessInput.placeholder = mode === 'augment' ? 'Augment name…' : 'Champion name…';
   $('guess-label').textContent = mode === 'augment' ? 'Augment name' : 'Champion name';
   $('status').textContent = storageUnavailable ? 'Progress can’t be saved on this device.' : '';
+  $('guess-feedback').textContent = '';
   collapseOptions();
   renderPrompt();
   updateBoard();
 }
 
 function submitGuess(guess) {
-  if (puzzleState(guesses, puzzle.answer.id) !== 'playing') return;
+  if (isSolved(guesses, puzzle.answer.id)) return;
   if (guesses.includes(guess.id)) {
     $('status').textContent = 'You already tried that answer.';
     return;
   }
   guesses.push(guess.id);
-  saveProgress();
+  saveProgress(currentKey(), guesses);
   guessInput.value = '';
   collapseOptions();
   updateBoard();
-  const state = puzzleState(guesses, puzzle.answer.id);
-  const feedback = state === 'playing' ? `${guess.name} is not today’s answer. ${MAX_GUESSES - guesses.length} guesses left.` : '';
-  $('status').textContent = `${feedback}${storageUnavailable ? `${feedback ? ' ' : ''}Progress can’t be saved on this device.` : ''}`;
-  if (state === 'playing') guessInput.focus();
-  else $('result').querySelector('h3').focus();
+  const solved = isSolved(guesses, puzzle.answer.id);
+  $('guess-feedback').textContent = solved ? '' : `${guess.name} is not today’s answer.`;
+  $('status').textContent = storageUnavailable ? 'Progress can’t be saved on this device.' : '';
+  if (solved) $('result').querySelector('h3').focus();
+  else if (matchMedia('(pointer: coarse)').matches) guessInput.blur();
+  else guessInput.focus();
 }
 
 guessInput.addEventListener('input', () => {
@@ -364,10 +471,10 @@ function drawStats() {
     const [setId, day, savedMode] = key.split('/');
     if (setId !== set.id || !Object.hasOwn(MODES, savedMode) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || day > date) continue;
     const savedPuzzle = getPuzzle(set, savedMode, day);
-    const state = puzzleState(cleanGuesses(history, savedPuzzle), savedPuzzle.answer.id);
-    if (state === 'playing') continue;
+    const savedGuesses = cleanGuesses(history, savedPuzzle);
+    if (!savedGuesses.length) continue;
     stats[savedMode].played++;
-    if (state === 'won') {
+    if (isSolved(savedGuesses, savedPuzzle.answer.id)) {
       stats[savedMode].won++;
       wins.add(day);
     }
@@ -395,10 +502,18 @@ function showDialog(kind) {
   if (kind === 'stats') drawStats();
   else if (kind === 'help') {
     $('dialog-title').textContent = 'How to play';
-    dialogBody.append(node('p', '', 'Pick one of the five daily puzzles. Type a name and choose a suggestion, or use the arrow keys and Enter. You have eight guesses per mode.'));
+    dialogBody.append(node('p', '', 'Type a name and choose a suggestion, or use the arrow keys and Enter. Keep guessing until you solve it.'));
     const list = node('dl', 'help-list');
     for (const data of Object.values(MODES)) list.append(node('dt', '', data.name), node('dd', '', data.intro));
-    dialogBody.append(list, node('p', '', 'A new puzzle drops at midnight UTC. Results are saved locally and can be shared without the answer.'));
+    const key = node('ul', 'legend');
+    for (const [state, label] of [['match', 'Exact'], ['partial', 'Partial'], ['miss', 'Incorrect'], ['unknown', 'Not compared']]) {
+      const item = node('li');
+      const swatch = node('span', `legend-mark ${state}`);
+      swatch.setAttribute('aria-hidden', 'true');
+      item.append(swatch, node('span', '', label));
+      key.append(item);
+    }
+    dialogBody.append(list, key, node('p', '', 'Range and Cost arrows point toward the answer. Unlocked clues stay hidden until you reveal them. Item rankings come from a fixed snapshot. Puzzles reset at midnight UTC.'));
   } else {
     $('dialog-title').textContent = 'Data & credits';
     dialogBody.append(node('p', '', set ? `Set ${set.id}: ${set.name} · Patch ${set.patch}` : 'The current set could not be loaded.'));
@@ -424,7 +539,10 @@ function updateClock() {
     if (dialog.open && dialogKind === 'stats') showDialog('stats');
   }
   const seconds = Math.ceil((Date.parse(today) + DAY_MS - now.getTime()) / 1000);
-  $('countdown').textContent = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
+  const countdown = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
+  $('countdown').textContent = countdown;
+  const resultCountdown = $('result-countdown');
+  if (resultCountdown) resultCountdown.textContent = countdown;
 }
 
 async function fetchJson(path) {
@@ -479,8 +597,7 @@ async function start() {
     link.dataset.mode = key;
     const icon = node('span', 'mode-icon');
     icon.innerHTML = svg(key);
-    const label = node('span', 'mode-text');
-    label.append(node('b', '', MODES[key].name), node('small', '', MODES[key].label));
+    const label = node('span', 'mode-text', MODES[key].name);
     link.append(icon, label);
     return link;
   }));

@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  MODES, MAX_GUESSES, DAY_MS, dayKey, getPuzzle, compareUnits, findOptions, cleanGuesses,
-  puzzleState, shareResult,
+  MODES, DAY_MS, dayKey, getPuzzle, compareUnits, findOptions, cleanGuesses,
+  isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues,
 } from '../docs/game.mjs';
 import { validateSet } from '../scripts/validate-set.mjs';
 
@@ -56,10 +56,24 @@ test('the UTC boundary increments every track and unit array ordering does not c
 
 test('classic compares shared traits, direction, and empty classes independently', () => {
   const [ahri, neeko] = ['Ahri', 'Neeko'].map((name) => set.units.find((unit) => unit.name === name));
-  assert.deepEqual(compareUnits(neeko, ahri).map(({ state }) => state), ['miss', 'match', 'miss', 'match', 'match', 'up']);
-  assert.deepEqual(compareUnits(ahri, neeko).map(({ state }) => state), ['miss', 'match', 'miss', 'match', 'match', 'down']);
+  assert.deepEqual(compareUnits(neeko, ahri).map(({ state }) => state), ['miss', 'match', 'miss', 'match', 'match', 'match', 'up']);
+  assert.deepEqual(compareUnits(ahri, neeko).map(({ state }) => state), ['miss', 'match', 'miss', 'match', 'match', 'match', 'down']);
   assert.equal(compareUnits({ ...ahri, origins: [...ahri.origins, 'Extra'] }, ahri)[1].state, 'partial');
   assert.equal(compareUnits({ ...ahri, classes: [] }, { ...neeko, classes: [] })[2].state, 'match');
+});
+
+test('Classic compares documented gender and leaves undocumented guesses neutral', () => {
+  const [ahri, braum, baron] = ['Ahri', 'Braum', 'Baron Nashor'].map((name) => set.units.find((unit) => unit.name === name));
+  const gender = (guess, answer) => compareUnits(guess, answer).find(({ key }) => key === 'gender');
+  assert.equal(gender(ahri, ahri).state, 'match');
+  assert.equal(gender(braum, ahri).state, 'miss');
+  assert.equal(gender(braum, baron).state, 'unknown');
+  assert.deepEqual(gender(baron, braum), { key: 'gender', label: 'Gender', value: '—', state: 'unknown' });
+  assert.equal(gender(baron, baron).state, 'unknown');
+  assert.equal(set.units.filter((unit) => !unit.gender).length, 1);
+  const puzzle = { mode: 'classic', number: 1, answer: ahri, options: [baron, ahri] };
+  assert.match(shareResult(set, puzzle, [baron.id, ahri.id]), /⬜/);
+  assert.throws(() => validateSet({ ...set, units: [{ ...ahri, gender: 'unknown' }, ...set.units.slice(1)] }), /gender must be/);
 });
 
 test('search handles punctuation and keeps the two Akali variants distinct', () => {
@@ -69,15 +83,81 @@ test('search handles punctuation and keeps the two Akali variants distinct', () 
   assert.deepEqual(findOptions(set.units, [variants[0].id], 'akali'), [variants[1]]);
 });
 
-test('a restored game cannot replay guesses past a solve or the cap, and sharing hides the answer', () => {
+test('all Set 19 champions resolve pinned portrait URLs and Akali variants use distinct official icons', () => {
+  const urls = set.units.map((unit) => championPortraitUrl(set, unit));
+  assert.ok(urls.every(Boolean));
+  assert.equal(new Set(urls).size, set.units.length);
+  assert.deepEqual(findOptions(set.units, [], 'akali').map((unit) => championPortraitUrl(set, unit)), [
+    'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_AkaliKDA19.png',
+    'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png',
+  ]);
+});
+
+test('portrait paths use feed metadata and packs can omit portraits', () => {
+  const { dataDragonVersion, itemIcons, ...historical } = set;
+  historical.units = set.units.map(({ portrait, ...unit }) => unit);
+  historical.augments = set.augments.map(({ image, ...entry }) => entry);
+  assert.doesNotThrow(() => validateSet(historical));
+  assert.equal(championPortraitUrl(historical, historical.units[0]), null);
+  assert.equal(championPortraitUrl(set, set.augments[0]), null);
+
+  const unit = { ...set.units[0], portrait: { group: 'another-group', icon: 'not-the-unit-id.png' } };
+  assert.equal(championPortraitUrl(set, unit), `https://ddragon.leagueoflegends.com/cdn/${dataDragonVersion}/img/another-group/not-the-unit-id.png`);
+  assert.throws(() => validateSet({ ...historical, units: set.units }), /portrait requires a pinned Data Dragon version/);
+  const invalid = { ...unit, portrait: { ...unit.portrait, icon: '../champion.png' } };
+  assert.equal(championPortraitUrl(set, invalid), null);
+  assert.throws(() => validateSet({ ...set, units: [invalid, ...set.units.slice(1)] }), /PNG icon filename/);
+});
+
+test('all ranked item names map to pinned official icons without changing the loadouts', () => {
+  const names = [...new Set(set.units.flatMap(({ items }) => items ?? []))].sort();
+  assert.deepEqual(Object.keys(set.itemIcons).sort(), names);
+  const urls = names.map((name) => dataDragonImageUrl(set, set.itemIcons[name]));
+  assert.ok(urls.every(Boolean));
+  assert.equal(new Set(urls).size, names.length);
+  assert.equal(dataDragonImageUrl(set, set.itemIcons['Hand of Justice']),
+    'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HandOfJustice.png');
+  assert.equal(dataDragonImageUrl(set, undefined), null);
+  const malformed = { ...set, itemIcons: { 'Hand of Justice': { group: '../tft-item', icon: 'DA_HandOfJustice.png' } } };
+  assert.throws(() => validateSet(malformed), /Hand of Justice: an item icon requires/);
+});
+
+test('alternate modes unlock the intended clues without revealing their values early', () => {
+  const answer = { classes: ['Sentinel'], origins: ['K/DA'], ability: { name: 'Encore' }, cost: 4 };
+  const clues = (mode, count, revealed) => getModeClues({ mode, answer }, count, revealed);
+  assert.deepEqual(clues('ability', 2, ['Class']), [{ label: 'Class', remaining: 1, value: null }, { label: 'Origin', remaining: 3, value: null }]);
+  assert.deepEqual(clues('ability', 3), [{ label: 'Class', remaining: 0, value: null }, { label: 'Origin', remaining: 2, value: null }]);
+  assert.deepEqual(clues('ability', 5, ['Origin']).map(({ value }) => value), [null, 'K/DA']);
+  assert.deepEqual(clues('item', 1, ['Origin', 'Ability name']).map(({ value }) => value), ['K/DA', null]);
+  assert.deepEqual(clues('item', 3).map(({ value }) => value), [null, null]);
+  assert.deepEqual(clues('item', 3, ['Ability name']).map(({ value }) => value), [null, 'Encore']);
+  assert.deepEqual(clues('trait', 2, ['Gold cost']), [{ label: 'Gold cost', remaining: 1, value: null }]);
+  assert.deepEqual(clues('trait', 3, ['Gold cost']), [{ label: 'Gold cost', remaining: 0, value: '4g' }]);
+  assert.deepEqual(clues('augment', 8), []);
+});
+
+test('all Set 19 augments have official icon metadata, including filenames containing a plus', () => {
+  const urls = set.augments.map(({ image }) => dataDragonImageUrl(set, image));
+  assert.ok(urls.every(Boolean));
+  const augment = set.augments.find(({ id }) => id === 'DA_AllThatShimmers+');
+  assert.match(dataDragonImageUrl(set, augment.image), /\/tft-augment\/DA_AllThatShimmers%2B\.png$/);
+  assert.doesNotThrow(() => validateSet({ ...set, augments: set.augments.map(({ image, ...entry }) => entry) }));
+});
+
+test('a restored game keeps guesses past eight, stops at a solve, and shares only the guess count and tiles', () => {
   const puzzle = getPuzzle(set, 'classic', '2026-12-09');
   const wrong = puzzle.options.filter((unit) => unit.id !== puzzle.answer.id).map(({ id }) => id);
   const restored = cleanGuesses(['invalid', wrong[0], wrong[0], puzzle.answer.id, wrong[1]], puzzle);
   assert.deepEqual(restored, [wrong[0], puzzle.answer.id]);
-  assert.equal(puzzleState(restored, puzzle.answer.id), 'won');
-  assert.equal(cleanGuesses(wrong, puzzle).length, MAX_GUESSES);
-  assert.equal(puzzleState(cleanGuesses(wrong, puzzle), puzzle.answer.id), 'lost');
-  assert.ok(!shareResult(set, puzzle, restored).includes(puzzle.answer.name));
+  const continued = wrong.slice(0, 9);
+  assert.deepEqual(cleanGuesses(continued, puzzle), continued);
+  assert.equal(isSolved(continued, puzzle.answer.id), false);
+  const solved = cleanGuesses([...continued, puzzle.answer.id, wrong[9]], puzzle);
+  assert.deepEqual(solved, [...continued, puzzle.answer.id]);
+  assert.equal(isSolved(solved, puzzle.answer.id), true);
+  const shared = shareResult(set, puzzle, solved);
+  assert.equal(shared.split('\n')[1], '10 guesses');
+  assert.ok(!shared.includes(puzzle.answer.name));
 });
 
 test('set validation rejects data that would leave a mode unplayable', () => {
