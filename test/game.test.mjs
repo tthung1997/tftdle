@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import {
   MODES, DAY_MS, dayKey, shiftDay, nextResetAt, getPuzzle, compareUnits, findOptions, cleanGuesses,
-  isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues,
+  isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard,
 } from '../docs/game.mjs';
 import { validateSet } from '../scripts/validate-set.mjs';
 
@@ -73,6 +73,43 @@ test('Pacific reset deadlines follow daylight saving and allow 23- and 25-hour d
   }
   assert.equal(nextResetAt('2026-03-08') - nextResetAt('2026-03-07'), DAY_MS - 3_600_000);
   assert.equal(nextResetAt('2026-11-01') - nextResetAt('2026-10-31'), DAY_MS + 3_600_000);
+});
+
+test('scorecard shows seven Pacific dates and counts multiple solves on a day as one streak day', () => {
+  const today = '2026-12-16';
+  const yesterday = shiftDay(today, -1);
+  const twoDaysAgo = shiftDay(today, -2);
+  const oldDay = shiftDay(today, -7);
+  const key = (day, mode) => `${set.id}/${day}/${mode}`;
+  const answer = (day, mode) => getPuzzle(set, mode, day).answer.id;
+  const classic = getPuzzle(set, 'classic', today);
+  const progress = {
+    [key(oldDay, 'classic')]: [answer(oldDay, 'classic')],
+    [key(twoDaysAgo, 'classic')]: [answer(twoDaysAgo, 'classic')],
+    [key(yesterday, 'classic')]: [answer(yesterday, 'classic')],
+    [key(yesterday, 'trait')]: [answer(yesterday, 'trait')],
+    [key(today, 'classic')]: [classic.options.find(({ id }) => id !== classic.answer.id).id],
+    [key(today, 'ability')]: ['not-a-valid-id'],
+    [`clues/${key(today, 'item')}`]: ['Gold cost'],
+    [`other/${today}/item`]: [answer(today, 'item')],
+    [key(shiftDay(today, 1), 'augment')]: [answer(shiftDay(today, 1), 'augment')],
+  };
+  const card = getScorecard(set, today, progress);
+  assert.deepEqual(card.total, { played: 5, solved: 4 });
+  assert.deepEqual(card.modes.classic, { played: 4, solved: 3 });
+  assert.deepEqual(card.modes.ability, { played: 0, solved: 0 });
+  assert.equal(card.streak, 2);
+  assert.deepEqual(card.recentDays, [
+    { day: '2026-12-10', solved: false }, { day: '2026-12-11', solved: false },
+    { day: '2026-12-12', solved: false }, { day: '2026-12-13', solved: false },
+    { day: '2026-12-14', solved: true }, { day: '2026-12-15', solved: true },
+    { day: '2026-12-16', solved: false },
+  ]);
+  progress[key(today, 'classic')].push(classic.answer.id);
+  const updated = getScorecard(set, today, progress);
+  assert.equal(updated.streak, 3);
+  assert.equal(updated.recentDays.at(-1).solved, true);
+  assert.equal(getScorecard(set, shiftDay(today, 3), progress).streak, 0);
 });
 
 test('classic compares shared traits, direction, and empty classes independently', () => {

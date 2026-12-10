@@ -1,6 +1,6 @@
 import {
-  MODES, CLASSIC_COLUMNS, dayKey, shiftDay, nextResetAt, normalize, getPuzzle, compareUnits,
-  findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues,
+  MODES, CLASSIC_COLUMNS, dayKey, nextResetAt, normalize, getPuzzle, compareUnits,
+  findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard,
 } from './game.mjs';
 
 const icons = {
@@ -18,7 +18,9 @@ const icons = {
   lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   cost: '<circle cx="12" cy="12" r="8"/><path d="m12 8 3 4-3 4-3-4Z"/>',
   share: '<path d="M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9"/>',
+  external: '<path d="M13 5h6v6m0-6-8 8m7 1v5H5V6h5"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  check: '<path d="m5 12 4 4L19 6" stroke-width="2.5"/>',
   up: '<path d="M12 21V3m-8 8 8-8 8 8" stroke-width="3"/>',
   down: '<path d="M12 3v18m-8-8 8 8 8-8" stroke-width="3"/>',
 };
@@ -33,6 +35,7 @@ const node = (tag, className, text) => {
 const modeIds = Object.keys(MODES);
 const storageKey = 'draft-dossier:progress:v1'; // Keep progress saved before the rename.
 const dateFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+const weekdayFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', weekday: 'short' });
 const cellLabels = { match: 'Exact match', partial: 'Partial match', miss: 'Not a match', up: 'Answer is higher', down: 'Answer is lower', unknown: 'Not compared' };
 const comparisonWraps = new Map([
   ['Choreographer', 'Cho\u00adre\u00adog\u00adra\u00adpher'],
@@ -467,68 +470,168 @@ function drawStats() {
     dialogBody.append(node('p', '', 'Play a daily puzzle to start your scorecard.'));
     return;
   }
-  const stats = Object.fromEntries(modeIds.map((key) => [key, { played: 0, won: 0 }]));
-  const wins = new Set();
-  for (const [key, history] of Object.entries(getProgress())) {
-    const [setId, day, savedMode] = key.split('/');
-    if (setId !== set.id || !Object.hasOwn(MODES, savedMode) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || day > date) continue;
-    const savedPuzzle = getPuzzle(set, savedMode, day);
-    const savedGuesses = cleanGuesses(history, savedPuzzle);
-    if (!savedGuesses.length) continue;
-    stats[savedMode].played++;
-    if (isSolved(savedGuesses, savedPuzzle.answer.id)) {
-      stats[savedMode].won++;
-      wins.add(day);
-    }
+  const { modes, total, streak, recentDays } = getScorecard(set, date, getProgress());
+  const recent = node('section', 'stats-recent');
+  const recentHead = node('div', 'stats-heading');
+  recentHead.append(node('h3', '', 'Last 7 days'), node('b', '', `${streak}-day streak`));
+  const calendar = node('ol', 'stats-calendar');
+  calendar.setAttribute('role', 'list');
+  for (const { day, solved } of recentDays) {
+    const item = node('li');
+    const entry = node('time', 'stats-day');
+    entry.dateTime = day;
+    if (day === date) entry.setAttribute('aria-current', 'date');
+    const dayDate = new Date(day);
+    entry.append(node('span', 'sr-only', `${dateFormat.format(dayDate)}: ${solved ? 'Solved at least one puzzle' : 'No puzzles solved'}.`));
+    const mark = node('span', solved ? 'stats-hex solved' : 'stats-hex');
+    mark.setAttribute('aria-hidden', 'true');
+    if (solved) mark.innerHTML = svg('check');
+    else mark.append(node('span', 'stats-dot'));
+    const label = node('span', 'stats-day-label', day === date ? 'Today' : weekdayFormat.format(dayDate));
+    label.setAttribute('aria-hidden', 'true');
+    entry.append(mark, label);
+    item.append(entry);
+    calendar.append(item);
   }
-  let point = wins.has(date) ? date : shiftDay(date, -1);
-  let streak = 0;
-  while (wins.has(point)) {
-    streak++;
-    point = shiftDay(point, -1);
-  }
-  dialogBody.append(node('p', '', `Set ${set.id} · ${streak} day${streak === 1 ? '' : 's'} in a row with at least one solve.`));
+  const legend = node('p', 'stats-key');
+  const check = node('span');
+  check.innerHTML = svg('check');
+  legend.append(check, document.createTextNode('At least one puzzle solved'));
+  recent.append(recentHead, calendar, legend);
+
+  const breakdown = node('section', 'stats-breakdown');
+  const breakdownHead = node('div', 'stats-heading');
+  breakdownHead.append(node('h3', '', 'By mode'), node('b', '', `${total.solved} / ${total.played} solved`));
   const list = node('ul', 'stats-list');
+  list.setAttribute('role', 'list');
   for (const key of modeIds) {
     const item = node('li');
-    item.append(node('span', '', MODES[key].name), node('b', '', `${stats[key].won} / ${stats[key].played} solved`));
+    const name = node('span', 'stats-mode');
+    const icon = node('span', 'mode-icon');
+    icon.innerHTML = svg(key);
+    name.append(icon, node('span', '', MODES[key].name));
+    const { solved, played } = modes[key];
+    const track = node('span', 'stats-track');
+    track.setAttribute('aria-hidden', 'true');
+    if (solved > 0) {
+      const fill = node('span', 'stats-fill');
+      fill.style.width = `${solved / played * 100}%`;
+      track.append(fill);
+    }
+    const count = node('span', 'stats-count', played ? `${solved} / ${played}` : 'Not played');
+    if (played) count.append(node('span', 'sr-only', ' solved'));
+    item.append(name, track, count);
     list.append(item);
   }
-  dialogBody.append(list, node('small', '', storageUnavailable ? 'Progress is only kept for this visit.' : 'Scores are stored in this browser.'));
+  breakdown.append(breakdownHead, list);
+  if (!total.played) breakdown.append(node('p', 'stats-empty', 'Make a guess to get started.'));
+  dialogBody.append(
+    node('p', 'stats-set', `Set ${set.id}: ${set.name}`),
+    recent,
+    breakdown,
+    node('p', 'stats-storage', storageUnavailable ? 'Progress is only kept for this visit.' : 'Scores are stored in this browser.'),
+  );
+}
+
+function drawHelp() {
+  $('dialog-title').textContent = 'How to play';
+  const intro = node('section', 'dialog-feature');
+  intro.append(
+    node('h3', '', 'Make a guess'),
+    node('p', '', 'Type a name and pick a suggestion. Use arrow keys and Enter on a keyboard. Keep guessing until you solve it.'),
+  );
+
+  const modes = node('section', 'dialog-section');
+  const list = node('dl', 'help-list');
+  for (const key of modeIds) {
+    const row = node('div', 'help-mode');
+    const icon = node('span', 'mode-icon');
+    icon.innerHTML = svg(key);
+    const title = node('dt');
+    title.append(icon, node('span', '', MODES[key].name));
+    row.append(title, node('dd', '', MODES[key].intro));
+    list.append(row);
+  }
+  modes.append(node('h3', '', 'Five puzzle modes'), list);
+
+  const feedback = node('section', 'dialog-section');
+  const legend = node('ul', 'legend');
+  legend.setAttribute('role', 'list');
+  for (const [state, label] of [['match', 'Exact'], ['partial', 'Partial'], ['miss', 'Incorrect'], ['unknown', 'Not compared']]) {
+    const item = node('li');
+    const swatch = node('span', `legend-mark ${state}`);
+    swatch.setAttribute('aria-hidden', 'true');
+    item.append(swatch, node('span', '', label));
+    legend.append(item);
+  }
+  const arrows = node('p', 'help-arrows');
+  const directions = node('span');
+  directions.innerHTML = svg('up') + svg('down');
+  arrows.append(directions, document.createTextNode('Range and Cost arrows point toward the answer.'));
+  feedback.append(node('h3', '', 'Classic feedback'), legend, arrows);
+
+  const notes = node('ul', 'help-notes');
+  notes.setAttribute('role', 'list');
+  for (const [icon, copy] of [
+    ['lock', 'Unlocked clues stay hidden until you reveal them.'],
+    ['item', 'Item rankings come from a fixed snapshot.'],
+    ['clock', 'Puzzles reset at midnight Pacific time.'],
+  ]) {
+    const item = node('li');
+    const mark = node('span', 'mode-icon');
+    mark.innerHTML = svg(icon);
+    item.append(mark, node('span', '', copy));
+    notes.append(item);
+  }
+  dialogBody.append(intro, modes, feedback, notes);
+}
+
+function drawSources() {
+  $('dialog-title').textContent = 'Data & credits';
+  if (set) {
+    const edition = node('section', 'dialog-feature credits-set');
+    edition.append(node('h3', '', `Set ${set.id}: ${set.name}`), node('span', 'edition-chip', `Patch ${set.patch}`));
+    dialogBody.append(edition);
+  } else {
+    dialogBody.append(node('p', '', 'The current set could not be loaded.'));
+  }
+  if (set?.sources?.length) {
+    const sources = node('section', 'dialog-section');
+    const list = node('ul', 'source-list');
+    list.setAttribute('role', 'list');
+    for (const source of set.sources) {
+      const item = node('li');
+      const link = node('a');
+      const icon = node('span', 'mode-icon');
+      icon.innerHTML = svg('external');
+      link.href = source.url;
+      link.append(node('span', '', source.name), icon);
+      item.append(link);
+      list.append(item);
+    }
+    sources.append(node('h3', '', 'Set data sources'), list);
+    dialogBody.append(sources);
+  }
+  const notice = node('section', 'dialog-section credits-notice');
+  notice.append(
+    node('h3', '', 'Fan project'),
+    node('p', '', 'This fan project isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.'),
+  );
+  dialogBody.append(notice);
 }
 
 function showDialog(kind) {
+  const resetScroll = !dialog.open || dialogKind !== kind;
   dialogKind = kind;
+  dialog.dataset.kind = kind;
   dialogBody.replaceChildren();
+  if (kind === 'help') dialogBody.tabIndex = 0;
+  else dialogBody.removeAttribute('tabindex');
   if (kind === 'stats') drawStats();
-  else if (kind === 'help') {
-    $('dialog-title').textContent = 'How to play';
-    dialogBody.append(node('p', '', 'Type a name and choose a suggestion, or use the arrow keys and Enter. Keep guessing until you solve it.'));
-    const list = node('dl', 'help-list');
-    for (const data of Object.values(MODES)) list.append(node('dt', '', data.name), node('dd', '', data.intro));
-    const key = node('ul', 'legend');
-    for (const [state, label] of [['match', 'Exact'], ['partial', 'Partial'], ['miss', 'Incorrect'], ['unknown', 'Not compared']]) {
-      const item = node('li');
-      const swatch = node('span', `legend-mark ${state}`);
-      swatch.setAttribute('aria-hidden', 'true');
-      item.append(swatch, node('span', '', label));
-      key.append(item);
-    }
-    dialogBody.append(list, key, node('p', '', 'Range and Cost arrows point toward the answer. Unlocked clues stay hidden until you reveal them. Item rankings come from a fixed snapshot. Puzzles reset at midnight Pacific time.'));
-  } else {
-    $('dialog-title').textContent = 'Data & credits';
-    dialogBody.append(node('p', '', set ? `Set ${set.id}: ${set.name} · Patch ${set.patch}` : 'The current set could not be loaded.'));
-    const sources = node('ul', 'sources');
-    for (const source of set?.sources ?? []) {
-      const link = node('a', '', source.name);
-      link.href = source.url;
-      const item = node('li');
-      item.append(link);
-      sources.append(item);
-    }
-    dialogBody.append(sources, node('p', '', 'This fan project isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.'));
-  }
+  else if (kind === 'help') drawHelp();
+  else drawSources();
   if (!dialog.open) dialog.showModal();
+  if (resetScroll) dialogBody.scrollTop = 0;
 }
 
 function updateClock() {
