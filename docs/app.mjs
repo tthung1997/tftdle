@@ -59,6 +59,7 @@ let resetAt = nextResetAt(date);
 let guesses = [];
 let options = [];
 let choice = -1;
+let optionPress = null;
 let sessionProgress = {};
 let storageUnavailable = false;
 
@@ -132,12 +133,19 @@ function badge(entry, labeled = false) {
 }
 
 function collapseOptions() {
+  optionPress = null;
   options = [];
   choice = -1;
   suggestions.replaceChildren();
   suggestions.hidden = true;
   guessInput.setAttribute('aria-expanded', 'false');
   guessInput.removeAttribute('aria-activedescendant');
+}
+
+function endOptionPress() {
+  if (!optionPress) return;
+  optionPress = null;
+  if (document.activeElement !== guessInput) collapseOptions();
 }
 
 function setChoice(index) {
@@ -157,6 +165,7 @@ function showOptions(showAll = false) {
   options = findOptions(puzzle.options, guesses, guessInput.value).slice(0, 12);
   if (!options.length) return collapseOptions();
   choice = -1;
+  optionPress = null;
   guessInput.removeAttribute('aria-activedescendant');
   suggestions.replaceChildren(...options.map((entry, index) => {
     const item = node('li', 'suggestion');
@@ -170,7 +179,10 @@ function showOptions(showAll = false) {
       cost.insertAdjacentHTML('afterbegin', svg('cost'));
       item.append(cost);
     }
-    item.addEventListener('pointerdown', (event) => event.preventDefault());
+    item.addEventListener('pointerdown', (event) => {
+      if (event.isPrimary && event.button === 0) optionPress = { id: event.pointerId, item };
+      event.preventDefault();
+    });
     item.addEventListener('click', () => submitGuess(entry));
     return item;
   }));
@@ -435,7 +447,21 @@ guessInput.addEventListener('input', () => {
   $('status').textContent = storageUnavailable ? 'Progress can’t be saved on this device.' : '';
   showOptions();
 });
-guessInput.addEventListener('blur', collapseOptions);
+guessInput.addEventListener('blur', () => {
+  // A touch can blur the input before the browser dispatches the option's click.
+  if (!optionPress) collapseOptions();
+});
+document.addEventListener('pointerdown', (event) => {
+  if (!suggestions.contains(event.target)) endOptionPress();
+});
+document.addEventListener('pointercancel', (event) => {
+  if (optionPress?.id === event.pointerId) endOptionPress();
+});
+document.addEventListener('pointerup', (event) => {
+  if (optionPress?.id === event.pointerId &&
+      !optionPress.item.contains(document.elementFromPoint(event.clientX, event.clientY))) endOptionPress();
+});
+document.addEventListener('click', endOptionPress);
 $('guess-form').querySelector('.submit').addEventListener('pointerdown', (event) => {
   if (choice !== -1) event.preventDefault();
 });
