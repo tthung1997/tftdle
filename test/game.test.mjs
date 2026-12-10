@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  MODES, DAY_MS, dayKey, getPuzzle, compareUnits, findOptions, cleanGuesses,
+  MODES, DAY_MS, dayKey, shiftDay, nextResetAt, getPuzzle, compareUnits, findOptions, cleanGuesses,
   isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues,
 } from '../docs/game.mjs';
 import { validateSet } from '../scripts/validate-set.mjs';
@@ -24,7 +24,7 @@ test('all registered sets supply valid, playable data for each mode', async () =
     validateSet(pack);
     for (const mode of Object.keys(MODES)) {
       for (let offset = 0; offset < 150; offset++) {
-        const date = dayKey(new Date(Date.parse(pack.start) + offset * DAY_MS));
+        const date = shiftDay(pack.start, offset);
         const puzzle = getPuzzle(pack, mode, date);
         assert.equal(puzzle.number, offset + 1);
         assert.ok(puzzle.options.includes(puzzle.answer));
@@ -41,9 +41,12 @@ test('all registered sets supply valid, playable data for each mode', async () =
   assert.equal(set.units.length, 94);
 });
 
-test('the UTC boundary increments every track and unit array ordering does not change the daily answer', () => {
-  const before = dayKey(new Date('2026-12-08T23:59:59.999Z'));
-  const after = dayKey(new Date('2026-12-09T00:00:00.000Z'));
+test('Pacific midnight increments every track and unit array ordering does not change the daily answer', () => {
+  const before = dayKey(new Date('2026-12-09T07:59:59.999Z'));
+  const after = dayKey(new Date('2026-12-09T08:00:00.000Z'));
+  assert.equal(before, '2026-12-08');
+  assert.equal(after, '2026-12-09');
+  assert.equal(dayKey(new Date('2026-12-09T00:00:00.000Z')), before);
   const reversed = { ...set, units: [...set.units].reverse(), augments: [...set.augments].reverse() };
   for (const mode of Object.keys(MODES)) {
     const first = getPuzzle(set, mode, before);
@@ -52,6 +55,24 @@ test('the UTC boundary increments every track and unit array ordering does not c
     assert.equal(next.number, first.number + 1);
     assert.notEqual(first.answer.id, next.answer.id);
   }
+});
+
+test('Pacific reset deadlines follow daylight saving and allow 23- and 25-hour days', () => {
+  const checks = [
+    ['2026-03-07', '2026-03-08T08:00:00Z'],
+    ['2026-03-08', '2026-03-09T07:00:00Z'],
+    ['2026-07-08', '2026-07-09T07:00:00Z'],
+    ['2026-10-31', '2026-11-01T07:00:00Z'],
+    ['2026-11-01', '2026-11-02T08:00:00Z'],
+  ];
+  for (const [day, expected] of checks) {
+    const reset = nextResetAt(day);
+    assert.equal(reset, Date.parse(expected));
+    assert.equal(dayKey(reset - 1), day);
+    assert.equal(dayKey(reset), shiftDay(day, 1));
+  }
+  assert.equal(nextResetAt('2026-03-08') - nextResetAt('2026-03-07'), DAY_MS - 3_600_000);
+  assert.equal(nextResetAt('2026-11-01') - nextResetAt('2026-10-31'), DAY_MS + 3_600_000);
 });
 
 test('classic compares shared traits, direction, and empty classes independently', () => {

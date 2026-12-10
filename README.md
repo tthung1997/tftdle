@@ -1,6 +1,6 @@
 # tftdle
 
-A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), or Augment (effect clues). Guess until you solve it; each mode resets at midnight UTC. Progress stays in your browser.
+A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), or Augment (effect clues). Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Create a JSON data pack in the same format as `docs/data/19.json`, then run `npm
 
 | Field | Contents |
 | --- | --- |
-| `id`, `name`, `patch`, `start` | Set ID as a string, display name, patch, and UTC release date (`YYYY-MM-DD`). Use a new ID, such as `19-2`, for a second snapshot of the same set. |
+| `id`, `name`, `patch`, `start` | Set ID as a string, display name, patch, and first puzzle date in Pacific time (`YYYY-MM-DD`). Use a new ID, such as `19-2`, for a second snapshot of the same set. |
 | `sources` | Named HTTPS links for the patch data and loadout source. |
 | `dataDragonVersion` | Optional pinned Data Dragon build, such as `16.24.1`. Required for champion portraits, item icons, or augment images. |
 | `itemIcons` | Optional map from ranked item display names to `{ "group": "...", "icon": "....png" }`. Use `image.group` and `image.full` from the pinned TFT item feed; requires `dataDragonVersion`. |

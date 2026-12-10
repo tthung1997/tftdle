@@ -26,7 +26,7 @@ export function validateSet(pack) {
   requireValue(pack && typeof pack.id === 'string' && /^[1-9]\d*(?:-[a-z0-9]+)*$/.test(pack.id), 'Set ID must be a positive integer string, optionally with a lowercase slug suffix.');
   requireValue(text(pack.name) && text(pack.patch), 'Set name and patch are required.');
   requireValue(typeof pack.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pack.start)
-    && Number.isFinite(Date.parse(pack.start)) && new Date(pack.start).toISOString().slice(0, 10) === pack.start, 'Set start must be a valid YYYY-MM-DD UTC date.');
+    && Number.isFinite(Date.parse(pack.start)) && new Date(pack.start).toISOString().slice(0, 10) === pack.start, 'Set start must be a valid YYYY-MM-DD date.');
   requireValue(Array.isArray(pack.sources) && pack.sources.length > 0
     && pack.sources.every((source) => text(source?.name) && isHttps(source?.url)), 'Add at least one source with a name and an HTTPS URL.');
   requireValue(pack.dataDragonVersion === undefined || isDataDragonVersion(pack.dataDragonVersion),

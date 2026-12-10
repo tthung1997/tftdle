@@ -1,5 +1,5 @@
 import {
-  MODES, CLASSIC_COLUMNS, DAY_MS, dayKey, normalize, getPuzzle, compareUnits,
+  MODES, CLASSIC_COLUMNS, dayKey, shiftDay, nextResetAt, normalize, getPuzzle, compareUnits,
   findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues,
 } from './game.mjs';
 
@@ -52,6 +52,7 @@ const packs = new Map();
 let registry, set, puzzle, dialogKind, requestId = 0;
 let mode = 'classic';
 let date = dayKey();
+let resetAt = nextResetAt(date);
 let guesses = [];
 let options = [];
 let choice = -1;
@@ -333,6 +334,7 @@ function renderResult(solved) {
   const countdown = node('b', '', $('countdown').textContent);
   countdown.id = 'result-countdown';
   reset.append(node('span', '', 'Next puzzle in'), countdown);
+  reset.title = 'Resets at midnight Pacific time';
 
   const actions = node('div', 'result-actions');
   const progress = getProgress();
@@ -479,12 +481,11 @@ function drawStats() {
       wins.add(day);
     }
   }
-  let point = Date.parse(date);
-  if (!wins.has(date)) point -= DAY_MS;
+  let point = wins.has(date) ? date : shiftDay(date, -1);
   let streak = 0;
-  while (wins.has(dayKey(new Date(point)))) {
+  while (wins.has(point)) {
     streak++;
-    point -= DAY_MS;
+    point = shiftDay(point, -1);
   }
   dialogBody.append(node('p', '', `Set ${set.id} · ${streak} day${streak === 1 ? '' : 's'} in a row with at least one solve.`));
   const list = node('ul', 'stats-list');
@@ -513,7 +514,7 @@ function showDialog(kind) {
       item.append(swatch, node('span', '', label));
       key.append(item);
     }
-    dialogBody.append(list, key, node('p', '', 'Range and Cost arrows point toward the answer. Unlocked clues stay hidden until you reveal them. Item rankings come from a fixed snapshot. Puzzles reset at midnight UTC.'));
+    dialogBody.append(list, key, node('p', '', 'Range and Cost arrows point toward the answer. Unlocked clues stay hidden until you reveal them. Item rankings come from a fixed snapshot. Puzzles reset at midnight Pacific time.'));
   } else {
     $('dialog-title').textContent = 'Data & credits';
     dialogBody.append(node('p', '', set ? `Set ${set.id}: ${set.name} · Patch ${set.patch}` : 'The current set could not be loaded.'));
@@ -535,10 +536,11 @@ function updateClock() {
   const today = dayKey(now);
   if (today !== date) {
     date = today;
+    resetAt = nextResetAt(date);
     if (set) drawMode();
     if (dialog.open && dialogKind === 'stats') showDialog('stats');
   }
-  const seconds = Math.ceil((Date.parse(today) + DAY_MS - now.getTime()) / 1000);
+  const seconds = Math.ceil((resetAt - now.getTime()) / 1000);
   const countdown = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
   $('countdown').textContent = countdown;
   const resultCountdown = $('result-countdown');

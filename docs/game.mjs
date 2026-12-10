@@ -17,7 +17,25 @@ export const CLASSIC_COLUMNS = [
 ];
 export const GENDERS = ['Female', 'Male', 'Nonbinary'];
 export const DAY_MS = 86_400_000;
-export const dayKey = (date = new Date()) => date.toISOString().slice(0, 10);
+const pacificZone = 'America/Los_Angeles';
+const pacificDate = new Intl.DateTimeFormat('en-US', { timeZone: pacificZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+const pacificOffset = new Intl.DateTimeFormat('en-US', { timeZone: pacificZone, timeZoneName: 'longOffset' });
+
+export function dayKey(date = new Date()) {
+  const { year, month, day } = Object.fromEntries(pacificDate.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${year}-${month}-${day}`;
+}
+
+export const shiftDay = (day, days) => new Date(Date.parse(day) + days * DAY_MS).toISOString().slice(0, 10);
+
+export function nextResetAt(day) {
+  const midnight = `${shiftDay(day, 1)}T00:00:00`;
+  const offsetAt = (time) => pacificOffset.formatToParts(time).find(({ type }) => type === 'timeZoneName').value.slice(3);
+  // Recover the offset at Pacific midnight, not at the UTC date boundary.
+  const estimate = Date.parse(midnight + offsetAt(Date.parse(`${midnight}Z`)));
+  return Date.parse(midnight + offsetAt(estimate));
+}
+
 export const puzzleNumber = (start, day) => Math.max(0, Math.floor((Date.parse(day) - Date.parse(start)) / DAY_MS)) + 1;
 export const normalize = (text) => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9+]/g, '');
 
