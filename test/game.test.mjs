@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import {
   MODES, DAY_MS, dayKey, shiftDay, nextResetAt, getPuzzle, compareUnits, findOptions, cleanGuesses,
-  isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard,
+  isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard, getPackFileIds, isDayKey,
 } from '../docs/game.mjs';
 import { validateSet } from '../scripts/validate-set.mjs';
 
@@ -17,16 +17,31 @@ test('all registered sets supply valid, playable data for each mode', async () =
   const registry = await load('sets');
   assert.ok(registry.sets.some(({ id }) => id === registry.active));
   assert.equal(new Set(registry.sets.map(({ id }) => id)).size, registry.sets.length);
-  for (const { id, name } of registry.sets) {
-    const pack = await load(id);
-    assert.equal(pack.id, id);
-    assert.equal(pack.name, name);
-    validateSet(pack);
+  for (const record of registry.sets) {
+    const { id, name, revisions = [] } = record;
+    const base = await load(id);
+    let previous = base.start;
+    for (const effective of revisions) {
+      assert.ok(isDayKey(effective) && effective > previous);
+      previous = effective;
+    }
+    const files = getPackFileIds(record, revisions.at(-1) ?? base.start);
+    const byFile = new Map(await Promise.all(files.map(async (file) => [file, file === id ? base : await load(file)])));
+    for (const pack of byFile.values()) {
+      assert.equal(pack.id, id);
+      assert.equal(pack.name, name);
+      assert.equal(pack.start, base.start);
+      validateSet(pack);
+    }
+    const days = new Set([
+      ...Array.from({ length: 150 }, (_, offset) => shiftDay(base.start, offset)),
+      ...revisions.flatMap((effective) => [shiftDay(effective, -1), effective, shiftDay(effective, 1)]),
+    ]);
     for (const mode of Object.keys(MODES)) {
-      for (let offset = 0; offset < 150; offset++) {
-        const date = shiftDay(pack.start, offset);
+      for (const date of days) {
+        const pack = byFile.get(getPackFileIds(record, date).at(-1));
         const puzzle = getPuzzle(pack, mode, date);
-        assert.equal(puzzle.number, offset + 1);
+        assert.equal(puzzle.number, (Date.parse(date) - Date.parse(base.start)) / DAY_MS + 1);
         assert.ok(puzzle.options.includes(puzzle.answer));
         if (mode === 'ability') assert.ok(puzzle.answer.ability.clue);
         if (mode === 'item') assert.equal(puzzle.answer.items.length, 3);
@@ -110,6 +125,35 @@ test('scorecard shows seven Pacific dates and counts multiple solves on a day as
   assert.equal(updated.streak, 3);
   assert.equal(updated.recentDays.at(-1).solved, true);
   assert.equal(getScorecard(set, shiftDay(today, 3), progress).streak, 0);
+});
+
+test('a scheduled refresh changes future item answers without changing earlier solves or numbering', () => {
+  const before = dayKey(new Date('2026-12-09T07:59:59.999Z'));
+  const effective = dayKey(new Date('2026-12-09T08:00:00.000Z'));
+  const later = shiftDay(effective, 2);
+  const record = { id: set.id, revisions: [effective, later] };
+  const oldAnswer = getPuzzle(set, 'item', before).answer.id;
+  const replaced = new Set([oldAnswer, getPuzzle(set, 'item', effective).answer.id]);
+  const revised = { ...set, units: set.units.map(({ items, ...unit }) =>
+    items && !replaced.has(unit.id) ? { ...unit, items } : unit) };
+  const next = { ...revised, patch: 'Later fixture' };
+  const packs = new Map([[set.id, set], [`${set.id}.${effective}`, revised], [`${set.id}.${later}`, next]]);
+  const packForDay = (day) => packs.get(getPackFileIds(record, day).at(-1));
+  const oldPuzzle = getPuzzle(packForDay(before), 'item', before);
+  const newPuzzle = getPuzzle(packForDay(effective), 'item', effective);
+  assert.equal(oldPuzzle.answer.id, oldAnswer);
+  assert.ok(!replaced.has(newPuzzle.answer.id));
+  assert.equal(newPuzzle.number, oldPuzzle.number + 1);
+  assert.equal(packForDay(shiftDay(later, -1)), revised);
+  assert.equal(packForDay(later), next);
+  const progress = {
+    [`${set.id}/${before}/item`]: [oldAnswer],
+    [`${set.id}/${effective}/item`]: [newPuzzle.answer.id],
+  };
+  assert.equal(getScorecard(revised, effective, progress).modes.item.solved, 1);
+  const card = getScorecard(revised, effective, progress, packForDay);
+  assert.deepEqual(card.modes.item, { played: 2, solved: 2 });
+  assert.equal(card.streak, 2);
 });
 
 test('classic compares shared traits, direction, and empty classes independently', () => {
@@ -223,16 +267,24 @@ test('set validation rejects data that would leave a mode unplayable', () => {
   assert.throws(() => validateSet(incomplete), /Item mode needs/);
 });
 
-test('adding and activating a new pack keeps the previous set registered and prevents overwrites', async (t) => {
+async function setWorkspace(t) {
   const root = await mkdtemp(join(tmpdir(), 'tftdle-test-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'docs', 'data'), { recursive: true });
   await Promise.all([
     cp(new URL('../scripts/', import.meta.url), join(root, 'scripts'), { recursive: true }),
     cp(new URL('../docs/game.mjs', import.meta.url), join(root, 'docs', 'game.mjs')),
-    cp(new URL('../docs/data/sets.json', import.meta.url), join(root, 'docs', 'data', 'sets.json')),
-    writeFile(join(root, 'next.json'), JSON.stringify({ ...set, id: '19-test', name: 'Fixture set' })),
+    writeFile(join(root, 'docs', 'data', 'sets.json'), JSON.stringify({
+      active: set.id, sets: [{ id: set.id, name: set.name }],
+    })),
+    cp(new URL('../docs/data/19.json', import.meta.url), join(root, 'docs', 'data', '19.json')),
   ]);
+  return root;
+}
+
+test('adding and activating a new pack keeps the previous set registered and prevents overwrites', async (t) => {
+  const root = await setWorkspace(t);
+  await writeFile(join(root, 'next.json'), JSON.stringify({ ...set, id: '19-test', name: 'Fixture set' }));
   const run = () => spawnSync(process.execPath, ['scripts/add-set.mjs', 'next.json', '--activate'], { cwd: root, encoding: 'utf8' });
   const success = run();
   assert.equal(success.status, 0, success.stderr);
@@ -243,4 +295,28 @@ test('adding and activating a new pack keeps the previous set registered and pre
   const duplicate = run();
   assert.equal(duplicate.status, 1);
   assert.match(duplicate.stderr, /already exists/);
+});
+
+test('scheduling a refresh preserves the original pack and rejects backdating or replacing a revision', async (t) => {
+  const root = await setWorkspace(t);
+  const today = dayKey();
+  const effective = shiftDay(today > set.start ? today : set.start, 2);
+  const revised = { ...set, patch: 'Fixture patch' };
+  const data = (id) => join(root, 'docs', 'data', `${id}.json`);
+  const run = (day) => spawnSync(process.execPath, ['scripts/add-set.mjs', 'refresh.json', '--effective', day], { cwd: root, encoding: 'utf8' });
+  const original = await readFile(data(set.id), 'utf8');
+  await writeFile(join(root, 'refresh.json'), JSON.stringify(revised));
+  const backdated = run(today);
+  assert.equal(backdated.status, 1);
+  assert.match(backdated.stderr, /future Pacific date/);
+  const scheduled = run(effective);
+  assert.equal(scheduled.status, 0, scheduled.stderr);
+  const duplicate = run(effective);
+  assert.equal(duplicate.status, 1);
+  assert.match(duplicate.stderr, /after the start date and any scheduled refresh/);
+  assert.equal(await readFile(data(set.id), 'utf8'), original);
+  assert.deepEqual(JSON.parse(await readFile(data(`${set.id}.${effective}`), 'utf8')), revised);
+  const registry = JSON.parse(await readFile(data('sets'), 'utf8'));
+  assert.equal(registry.active, set.id);
+  assert.deepEqual(registry.sets.find(({ id }) => id === set.id).revisions, [effective]);
 });

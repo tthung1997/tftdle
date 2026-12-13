@@ -20,14 +20,20 @@ Create a JSON data pack in the same format as `docs/data/19.json`, then run `npm
 
 | Field | Contents |
 | --- | --- |
-| `id`, `name`, `patch`, `start` | Set ID as a string, display name, patch, and first puzzle date in Pacific time (`YYYY-MM-DD`). Use a new ID, such as `19-2`, for a second snapshot of the same set. |
+| `id`, `name`, `patch`, `start` | Set ID as a string, display name, patch, and first puzzle date in Pacific time (`YYYY-MM-DD`). Keep `id`, `name`, and `start` unchanged when refreshing an existing set. |
 | `sources` | Named HTTPS links for the patch data and loadout source. |
 | `dataDragonVersion` | Optional pinned Data Dragon build, such as `16.24.1`. Required for champion portraits, item icons, or augment images. |
 | `itemIcons` | Optional map from ranked item display names to `{ "group": "...", "icon": "....png" }`. Use `image.group` and `image.full` from the pinned TFT item feed; requires `dataDragonVersion`. |
 | `units` | ID, unique display name, `cost` in gold, `range` in hexes, `role`, `origins`, `classes`, and `ability.name`. Optional `gender` (`Female`, `Male`, or `Nonbinary`) adds a Classic clue. Omit it when character lore does not establish a label; the comparison then stays neutral. Add `ability.clue` and a unique three-name `items` loadout to units that should appear as Ability and Item answers. An optional `portrait` object takes `group` and `icon` from that unit's `image.group` and `image.icon` in the pinned TFT champion feed, matched by ID. |
 | `augments` | ID, unique display name, and an optional original `clue` for the answer pool. Optional `image` takes `group` and `icon` from `image.group` and `image.full` in the pinned TFT augment feed. |
 
-Keep published packs immutable so yesterday’s score can still be interpreted. Classic draws from the full unit roster, Trait from groups with at least three members, and the other modes from units and augments with authored hints or pinned loadouts. Both the command and test suite validate pack completeness.
+### Refresh an existing set
+
+Prepare a complete pack with the same set ID, name, and start date. Run `npm run add-set -- path\to\refreshed-pack.json --effective YYYY-MM-DD`, with a future Pacific date after any previously scheduled refresh. Deploy the new snapshot and registry together before midnight Pacific at the start of that date; if deployment misses the cutoff, schedule a later date before publishing.
+
+Keep published snapshots and their effective dates immutable. A refresh uses the new data starting on its effective date. Earlier puzzles and Stats still use the snapshot that applied on their date, and puzzle numbers and browser progress stay under the same set ID.
+
+Classic draws from the full unit roster, Trait from groups with at least three members, and the other modes from units and augments with authored hints or pinned loadouts. Both the command and test suite validate pack completeness.
 
 ## Data and artwork
 
@@ -35,7 +41,7 @@ Keep published packs immutable so yesterday’s score can still be interpreted. 
 
 Ability unlocks Class after three guesses and Origin after five. Item unlocks Origin after one and Ability name after three; Trait unlocks gold cost after three. Clues only reveal when selected. Augment is an effect-only puzzle; [Data Dragon augment icons](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-augments.json) appear in suggestions, submitted guesses, and the solve, not in the prompt.
 
-DataTFT supplies unit roles, traits, ranges, ability facts, and the fixed December 2026 item-ranking snapshot. The published clues use original wording. Item clues are historical associations, not live recommendations.
+DataTFT supplies unit roles, traits, ranges, ability facts, and fixed item-ranking snapshots. The December 14 revision uses the December 13 normal-item rankings. It includes a champion only if DataTFT ranked at least three items and no other champion shares the same top three. The published clues use original wording. Item clues are historical associations, not live recommendations.
 
 Set 19's Classic gender clues are curated from fictional character lore and biographies, not Riot's Data Dragon feed. Baron Nashor has no assigned label because the lore does not establish one.
 

@@ -1,5 +1,5 @@
 import {
-  MODES, CLASSIC_COLUMNS, dayKey, nextResetAt, normalize, getPuzzle, compareUnits,
+  MODES, CLASSIC_COLUMNS, dayKey, nextResetAt, normalize, getPackFileIds, getPuzzle, compareUnits,
   findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard,
 } from './game.mjs';
 
@@ -52,9 +52,10 @@ const suggestions = $('suggestions');
 const dialog = $('dialog');
 const dialogBody = $('dialog-body');
 const packs = new Map();
-let registry, set, puzzle, dialogKind, requestId = 0;
+let registryLoad, displayedRegistry, setRecord, set, puzzle, dialogKind, requestId = 0;
 let mode = 'classic';
 let date = dayKey();
+let clockDay = date;
 let resetAt = nextResetAt(date);
 let guesses = [];
 let options = [];
@@ -493,7 +494,8 @@ function drawStats() {
     dialogBody.append(node('p', '', 'Play a daily puzzle to start your scorecard.'));
     return;
   }
-  const { modes, total, streak, recentDays } = getScorecard(set, date, getProgress());
+  const { modes, total, streak, recentDays } = getScorecard(set, date, getProgress(),
+    (day) => packs.get(getPackFileIds(setRecord, day).at(-1)));
   const recent = node('section', 'stats-recent');
   const recentHead = node('div', 'stats-heading');
   recentHead.append(node('h3', '', 'Last 7 days'), node('b', '', `${streak}-day streak`));
@@ -660,11 +662,13 @@ function showDialog(kind) {
 function updateClock() {
   const now = new Date();
   const today = dayKey(now);
-  if (today !== date) {
-    date = today;
-    resetAt = nextResetAt(date);
-    if (set) drawMode();
-    if (dialog.open && dialogKind === 'stats') showDialog('stats');
+  if (today !== clockDay) {
+    clockDay = today;
+    resetAt = nextResetAt(today);
+    if (registryLoad) {
+      refreshRegistry();
+      loadRoute();
+    }
   }
   const seconds = Math.ceil((resetAt - now.getTime()) / 1000);
   const countdown = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map((part) => String(part).padStart(2, '0')).join(':');
@@ -673,38 +677,63 @@ function updateClock() {
   if (resultCountdown) resultCountdown.textContent = countdown;
 }
 
-async function fetchJson(path) {
-  const response = await fetch(new URL(path, import.meta.url));
+async function fetchJson(path, options) {
+  const response = await fetch(new URL(path, import.meta.url), options);
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${path}`);
   return response.json();
 }
 
+function showLoading(message) {
+  $('play-area').hidden = true;
+  $('load-state').hidden = false;
+  $('load-state').textContent = message;
+}
+
+function refreshRegistry() {
+  showLoading('Loading puzzle data…');
+  registryLoad = fetchJson('./data/sets.json', { cache: 'no-cache' });
+}
+
 async function loadRoute() {
-  const nextMode = location.hash.slice(1);
-  if (modeIds.includes(nextMode) || !nextMode) mode = nextMode || 'classic';
-  for (const link of $('modes').children) {
-    if (link.dataset.mode === mode) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-    link.href = `${location.search}#${link.dataset.mode}`;
-  }
-  document.querySelector('.brand').href = `${location.search}#classic`;
-  const requestedSet = new URLSearchParams(location.search).get('set');
-  const id = registry.sets.some((record) => record.id === requestedSet) ? requestedSet : registry.active;
   const request = ++requestId;
-  if (id !== set?.id) {
-    $('play-area').hidden = true;
-    $('load-state').hidden = false;
-    $('load-state').textContent = `Loading Set ${id}…`;
-    const pack = packs.get(id) ?? await fetchJson(`./data/${id}.json`);
+  const day = clockDay;
+  try {
+    const registry = await registryLoad;
     if (request !== requestId) return;
-    packs.set(id, pack);
-    set = pack;
+    const requestedSet = new URLSearchParams(location.search).get('set');
+    const record = registry.sets.find(({ id }) => id === requestedSet)
+      ?? registry.sets.find(({ id }) => id === registry.active);
+    if (!record) throw new Error('No active set is registered.');
+    const files = getPackFileIds(record, day);
+    const missing = files.filter((file) => !packs.has(file));
+    if (missing.length) {
+      showLoading(`Loading Set ${record.id}…`);
+      await Promise.all(missing.map(async (file) => {
+        packs.set(file, await fetchJson(`./data/${file}.json`));
+      }));
+      if (request !== requestId) return;
+    }
+    date = day;
+    setRecord = record;
+    set = packs.get(files.at(-1));
+    const nextMode = location.hash.slice(1);
+    if (modeIds.includes(nextMode) || !nextMode) mode = nextMode || 'classic';
+    for (const link of $('modes').children) link.href = `${location.search}#${link.dataset.mode}`;
+    document.querySelector('.brand').href = `${location.search}#classic`;
+    const picker = $('set-select');
+    if (registry !== displayedRegistry) {
+      picker.replaceChildren(...registry.sets.map(({ id, name }) => new Option(`Set ${id}: ${name}`, id)));
+      $('set-picker').hidden = registry.sets.length < 2;
+      displayedRegistry = registry;
+    }
+    picker.value = record.id;
+    drawMode();
+    $('load-state').hidden = true;
+    $('play-area').hidden = false;
+    if (dialog.open && dialogKind !== 'help') showDialog(dialogKind);
+  } catch (error) {
+    if (request === requestId) fail(error);
   }
-  $('set-select').value = id;
-  drawMode();
-  $('load-state').hidden = true;
-  $('play-area').hidden = false;
-  if (dialog.open && dialogKind !== 'help') showDialog(dialogKind);
 }
 
 function fail(error) {
@@ -729,18 +758,15 @@ async function start() {
     link.append(icon, label);
     return link;
   }));
-  registry = await fetchJson('./data/sets.json');
-  for (const pack of registry.sets) $('set-select').add(new Option(`Set ${pack.id}: ${pack.name}`, pack.id));
-  $('set-picker').hidden = registry.sets.length < 2;
   $('set-select').addEventListener('change', (event) => {
     const url = new URL(location.href);
     url.searchParams.set('set', event.target.value);
     url.hash = mode;
     window.history.pushState(null, '', url);
-    loadRoute().catch(fail);
+    loadRoute();
   });
   const onRouteChange = () => {
-    if (location.hash !== '#game') loadRoute().catch(fail);
+    if (location.hash !== '#game') loadRoute();
   };
   window.addEventListener('popstate', onRouteChange);
   window.addEventListener('hashchange', onRouteChange);
@@ -753,6 +779,7 @@ async function start() {
     }
   });
   updateClock();
+  refreshRegistry();
   setInterval(updateClock, 1000);
   await loadRoute();
 }

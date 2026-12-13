@@ -1,6 +1,12 @@
 {
   "active": "19",
   "sets": [
-    { "id": "19", "name": "Prismatic Tour" }
+    {
+      "id": "19",
+      "name": "Prismatic Tour",
+      "revisions": [
+        "2026-12-14"
+      ]
+    }
   ]
 }
