@@ -28,6 +28,15 @@ export function dayKey(date = new Date()) {
 
 export const shiftDay = (day, days) => new Date(Date.parse(day) + days * DAY_MS).toISOString().slice(0, 10);
 
+export const isDayKey = (day) => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day)
+  && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day;
+
+export const packFileId = (id, effective) => effective ? `${id}.${effective}` : id;
+
+export function getPackFileIds({ id, revisions = [] }, day) {
+  return [id, ...revisions.filter((effective) => effective <= day).map((effective) => packFileId(id, effective))];
+}
+
 export function nextResetAt(day) {
   const midnight = `${shiftDay(day, 1)}T00:00:00`;
   const offsetAt = (time) => pacificOffset.formatToParts(time).find(({ type }) => type === 'timeZoneName').value.slice(3);
@@ -93,14 +102,14 @@ export function getPuzzle(set, mode, day) {
   return { mode, number, answer, options, trait };
 }
 
-export function getScorecard(set, date, progress) {
+export function getScorecard(set, date, progress, setForDay = () => set) {
   const modes = Object.fromEntries(Object.keys(MODES).map((mode) => [mode, { played: 0, solved: 0 }]));
   const total = { played: 0, solved: 0 };
   const solvedDays = new Set();
   for (const [key, history] of Object.entries(progress)) {
     const [setId, day, mode] = key.split('/');
-    if (setId !== set.id || !Object.hasOwn(modes, mode) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || day > date) continue;
-    const puzzle = getPuzzle(set, mode, day);
+    if (setId !== set.id || !Object.hasOwn(modes, mode) || !isDayKey(day) || day > date) continue;
+    const puzzle = getPuzzle(setForDay(day), mode, day);
     const guesses = cleanGuesses(history, puzzle);
     if (!guesses.length) continue;
     modes[mode].played++;
