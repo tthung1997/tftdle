@@ -1,0 +1,32 @@
+export const SMEECH_START = '2026-12-15';
+
+// Shared trait breakpoints on one-star, emblem-free boards, with Data Dragon trait filenames.
+export const SMEECH_TRAITS = {
+  Arcanist: { breakpoints: [2, 4, 6], icon: 'DA_Arcanist19.png' },
+  'Beach Pop': { breakpoints: [3, 5, 7], icon: 'DA_OceanSong19.png' },
+  Bodyguard: { breakpoints: [2, 4, 6], icon: 'DA_Bodyguard19.png' },
+  Choreographer: { breakpoints: [2, 3, 4, 5], icon: 'DA_Choreographer19.png' },
+  Classical: { breakpoints: [2, 4, 6], icon: 'DA_Virtuosos19.png' },
+  EDM: { breakpoints: [2], icon: 'DA_EDM19.png' },
+  Encore: { breakpoints: [2, 4], icon: 'DA_Encore19.png' },
+  Frontman: { breakpoints: [2, 4, 6], icon: 'DA_Frontman19.png' },
+  'Gu Feng': { breakpoints: [2, 3, 4], icon: 'DA_Heavenscale19.png' },
+  Heartsteel: { breakpoints: [1, 3, 5, 7], icon: 'DA_Heartsteel19.png' },
+  Hitmaker: { breakpoints: [2, 4], icon: 'DA_Hitmaker19.png' },
+  Hyperpop: { breakpoints: [2, 3, 4, 5], icon: 'DA_GlitterBomb19.png' },
+  Illbeats: { breakpoints: [2, 3, 4], icon: 'DA_Illbeats19.png' },
+  'Ionic Spark': { breakpoints: [3, 5, 7, 10], icon: 'DA_IonicSpark19.png' },
+  Jazz: { breakpoints: [2, 3, 4], icon: 'DA_Jazz19.png' },
+  Juggernaut: { breakpoints: [2, 4, 6], icon: 'DA_Juggernaut19.png' },
+  'K/DA': { breakpoints: [3, 5, 7, 10, 13, 15, 21], icon: 'DA_KDA19.png' },
+  Manager: { breakpoints: [2, 3, 4], icon: 'DA_Manager19.png' },
+  Pentakill: { breakpoints: [3, 5, 7], icon: 'DA_Pentakill19.png' },
+  Prodigy: { breakpoints: [2, 3, 4, 5], icon: 'DA_Prodigy19.png' },
+  'R&B': { breakpoints: [1, 2], icon: 'DA_RnB19.png' },
+  Renegade: { breakpoints: [2, 3, 4, 5], icon: 'DA_Renegade19.png' },
+  Rock: { breakpoints: [3, 4, 5, 7], icon: 'DA_DemonVision19.png' },
+  Slayer: { breakpoints: [2, 4, 6], icon: 'DA_Mosher19.png' },
+  Swiftstriker: { breakpoints: [2, 3, 4, 5], icon: 'DA_Swiftstriker19.png' },
+  Trickshot: { breakpoints: [2, 3, 4], icon: 'DA_Trickshot19.png' },
+  'True Damage': { breakpoints: [3, 5], icon: 'DA_TrueDamage19.png' },
+};

@@ -1,6 +1,6 @@
 # tftdle
 
-A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), or Augment (effect clues). Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
+A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), Augment (effect clues), or Set 19's Smeech Unlocker. Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
 
 ## Run locally
 
@@ -40,6 +40,10 @@ Classic draws from the full unit roster, Trait from groups with at least three m
 [Riot Data Dragon's TFT champion feed for build 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-champion.json) supplies Set 19 roster IDs, names, costs, and portrait metadata. Data Dragon also supplies the augment catalog and [TFT item icon metadata](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-item.json). Portraits and item icons load directly from Riot's CDN and aren't bundled with the app. Board art has no visible caption unless the image is unavailable; names remain available to screen readers. The stage artwork is original.
 
 Ability unlocks Class after three guesses and Origin after five. Item unlocks Origin after one and Ability name after three; Trait unlocks gold cost after three. Clues only reveal when selected. Augment is an effect-only puzzle; [Data Dragon augment icons](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-augments.json) appear in suggestions, submitted guesses, and the solve, not in the prompt.
+
+Smeech Unlocker shows a level 9 team with one champion missing. Exactly one eligible champion brings it to at least nine active non-unique traits. The lineups use the pinned Set 19 roster and [patch 19.1 trait breakpoints](https://www.hexandroll.com/en/guides/tft-set-19-traits/), with one-star units and no emblems or augments. Each active trait shows its current breakpoint next to its [Riot Data Dragon icon](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-trait.json). Gold cost unlocks after three guesses, and one newly activated trait unlocks after five. The daily rotation is fixed, and each Set 19 data refresh must keep its lineups uniquely solvable.
+
+The board need not fill all nine team slots. Set 19 has 168 scheduled Smeech puzzles from December 15, 2026 through May 31, 2027 (Pacific time), covering all qualifying team sizes. The 21 rare six-visible-champion puzzles appear five or six days apart, from launch day through April 2; the other sizes alternate between them. If Set 19 stays active after May 31, the rotation repeats.
 
 DataTFT supplies unit roles, traits, ranges, ability facts, and fixed item-ranking snapshots. The December 14 revision uses the December 13 normal-item rankings. It includes a champion only if DataTFT ranked at least three items and no other champion shares the same top three. The published clues use original wording. Item clues are historical associations, not live recommendations.
 

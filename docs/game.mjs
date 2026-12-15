@@ -1,10 +1,17 @@
+import { SMEECH_START, SMEECH_TRAITS } from './data/smeech19.mjs';
+import { SMEECH_BOARDS } from './data/smeech-boards.mjs';
+
 export const MODES = {
   classic: { name: 'Classic', title: 'Guess the champion', intro: 'Compare each guess with the mystery champion.' },
   ability: { name: 'Ability', title: 'Who casts this?', intro: 'Identify the champion from what their ability does.' },
   item: { name: 'Item', title: 'Whose items?', intro: 'Identify the champion from three highly rated items.' },
   trait: { name: 'Trait', title: 'Who’s missing?', intro: 'Name the champion missing from the trait lineup.' },
   augment: { name: 'Augment', title: 'Guess the augment', intro: 'Identify the augment from its effect.' },
+  smeech: { name: 'Smeech', title: 'Smeech Unlocker', intro: 'Find the missing champion who gets a level 9 board to at least 9 active non-unique traits. All units are 1-star, with no emblems or augments.' },
 };
+
+export const getModeIds = (set, day) => Object.keys(MODES)
+  .filter((mode) => mode !== 'smeech' || (set.id === '19' && day >= SMEECH_START));
 
 export const CLASSIC_COLUMNS = [
   { key: 'name', label: 'Unit' },
@@ -58,6 +65,7 @@ export function dataDragonImageUrl({ dataDragonVersion }, asset) {
 }
 
 export const championPortraitUrl = (pack, { portrait }) => dataDragonImageUrl(pack, portrait);
+export const smeechTraitIconUrl = (pack, trait) => dataDragonImageUrl(pack, { group: 'tft-trait', icon: SMEECH_TRAITS[trait]?.icon });
 
 function hash(text) {
   let value = 2166136261;
@@ -81,10 +89,56 @@ export function traitGroups(units) {
   return [...groups].filter(([, members]) => members.length >= 3).map(([id, members]) => ({ id, members }));
 }
 
+const smeechUnavailable = new Set(['DA_Smeech19', 'DA_Sona19']); // Sona unlocks at level 10.
+const smeechAkalis = new Set(['DA_AkaliKDA19', 'DA_Akali_TrueDamage19']);
+const smeechUnitRules = ({ id }) => ({
+  available: !smeechUnavailable.has(id),
+  slots: id === 'DA_BaronNashor19' ? 2 : 1,
+  akali: smeechAkalis.has(id),
+});
+const unitTraits = ({ origins, classes }) => [...origins, ...classes];
+
+export function getSmeechBoard(units, ids) {
+  const lineup = ids.map((id) => units.find((unit) => unit.id === id));
+  const akalis = ids.filter((id) => smeechUnitRules({ id }).akali).length;
+  if (new Set(ids).size !== ids.length || lineup.some((unit) => !unit || !smeechUnitRules(unit).available) || akalis > 1) {
+    throw new Error(`Invalid Smeech lineup: ${ids.join(', ')}`);
+  }
+  const slotsLeft = 9 - lineup.reduce((slots, unit) => slots + smeechUnitRules(unit).slots, 0);
+  if (slotsLeft < 1) throw new Error(`Smeech lineup has no free team slots: ${ids.join(', ')}`);
+  const counts = new Map();
+  for (const trait of lineup.flatMap(unitTraits)) counts.set(trait, (counts.get(trait) ?? 0) + 1);
+  const activeTraits = [];
+  const almostActive = new Set();
+  for (const [name, { breakpoints }] of Object.entries(SMEECH_TRAITS)) {
+    const count = counts.get(name) ?? 0;
+    const breakpoint = breakpoints.findLast((threshold) => threshold <= count);
+    if (breakpoint) activeTraits.push({ name, breakpoint });
+    else if (count === breakpoints[0] - 1) almostActive.add(name);
+  }
+  activeTraits.sort((a, b) => b.breakpoint - a.breakpoint || a.name.localeCompare(b.name));
+  const options = units.filter((unit) => {
+    const { available, slots, akali } = smeechUnitRules(unit);
+    return available && slots <= slotsLeft && !ids.includes(unit.id) && !(akalis && akali);
+  });
+  const newlyActive = (unit) => unitTraits(unit).filter((trait) => almostActive.has(trait));
+  const answers = options.filter((unit) => activeTraits.length + newlyActive(unit).length >= 9);
+  if (activeTraits.length >= 9 || answers.length !== 1) {
+    throw new Error(`Smeech lineup must need exactly one champion: ${ids.join(', ')}`);
+  }
+  const [answer] = answers;
+  return { lineup, activeTraits, answer, options, traitHint: newlyActive(answer).sort()[0] };
+}
+
 export function getPuzzle(set, mode, day) {
-  const number = puzzleNumber(set.start, day);
+  const number = puzzleNumber(mode === 'smeech' ? SMEECH_START : set.start, day);
   const seed = `${set.id}:${mode}`;
   const index = number - 1;
+  if (mode === 'smeech') {
+    if (set.id !== '19') throw new Error('Smeech Unlocker is only available in Set 19.');
+    if (day < SMEECH_START) throw new Error(`Smeech Unlocker launches on ${SMEECH_START}.`);
+    return { mode, number, ...getSmeechBoard(set.units, SMEECH_BOARDS[index % SMEECH_BOARDS.length]) };
+  }
   const options = mode === 'augment' ? set.augments : set.units;
   let pool = options;
   let trait = null;
@@ -103,12 +157,13 @@ export function getPuzzle(set, mode, day) {
 }
 
 export function getScorecard(set, date, progress, setForDay = () => set) {
-  const modes = Object.fromEntries(Object.keys(MODES).map((mode) => [mode, { played: 0, solved: 0 }]));
+  const modes = Object.fromEntries(getModeIds(set, date).map((mode) => [mode, { played: 0, solved: 0 }]));
   const total = { played: 0, solved: 0 };
   const solvedDays = new Set();
   for (const [key, history] of Object.entries(progress)) {
     const [setId, day, mode] = key.split('/');
     if (setId !== set.id || !Object.hasOwn(modes, mode) || !isDayKey(day) || day > date) continue;
+    if (mode === 'smeech' && day < SMEECH_START) continue;
     const puzzle = getPuzzle(setForDay(day), mode, day);
     const guesses = cleanGuesses(history, puzzle);
     if (!guesses.length) continue;
@@ -133,7 +188,7 @@ export function getScorecard(set, date, progress, setForDay = () => set) {
   return { modes, total, streak, recentDays };
 }
 
-export function getModeClues({ mode, answer }, guessCount, revealed = []) {
+export function getModeClues({ mode, answer, traitHint }, guessCount, revealed = []) {
   let rules;
   switch (mode) {
     case 'ability':
@@ -144,6 +199,9 @@ export function getModeClues({ mode, answer }, guessCount, revealed = []) {
       break;
     case 'trait':
       rules = [['Gold cost', 3, () => `${answer.cost}g`]];
+      break;
+    case 'smeech':
+      rules = [['Gold cost', 3, () => `${answer.cost}g`], ['Missing trait', 5, () => traitHint]];
       break;
     default:
       return [];

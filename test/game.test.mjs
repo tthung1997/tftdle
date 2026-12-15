@@ -5,9 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  MODES, DAY_MS, dayKey, shiftDay, nextResetAt, getPuzzle, compareUnits, findOptions, cleanGuesses,
+  DAY_MS, dayKey, shiftDay, nextResetAt, getPuzzle, getModeIds, compareUnits, findOptions, cleanGuesses,
   isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard, getPackFileIds, isDayKey,
+  getSmeechBoard, smeechTraitIconUrl,
 } from '../docs/game.mjs';
+import { SMEECH_START, SMEECH_TRAITS } from '../docs/data/smeech19.mjs';
+import { SMEECH_BOARDS } from '../docs/data/smeech-boards.mjs';
 import { validateSet } from '../scripts/validate-set.mjs';
 
 const load = async (file) => JSON.parse(await readFile(new URL(`../docs/data/${file}.json`, import.meta.url), 'utf8'));
@@ -37,11 +40,12 @@ test('all registered sets supply valid, playable data for each mode', async () =
       ...Array.from({ length: 150 }, (_, offset) => shiftDay(base.start, offset)),
       ...revisions.flatMap((effective) => [shiftDay(effective, -1), effective, shiftDay(effective, 1)]),
     ]);
-    for (const mode of Object.keys(MODES)) {
-      for (const date of days) {
+    for (const date of days) {
+      for (const mode of getModeIds(base, date)) {
         const pack = byFile.get(getPackFileIds(record, date).at(-1));
         const puzzle = getPuzzle(pack, mode, date);
-        assert.equal(puzzle.number, (Date.parse(date) - Date.parse(base.start)) / DAY_MS + 1);
+        const start = mode === 'smeech' ? SMEECH_START : base.start;
+        assert.equal(puzzle.number, (Date.parse(date) - Date.parse(start)) / DAY_MS + 1);
         assert.ok(puzzle.options.includes(puzzle.answer));
         if (mode === 'ability') assert.ok(puzzle.answer.ability.clue);
         if (mode === 'item') assert.equal(puzzle.answer.items.length, 3);
@@ -63,13 +67,130 @@ test('Pacific midnight increments every track and unit array ordering does not c
   assert.equal(after, '2026-12-09');
   assert.equal(dayKey(new Date('2026-12-09T00:00:00.000Z')), before);
   const reversed = { ...set, units: [...set.units].reverse(), augments: [...set.augments].reverse() };
-  for (const mode of Object.keys(MODES)) {
+  for (const mode of getModeIds(set, before)) {
     const first = getPuzzle(set, mode, before);
     const next = getPuzzle(set, mode, after);
     assert.equal(first.answer.id, getPuzzle(reversed, mode, before).answer.id);
     assert.equal(next.number, first.number + 1);
     assert.notEqual(first.answer.id, next.answer.id);
   }
+});
+
+test('every Smeech board needs exactly one eligible champion and the rotation includes high-cost teams', async () => {
+  const active = (units) => Object.entries(SMEECH_TRAITS).filter(([trait, { breakpoints }]) =>
+    units.filter((unit) => unit.origins.includes(trait) || unit.classes.includes(trait)).length >= breakpoints[0]).map(([trait]) => trait);
+  for (const pack of [set, await load('19.2026-12-14')]) {
+    const costs = new Set();
+    const answerCosts = new Set();
+    let overshootsGoal = false;
+    for (const ids of SMEECH_BOARDS) {
+      const { lineup, activeTraits, answer, traitHint, options } = getSmeechBoard(pack.units, ids);
+      const slotsUsed = lineup.reduce((slots, unit) => slots + (unit.name === 'Baron Nashor' ? 2 : 1), 0);
+      assert.ok(slotsUsed < 9);
+      assert.equal(new Set(lineup).size, lineup.length);
+      const activeNames = activeTraits.map(({ name }) => name);
+      assert.deepEqual([...activeNames].sort(), active(lineup).sort());
+      assert.ok(activeTraits.length < 9);
+      assert.ok(!activeNames.includes('Boy Band'));
+      const eligible = pack.units.filter((unit) => !lineup.includes(unit)
+        && !['Smeech', 'Sona'].includes(unit.name)
+        && slotsUsed + (unit.name === 'Baron Nashor' ? 2 : 1) <= 9
+        && !(unit.name.startsWith('Akali (') && lineup.some((member) => member.name.startsWith('Akali ('))));
+      assert.deepEqual(options, eligible);
+      assert.deepEqual(eligible.filter((unit) => active([...lineup, unit]).length >= 9), [answer]);
+      const completed = active([...lineup, answer]);
+      assert.ok(completed.includes(traitHint) && !activeNames.includes(traitHint));
+      overshootsGoal ||= completed.length > 9;
+      answerCosts.add(answer.cost);
+      for (const unit of [...lineup, answer]) costs.add(unit.cost);
+    }
+    assert.ok(overshootsGoal, 'a team can complete more than nine traits');
+    assert.ok([4, 5, 7].every((cost) => costs.has(cost)));
+    assert.ok([4, 5].every((cost) => answerCosts.has(cost)));
+  }
+});
+
+test('Smeech trait icons use pinned Riot filenames even when they differ from display names', () => {
+  assert.ok(Object.keys(SMEECH_TRAITS).every((trait) => smeechTraitIconUrl(set, trait)));
+  assert.equal(smeechTraitIconUrl(set, 'Rock'), 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_DemonVision19.png');
+  assert.equal(smeechTraitIconUrl(set, 'Boy Band'), null);
+});
+
+test('Smeech launches at Pacific midnight on December 15 and includes all catalog sizes', async () => {
+  const revised = await load('19.2026-12-14');
+  const before = dayKey(new Date('2026-12-15T07:59:59.999Z'));
+  const after = dayKey(new Date('2026-12-15T08:00:00.000Z'));
+  assert.ok(!getModeIds(revised, before).includes('smeech'));
+  assert.ok(getModeIds(revised, after).includes('smeech'));
+  assert.throws(() => getPuzzle(revised, 'smeech', before), /launches on 2026-12-15/);
+  assert.equal(getPuzzle(revised, 'classic', before).number, 13);
+  assert.equal(getPuzzle(revised, 'classic', after).number, 14);
+  for (const [i, size] of [6, 7, 8].entries()) {
+    const date = shiftDay('2026-12-15', i);
+    const puzzle = getPuzzle(set, 'smeech', date);
+    const updated = getPuzzle(revised, 'smeech', date);
+    assert.equal(puzzle.number, i + 1);
+    assert.equal(puzzle.lineup.length, size);
+    assert.deepEqual(puzzle.lineup.map(({ id }) => id), updated.lineup.map(({ id }) => id));
+    assert.equal(puzzle.answer.id, updated.answer.id);
+    assert.ok(puzzle.activeTraits.length < 9);
+    const counts = [...puzzle.lineup, puzzle.answer].flatMap(({ origins, classes }) => [...origins, ...classes]);
+    assert.ok(Object.entries(SMEECH_TRAITS).filter(([name, { breakpoints }]) =>
+      counts.filter((trait) => trait === name).length >= breakpoints[0]).length >= 9);
+  }
+  assert.equal(shiftDay(SMEECH_START, SMEECH_BOARDS.length - 1), '2027-05-31');
+  const rotation = new Set(SMEECH_BOARDS.map((ids) => [...ids].sort().join(',')));
+  assert.equal(rotation.size, SMEECH_BOARDS.length);
+  assert.deepEqual(getPuzzle(revised, 'smeech', '2027-06-01').lineup.map(({ id }) => id), SMEECH_BOARDS[0]);
+});
+
+test('Smeech displays the highest reached breakpoint rather than the number of champions', () => {
+  const swiftstrikers = getPuzzle(set, 'smeech', '2026-12-19');
+  assert.deepEqual(swiftstrikers.activeTraits.slice(0, 3), [
+    { name: 'Rock', breakpoint: 3 },
+    { name: 'Swiftstriker', breakpoint: 3 },
+    { name: 'Arcanist', breakpoint: 2 },
+  ]);
+  const slayers = getPuzzle(set, 'smeech', '2027-01-06');
+  assert.equal(slayers.lineup.filter(({ classes }) => classes.includes('Slayer')).length, 3);
+  assert.equal(slayers.activeTraits.find(({ name }) => name === 'Slayer').breakpoint, 2);
+});
+
+test('Smeech spreads the rarest board size across the set without repeating boards', () => {
+  const days = [];
+  const smallBoards = new Set();
+  for (const [day, lineup] of SMEECH_BOARDS.entries()) {
+    if (lineup.length !== 6) continue;
+    days.push(day);
+    smallBoards.add(lineup.join(','));
+  }
+  assert.equal(days[0], 0);
+  assert.equal(days.length, 21);
+  assert.equal(smallBoards.size, days.length);
+  assert.deepEqual([...new Set(days.slice(1).map((day, i) => day - days[i]))].sort(), [5, 6]);
+  assert.equal(getPuzzle(set, 'smeech', SMEECH_START).answer.id, 'DA_Alune19');
+  assert.equal(getPuzzle(set, 'smeech', shiftDay(SMEECH_START, days.at(-1))).answer.id, 'DA_Vi19');
+});
+
+test('Smeech reveals cost before a newly activated trait and is only scored for Set 19', () => {
+  const date = '2026-12-17';
+  const puzzle = getPuzzle(set, 'smeech', date);
+  const labels = ['Gold cost', 'Missing trait'];
+  const clues = (guesses, revealed = []) => getModeClues(puzzle, guesses, revealed).map(({ remaining, value }) => [remaining, value]);
+  assert.deepEqual(clues(2, labels), [[1, null], [3, null]]);
+  assert.deepEqual(clues(3, labels), [[0, '5g'], [2, null]]);
+  assert.deepEqual(clues(4, labels), [[0, '5g'], [1, null]]);
+  assert.deepEqual(clues(5), [[0, null], [0, null]]);
+  assert.deepEqual(clues(5, labels), [[0, '5g'], [0, 'Arcanist']]);
+
+  const progress = {
+    [`19/${date}/smeech`]: [puzzle.answer.id],
+    [`20/${date}/smeech`]: [puzzle.answer.id],
+    [`19/2026-12-14/smeech`]: [puzzle.answer.id],
+  };
+  assert.deepEqual(getScorecard(set, date, progress).modes.smeech, { played: 1, solved: 1 });
+  assert.ok(!getModeIds({ ...set, id: '20' }, date).includes('smeech'));
+  assert.equal(getScorecard({ ...set, id: '20' }, date, progress).total.played, 0);
 });
 
 test('Pacific reset deadlines follow daylight saving and allow 23- and 25-hour days', () => {
@@ -265,6 +386,9 @@ test('a restored game keeps guesses past eight, stops at a solve, and shares onl
 test('set validation rejects data that would leave a mode unplayable', () => {
   const incomplete = { ...set, units: set.units.map(({ items, ...unit }) => unit) };
   assert.throws(() => validateSet(incomplete), /Item mode needs/);
+  const { id, name, items, ...traits } = getPuzzle(set, 'smeech', '2026-12-17').answer;
+  const ambiguous = { ...set, units: [...set.units, { ...traits, id: 'another-champion', name: 'Another Champion' }] };
+  assert.throws(() => validateSet(ambiguous), /Smeech lineup must need exactly one champion/);
 });
 
 async function setWorkspace(t) {
@@ -273,7 +397,8 @@ async function setWorkspace(t) {
   await mkdir(join(root, 'docs', 'data'), { recursive: true });
   await Promise.all([
     cp(new URL('../scripts/', import.meta.url), join(root, 'scripts'), { recursive: true }),
-    cp(new URL('../docs/game.mjs', import.meta.url), join(root, 'docs', 'game.mjs')),
+    ...['game.mjs', 'data/smeech19.mjs', 'data/smeech-boards.mjs']
+      .map((file) => cp(new URL(`../docs/${file}`, import.meta.url), join(root, 'docs', file))),
     writeFile(join(root, 'docs', 'data', 'sets.json'), JSON.stringify({
       active: set.id, sets: [{ id: set.id, name: set.name }],
     })),
