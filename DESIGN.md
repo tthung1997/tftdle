@@ -1,6 +1,6 @@
 # tftdle design
 
-The five modes share a compact cobalt header, one search control, and one play surface. Icons replace auxiliary control labels; mode names and playable clues stay visible. Move explanations and the color key into How to play.
+The modes share a compact cobalt header, one search control, and one play surface. Icons replace auxiliary control labels; mode names and playable clues stay visible. Move explanations and the color key into How to play.
 
 - Navy surrounds cobalt and slate-blue surfaces. Gold marks the primary action, current mode icon, countdown, and revealed clues. The interface uses a system sans with tabular countdown and guess counts.
 - Green means exact, amber means partial, red means incorrect, and slate means not compared. Only Range and Cost show big directional arrows, and only when they differ. Screen reader labels and high-contrast border styles preserve the feedback without the use of color.

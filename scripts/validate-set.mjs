@@ -1,4 +1,6 @@
-import { GENDERS, championPortraitUrl, dataDragonImageUrl, isDataDragonVersion, isDayKey, normalize, traitGroups } from '../docs/game.mjs';
+import { GENDERS, championPortraitUrl, dataDragonImageUrl, getModeIds, getSmeechBoard, isDataDragonVersion, isDayKey, normalize, traitGroups } from '../docs/game.mjs';
+import { SMEECH_START } from '../docs/data/smeech19.mjs';
+import { SMEECH_BOARDS } from '../docs/data/smeech-boards.mjs';
 
 const text = (value) => typeof value === 'string' && value.trim() !== '';
 const list = (value) => Array.isArray(value) && value.every(text) && new Set(value).size === value.length;
@@ -55,6 +57,9 @@ export function validateSet(pack) {
   requireValue(pack.augments.filter((augment) => augment.clue).length >= 2, 'Augment mode needs at least two authored clues.');
   const loadouts = pack.units.filter((unit) => unit.items).map((unit) => unit.items.map(normalize).sort().join('/'));
   requireValue(new Set(loadouts).size === loadouts.length, 'Item loadouts must be unique, ignoring order.');
+  if (getModeIds(pack, SMEECH_START).includes('smeech')) {
+    for (const ids of SMEECH_BOARDS) getSmeechBoard(pack.units, ids);
+  }
   if (pack.itemIcons !== undefined) {
     requireValue(pack.itemIcons && typeof pack.itemIcons === 'object' && !Array.isArray(pack.itemIcons), 'Item icons must be keyed by item name.');
     const names = new Set(pack.units.flatMap((unit) => unit.items ?? []));

@@ -1,6 +1,7 @@
 import {
   MODES, CLASSIC_COLUMNS, dayKey, nextResetAt, normalize, getPackFileIds, getPuzzle, compareUnits,
-  findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard,
+  findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard, getModeIds,
+  smeechTraitIconUrl,
 } from './game.mjs';
 
 const icons = {
@@ -9,6 +10,7 @@ const icons = {
   item: '<path d="m12 3 8 5v8l-8 5-8-5V8l8-5Z"/><path d="m4 8 8 5 8-5m-8 5v8m-4-15 8 5"/>',
   trait: '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="m10.8 7.1-4.6 8.8m7-8.8 4.6 8.8M7.4 18h9.2"/>',
   augment: '<path d="M12 2.5c.9 5.5 4 8.6 9.5 9.5-5.5.9-8.6 4-9.5 9.5-.9-5.5-4-8.6-9.5-9.5 5.5-.9 8.6-4 9.5-9.5Z"/>',
+  smeech: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v2"/>',
   stats: '<path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.3 2.3 0 1 1 3.4 2L12 12v1.4m0 2.6h.01"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -32,7 +34,6 @@ const node = (tag, className, text) => {
   if (text !== undefined) el.textContent = text;
   return el;
 };
-const modeIds = Object.keys(MODES);
 const storageKey = 'draft-dossier:progress:v1'; // Keep progress saved before the rename.
 const dateFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const weekdayFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', weekday: 'short' });
@@ -54,6 +55,7 @@ const dialogBody = $('dialog-body');
 const packs = new Map();
 let registryLoad, displayedRegistry, setRecord, set, puzzle, dialogKind, requestId = 0;
 let mode = 'classic';
+let modeIds = [];
 let date = dayKey();
 let clockDay = date;
 let resetAt = nextResetAt(date);
@@ -211,18 +213,33 @@ function renderPrompt() {
       items.append(item);
     }
     prompt.append(items);
-  } else if (mode === 'trait') {
+  } else if (mode === 'trait' || mode === 'smeech') {
+    const members = mode === 'trait' ? trait.members.filter((unit) => unit.id !== answer.id) : puzzle.lineup;
     const lineup = node('ul', 'lineup');
-    lineup.style.setProperty('--lineup-size', trait.members.length);
+    lineup.style.setProperty('--lineup-size', members.length + 1);
     const missing = node('li', 'missing', '?');
     missing.append(node('span', 'sr-only', 'Missing champion'));
-    lineup.append(...[...trait.members].sort((a, b) => a.name.localeCompare(b.name)).filter((unit) => unit.id !== answer.id)
+    lineup.append(...[...members].sort((a, b) => a.name.localeCompare(b.name))
       .map((unit) => {
         const member = node('li');
         member.append(badge(unit, true));
         return member;
       }), missing);
     prompt.append(lineup);
+    if (mode === 'smeech') {
+      const { activeTraits } = puzzle;
+      const traitIcons = node('ul', 'trait-icons');
+      traitIcons.setAttribute('role', 'list');
+      traitIcons.setAttribute('aria-label', 'Active non-unique traits');
+      for (const { name, breakpoint } of activeTraits) {
+        const item = node('li');
+        const tier = node('span', 'trait-breakpoint', breakpoint);
+        tier.setAttribute('aria-hidden', 'true');
+        item.append(labeledArt(node('span', 'trait-icon'), `${name} (${breakpoint})`, smeechTraitIconUrl(set, name), 24), tier);
+        traitIcons.append(item);
+      }
+      prompt.append(traitIcons);
+    }
   }
 }
 
@@ -363,7 +380,7 @@ function renderResult(solved) {
     next.insertAdjacentHTML('beforeend', svg('enter'));
     actions.append(next);
   } else {
-    actions.append(node('span', 'result-complete', 'All five solved'));
+    actions.append(node('span', 'result-complete', 'All modes solved'));
   }
 
   const message = node('p', 'result-message');
@@ -577,7 +594,7 @@ function drawHelp() {
     row.append(title, node('dd', '', MODES[key].intro));
     list.append(row);
   }
-  modes.append(node('h3', '', 'Five puzzle modes'), list);
+  modes.append(node('h3', '', 'Puzzle modes'), list);
 
   const feedback = node('section', 'dialog-section');
   const legend = node('ul', 'legend');
@@ -716,8 +733,15 @@ async function loadRoute() {
     date = day;
     setRecord = record;
     set = packs.get(files.at(-1));
+    const availableModes = getModeIds(set, day);
+    const modesChanged = modeIds.length !== availableModes.length;
+    if (modesChanged) {
+      modeIds = availableModes;
+      drawModeLinks();
+    }
     const nextMode = location.hash.slice(1);
-    if (modeIds.includes(nextMode) || !nextMode) mode = nextMode || 'classic';
+    if (modeIds.includes(nextMode)) mode = nextMode;
+    else if (!nextMode || Object.hasOwn(MODES, nextMode) || !modeIds.includes(mode)) mode = 'classic';
     for (const link of $('modes').children) link.href = `${location.search}#${link.dataset.mode}`;
     document.querySelector('.brand').href = `${location.search}#classic`;
     const picker = $('set-select');
@@ -730,7 +754,7 @@ async function loadRoute() {
     drawMode();
     $('load-state').hidden = true;
     $('play-area').hidden = false;
-    if (dialog.open && dialogKind !== 'help') showDialog(dialogKind);
+    if (dialog.open && (dialogKind !== 'help' || modesChanged)) showDialog(dialogKind);
   } catch (error) {
     if (request === requestId) fail(error);
   }
@@ -745,9 +769,8 @@ function fail(error) {
   $('load-state').replaceChildren(document.createTextNode('Couldn’t load the puzzle data. '), reload);
 }
 
-async function start() {
-  for (const element of document.querySelectorAll('[data-icon]')) element.innerHTML = svg(element.dataset.icon);
-  for (const button of document.querySelectorAll('[data-dialog]')) button.addEventListener('click', () => showDialog(button.dataset.dialog));
+function drawModeLinks() {
+  $('modes').style.setProperty('--mode-count', modeIds.length);
   $('modes').replaceChildren(...modeIds.map((key) => {
     const link = node('a', 'mode-link');
     link.href = `#${key}`;
@@ -758,6 +781,11 @@ async function start() {
     link.append(icon, label);
     return link;
   }));
+}
+
+async function start() {
+  for (const element of document.querySelectorAll('[data-icon]')) element.innerHTML = svg(element.dataset.icon);
+  for (const button of document.querySelectorAll('[data-dialog]')) button.addEventListener('click', () => showDialog(button.dataset.dialog));
   $('set-select').addEventListener('change', (event) => {
     const url = new URL(location.href);
     url.searchParams.set('set', event.target.value);

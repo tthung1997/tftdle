@@ -36,7 +36,7 @@ svg { display: block; width: 1em; height: 1em; }
 .quiet { display: inline-grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; font-size: 19px; }
 .quiet:hover { background: var(--raised); }
 
-.modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 14px; background: var(--recess); border: 1px solid var(--line); border-radius: var(--radius); }
+.modes { display: grid; grid-template-columns: repeat(var(--mode-count, 5), minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 14px; background: var(--recess); border: 1px solid var(--line); border-radius: var(--radius); }
 .mode-link { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 50px; padding: 5px 0; border: 1px solid transparent; border-radius: 6px; text-decoration: none; }
 .mode-link:hover { background: var(--raised); }
 .mode-link[aria-current="page"] { background: #2d428b; border-color: #7488e0; }
@@ -103,6 +103,11 @@ svg { display: block; width: 1em; height: 1em; }
 .lineup li { position: relative; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 4px; border: 1px solid #5b6da2; border-radius: 5px; background: var(--recess); font-size: 13px; font-weight: 650; }
 .lineup .labeled-art, .lineup .avatar { width: 100%; }
 .lineup .missing { border-style: dashed; color: var(--gold); font-size: 21px; }
+.trait-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; list-style: none; margin: 9px 0 0; padding: 0; }
+.trait-icons li { display: flex; align-items: center; gap: 4px; padding: 3px 6px; background: var(--recess); border: 1px solid #5b6da2; border-radius: 5px; }
+.trait-icon { display: grid; place-items: center; width: 22px; height: 22px; }
+.trait-icon img { display: block; width: 100%; height: auto; }
+.trait-breakpoint { color: var(--gold); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .clues { margin-bottom: 14px; }
 .hints { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 6px; }
 .hints li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; min-height: 46px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--recess); font-size: 13px; }
@@ -169,7 +174,7 @@ dialog #dialog-body:focus-visible { outline-offset: -3px; }
 dialog .dialog-feature p { margin-top: 5px; color: #e3eaff; }
 .dialog-section { margin-top: 18px; }
 .help-list { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
-.help-mode { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 7px; padding-block: 8px; border-top: 1px solid var(--line); }
+.help-mode { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: start; gap: 7px; padding-block: 8px; border-top: 1px solid var(--line); }
 .help-mode dt { display: flex; align-items: center; gap: 6px; font-weight: 750; }
 .help-mode .mode-icon { font-size: 17px; }
 .help-mode dd { margin: 0; color: var(--muted); }
