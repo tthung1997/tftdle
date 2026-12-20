@@ -1,6 +1,6 @@
 # tftdle
 
-A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19, patch 19.1) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), Augment (effect clues), or Set 19's Smeech Unlocker. Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
+A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), Augment (effect clues), or Set 19's Smeech Unlocker. Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ Smeech Unlocker shows a level 9 team with one champion missing. Exactly one elig
 
 The board need not fill all nine team slots. Set 19 has 168 scheduled Smeech puzzles from December 15, 2026 through May 31, 2027 (Pacific time), covering all qualifying team sizes. The 21 rare six-visible-champion puzzles appear five or six days apart, from launch day through April 2; the other sizes alternate between them. If Set 19 stays active after May 31, the rotation repeats.
 
-DataTFT supplies unit roles, traits, ranges, ability facts, and fixed item-ranking snapshots. The December 14 revision uses the December 13 normal-item rankings. It includes a champion only if DataTFT ranked at least three items and no other champion shares the same top three. The published clues use original wording. Item clues are historical associations, not live recommendations.
+DataTFT supplies unit roles, traits, ranges, ability facts, and fixed item-ranking snapshots. The December 14 revision uses the December 13 normal-item rankings. The December 21 revision uses the December 20 rankings and updates Augment clues and guesses for [patch 19.2](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/). Item mode includes a champion only if DataTFT ranked at least three items and no other champion shares the same top three. The published clues use original wording. Item clues are historical associations, not live recommendations.
 
 Set 19's Classic gender clues are curated from fictional character lore and biographies, not Riot's Data Dragon feed. Baron Nashor has no assigned label because the lore does not establish one.
 
