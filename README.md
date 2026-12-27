@@ -29,6 +29,8 @@ Create a JSON data pack in the same format as `docs/data/19.json`, then run `npm
 
 ### Refresh an existing set
 
+Use Copilot's [`/tft-data-refresh` skill](.github/skills/tft-data-refresh/SKILL.md) to check Riot and DataTFT for changes. It defaults to check-only and registers a snapshot only when explicitly asked.
+
 Prepare a complete pack with the same set ID, name, and start date. Run `npm run add-set -- path\to\refreshed-pack.json --effective YYYY-MM-DD`, with a future Pacific date after any previously scheduled refresh. Deploy the new snapshot and registry together before midnight Pacific at the start of that date; if deployment misses the cutoff, schedule a later date before publishing.
 
 Keep published snapshots and their effective dates immutable. A refresh uses the new data starting on its effective date. Earlier puzzles and Stats still use the snapshot that applied on their date, and puzzle numbers and browser progress stay under the same set ID.

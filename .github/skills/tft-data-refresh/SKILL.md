@@ -1,0 +1,34 @@
+---
+name: tft-data-refresh
+description: Check or refresh tftdle's existing TFT set snapshots after Riot patch or mid-patch updates. Use for patch data, champion or Augment changes, DataTFT item ranking changes, or daily puzzle cutover checks.
+---
+
+# TFT data refresh
+
+Default to **check-only**: fetch and compare sources, report findings, and leave tracked files unchanged. Only prepare and register a snapshot when the user explicitly asks to update the set. Reuse [the repository refresh workflow](../../../README.md#refresh-an-existing-set) and existing Node.js tools; do not add dependencies or a new pipeline. This skill never automatically commits, pushes, opens PRs, merges, deploys, or configures automation.
+
+## Establish the baseline and verify sources
+
+1. Read `docs/data/sets.json`, the original pack, and the registered revisions for the requested set (default to the active set). Use `dayKey()` and `getPackFileIds(record, day).at(-1)` from `docs/game.mjs` to find the snapshot selected by the registry for today in Pacific time. Note any later scheduled revisions separately. When preparing an update, build on the last scheduled snapshot, so its changes are not lost.
+2. Fetch [official Riot TFT patch notes](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/) for the target set and patch, including dated mid-patch or balance updates since the baseline. Check the dates and set scope. Use the notes to verify added, renamed, or disabled Augments even when the Data Dragon build is unchanged; CDN availability alone does not establish live eligibility.
+3. Fetch Riot's [Data Dragon build list](https://ddragon.leagueoflegends.com/api/versions.json) and compare the currently pinned and latest builds' `tft-champion.json`, `tft-item.json`, `tft-augments.json`, and `tft-trait.json` under `https://ddragon.leagueoflegends.com/cdn/<build>/data/en_US/`. Verify set membership, IDs, and asset metadata. Only change the pin if the replacement build and referenced assets are verified for the set. Keep asset metadata from that one pinned build (`image.group` and `image.icon` for champions; `image.group` and `image.full` for items, Augments, and traits).
+4. Open the live [DataTFT Set database](https://www.datatft.com/database) in a JavaScript-capable browser. Select and verify the target set. Use the rendered Unit database to check role, cost in gold, range in hexes, origins/classes, and ability names, reconciling discrepancies with Riot's notes and feeds before changing data. Keep existing curated metadata and original clue wording where still accurate; write any needed new clues in original wording, not copied source text.
+
+Record source URLs, patch/build, and observation date (especially for live rankings). Treat inaccessible, stale, conflicting, or unverified source data as a named blocker. Report what was verified and what wasn't; don't infer a removal or a no-change result from missing data, and don't register a snapshot with unresolved source blockers.
+
+## Compare normal item ranks
+
+1. Open the rendered [Best in Slot champion rankings](https://www.datatft.com/best-in-slot?view=hero&sort=rating&cost=all&heroType=all&equip=common). Match rows to the Unit database by the numeric champion ID in the rendered image URL, not by display name alone. For Set 19, distinguish the two Akalis using ability names and traits before mapping to the pack IDs.
+2. Resolve rendered item-image IDs to names on the Best in Slot **By Item** page (`view=equip`), then match those names to the pinned Riot TFT item feed for icon metadata. Verify ambiguous matches; do not guess from filenames.
+3. Keep only complete top threes of distinct normal items, preserving rank order. Compare triples using normalized names ignoring order (`normalize` in `docs/game.mjs`) and omit every loadout whose triple is shared by another champion. Do not promote lower-ranked items to fill a gap or make a triple unique. Compare with the baseline by champion ID and distinguish changed item membership, reorder only, and no current ranking. Report incomplete or duplicate triples separately from verified absence of a ranking, and report unverifiable rows as blockers.
+
+## Register and verify an explicitly requested update
+
+1. Prepare a complete candidate outside the tracked data files. Preserve the original set ID, name, and start date, all existing snapshots and effective dates, and Set 19's fixed Smeech boards. Apply only verified changes and record provenance in `sources`. Keep stable IDs for confirmed renames; exclude confirmed disabled Augments from the candidate's eligible pool without editing older snapshots.
+2. Choose a future `America/Los_Angeles` calendar date later than the set start and any registered revision. Evaluate the cutover with the candidate and a proposed registry record before writing. For the day before, effective day, and day after, select packs with `getPackFileIds(record, day).at(-1)` using both records. Verify pre-cutover selections stay unchanged and the candidate is selected starting on the effective date. Use `getModeIds(pack, day)` and `getPuzzle(pack, mode, day)` for each available mode. Compare `answer.id` for old vs. new on the same date to measure changes, and check whether adjacent dates across the cutover select the same ID. Include nearby days if a pool changes, distinguish newly introduced repeats from existing ones, and verify the scheduled Smeech lineups and answers stay unchanged and uniquely solvable.
+3. Flag repeat risks with mode and dates, without revealing answer names or IDs in the report. For example, adding one eligible Augment caused the December 20 and 21, 2026 puzzles to repeat across published snapshots. A repeat is not permission to silently change historical snapshots, answer pools, or selector behavior; report it for a decision before treating the candidate as ready to deploy.
+4. Once the candidate passes the validation checks, run `npm run add-set -- <candidate> --effective YYYY-MM-DD` from the repository root. This validates the pack and adds the dated snapshot and registry entry. Run `npm test`, repeat the cutover checks against the registered files, and confirm that only the new snapshot and registry changed.
+
+## Report
+
+Summarize comparable source changes and blockers, then report puzzle impact by mode (unchanged, changed, repeat risk, or not verified), without spoiling answers. For an update, state the effective date, validation outcome, and actual status: a locally registered snapshot is not published. Only report deployment as verified if both the published registry and snapshot are available. They must reach GitHub Pages together before midnight Pacific at the start of the effective date. If that cutoff is missed, schedule a later date before publishing; never revise an already published date.
