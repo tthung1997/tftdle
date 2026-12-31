@@ -2,6 +2,8 @@
 
 A free daily trivia quiz about Teamfight Tactics, independent of the site that inspired it, [tftdle.gg](https://tftdle.gg/). Prismatic Tour (Set 19) ships with all 94 units, including both Akali variants. Play Classic (attribute comparisons), Ability (mechanic clues), Item (ranked loadouts), Trait (missing lineup member), Augment (effect clues), or Set 19's Smeech Unlocker. Guess until you solve it; each mode resets at midnight Pacific time (`America/Los_Angeles`). Progress stays in your browser.
 
+On January 1, 2027 (Pacific time), the Midnight Encore theme celebrates New Year's Day. Solve every available mode that day to see fireworks, or a text celebration if you prefer reduced motion.
+
 ## Run locally
 
 With Node.js 20 or newer, run `npm start` and open http://127.0.0.1:4173/tftdle/. Run `npm test` for the puzzle and data checks. There is no dependency install, API key, or build step.
@@ -24,6 +26,7 @@ Create a JSON data pack in the same format as `docs/data/19.json`, then run `npm
 | `sources` | Named HTTPS links for the patch data and loadout source. |
 | `dataDragonVersion` | Optional pinned Data Dragon build, such as `16.24.1`. Required for champion portraits, item icons, or augment images. |
 | `itemIcons` | Optional map from ranked item display names to `{ "group": "...", "icon": "....png" }`. Use `image.group` and `image.full` from the pinned TFT item feed; requires `dataDragonVersion`. |
+| `itemRotationOffset` | Optional number of positions to advance the Item answer rotation for this snapshot (default `0`). Use an integer smaller than the number of ranked loadouts. This does not change item ranks, puzzle numbering, or other modes. |
 | `units` | ID, unique display name, `cost` in gold, `range` in hexes, `role`, `origins`, `classes`, and `ability.name`. Optional `gender` (`Female`, `Male`, or `Nonbinary`) adds a Classic clue. Omit it when character lore does not establish a label; the comparison then stays neutral. Add `ability.clue` and a unique three-name `items` loadout to units that should appear as Ability and Item answers. An optional `portrait` object takes `group` and `icon` from that unit's `image.group` and `image.icon` in the pinned TFT champion feed, matched by ID. |
 | `augments` | ID, unique display name, and an optional original `clue` for the answer pool. Optional `image` takes `group` and `icon` from `image.group` and `image.full` in the pinned TFT augment feed. |
 
@@ -33,7 +36,7 @@ Use Copilot's [`/tft-data-refresh` skill](.github/skills/tft-data-refresh/SKILL.
 
 Prepare a complete pack with the same set ID, name, and start date. Run `npm run add-set -- path\to\refreshed-pack.json --effective YYYY-MM-DD`, with a future Pacific date after any previously scheduled refresh. Deploy the new snapshot and registry together before midnight Pacific at the start of that date; if deployment misses the cutoff, schedule a later date before publishing.
 
-Keep published snapshots and their effective dates immutable. A refresh uses the new data starting on its effective date. Earlier puzzles and Stats still use the snapshot that applied on their date, and puzzle numbers and browser progress stay under the same set ID.
+Keep published snapshots and their effective dates immutable. A refresh uses the new data starting on its effective date. Earlier puzzles and Stats still use the snapshot that applied on their date, and puzzle numbers and browser progress stay under the same set ID. If an Item pool change would repeat a recent answer across the cutover, adjust the new snapshot's `itemRotationOffset` and verify nearby dates instead of changing the ranked loadouts or older snapshots.
 
 Classic draws from the full unit roster, Trait from groups with at least three members, and the other modes from units and augments with authored hints or pinned loadouts. Both the command and test suite validate pack completeness.
 

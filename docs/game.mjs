@@ -144,7 +144,10 @@ export function getPuzzle(set, mode, day) {
   let trait = null;
   let answerIndex = index;
   if (mode === 'ability') pool = options.filter((unit) => unit.ability?.clue);
-  if (mode === 'item') pool = options.filter((unit) => unit.items?.length === 3);
+  if (mode === 'item') {
+    pool = options.filter((unit) => unit.items?.length === 3);
+    answerIndex += set.itemRotationOffset ?? 0;
+  }
   if (mode === 'augment') pool = options.filter((augment) => augment.clue);
   if (mode === 'trait') {
     const groups = traitGroups(set.units);

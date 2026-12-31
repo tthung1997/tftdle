@@ -53,9 +53,12 @@ export function validateSet(pack) {
   }
   requireValue(traitGroups(pack.units).length > 0, 'Trait mode needs a trait shared by at least three units.');
   requireValue(pack.units.filter((unit) => unit.ability.clue).length >= 2, 'Ability mode needs at least two authored clues.');
-  requireValue(pack.units.filter((unit) => unit.items).length >= 2, 'Item mode needs at least two ranked loadouts.');
   requireValue(pack.augments.filter((augment) => augment.clue).length >= 2, 'Augment mode needs at least two authored clues.');
   const loadouts = pack.units.filter((unit) => unit.items).map((unit) => unit.items.map(normalize).sort().join('/'));
+  requireValue(loadouts.length >= 2, 'Item mode needs at least two ranked loadouts.');
+  requireValue(pack.itemRotationOffset === undefined || (Number.isInteger(pack.itemRotationOffset)
+    && pack.itemRotationOffset >= 0 && pack.itemRotationOffset < loadouts.length),
+    'Item rotation offset must be an integer from zero to one less than the number of ranked loadouts.');
   requireValue(new Set(loadouts).size === loadouts.length, 'Item loadouts must be unique, ignoring order.');
   if (getModeIds(pack, SMEECH_START).includes('smeech')) {
     for (const ids of SMEECH_BOARDS) getSmeechBoard(pack.units, ids);

@@ -35,6 +35,7 @@ const node = (tag, className, text) => {
   return el;
 };
 const storageKey = 'draft-dossier:progress:v1'; // Keep progress saved before the rename.
+const newYearsDay = '2027-01-01';
 const dateFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const weekdayFormat = new Intl.DateTimeFormat('en', { timeZone: 'UTC', weekday: 'short' });
 const cellLabels = { match: 'Exact match', partial: 'Partial match', miss: 'Not a match', up: 'Answer is higher', down: 'Answer is lower', unknown: 'Not compared' };
@@ -350,7 +351,7 @@ function renderResult(solved) {
   const result = $('result');
   result.replaceChildren();
   result.hidden = !solved;
-  if (!solved) return;
+  if (!solved) return false;
   const emblem = node('div', 'result-emblem');
   emblem.append(badge(puzzle.answer));
   const heading = node('h3', '', puzzle.answer.name);
@@ -380,7 +381,13 @@ function renderResult(solved) {
     next.insertAdjacentHTML('beforeend', svg('enter'));
     actions.append(next);
   } else {
-    actions.append(node('span', 'result-complete', 'All modes solved'));
+    const complete = node('span', 'result-complete', date === newYearsDay
+      ? 'All modes solved · Happy New Year!' : 'All modes solved');
+    if (date === newYearsDay) {
+      complete.id = 'new-year-complete';
+      heading.setAttribute('aria-describedby', `${summary.id} ${complete.id}`);
+    }
+    actions.append(complete);
   }
 
   const message = node('p', 'result-message');
@@ -407,6 +414,7 @@ function renderResult(solved) {
   });
   actions.append(share);
   result.append(emblem, heading, summary, reset, actions, message, copyArea);
+  return !nextMode;
 }
 
 function updateBoard() {
@@ -415,7 +423,7 @@ function updateBoard() {
   $('guess-form').hidden = solved;
   renderClues();
   renderHistory();
-  renderResult(solved);
+  return renderResult(solved);
 }
 
 function drawMode() {
@@ -449,13 +457,32 @@ function submitGuess(guess) {
   saveProgress(currentKey(), guesses);
   guessInput.value = '';
   collapseOptions();
-  updateBoard();
+  const allModesSolved = updateBoard();
   const solved = isSolved(guesses, puzzle.answer.id);
   $('guess-feedback').textContent = solved ? '' : `${guess.name} is not today’s answer.`;
   $('status').textContent = storageUnavailable ? 'Progress can’t be saved on this device.' : '';
   if (solved) $('result').querySelector('h3').focus();
   else if (matchMedia('(pointer: coarse)').matches) guessInput.blur();
   else guessInput.focus();
+  if (allModesSolved && date === newYearsDay && dayKey() === date) celebrateNewYear();
+}
+
+function celebrateNewYear() {
+  if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
+  const fireworks = node('div', 'new-year-fireworks');
+  fireworks.id = 'new-year-fireworks';
+  fireworks.setAttribute('aria-hidden', 'true');
+  for (let burst = 0; burst < 4; burst++) {
+    const firework = node('span', 'new-year-burst');
+    for (let ray = 0; ray < 24; ray++) {
+      const spark = node('span', 'new-year-spark');
+      spark.style.setProperty('--angle', `${ray * 15 + burst * 8}deg`);
+      firework.append(spark);
+    }
+    fireworks.append(firework);
+  }
+  document.body.append(fireworks);
+  setTimeout(() => fireworks.remove(), 6300);
 }
 
 guessInput.addEventListener('input', () => {
@@ -676,12 +703,18 @@ function showDialog(kind) {
   if (resetScroll) dialogBody.scrollTop = 0;
 }
 
+function updateNewYearTheme(day) {
+  document.documentElement.classList.toggle('new-year', day === newYearsDay);
+  if (day !== newYearsDay) $('new-year-fireworks')?.remove();
+}
+
 function updateClock() {
   const now = new Date();
   const today = dayKey(now);
   if (today !== clockDay) {
     clockDay = today;
     resetAt = nextResetAt(today);
+    updateNewYearTheme(today);
     if (registryLoad) {
       refreshRegistry();
       loadRoute();
@@ -806,6 +839,7 @@ async function start() {
       if (dialog.open && dialogKind === 'stats') showDialog('stats');
     }
   });
+  updateNewYearTheme(clockDay);
   updateClock();
   refreshRegistry();
   setInterval(updateClock, 1000);
