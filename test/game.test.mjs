@@ -277,6 +277,24 @@ test('a scheduled refresh changes future item answers without changing earlier s
   assert.equal(card.streak, 2);
 });
 
+test('the January Item rotation does not reuse answers from the week before the cutover', async () => {
+  const registry = await load('sets');
+  const record = registry.sets.find(({ id }) => id === set.id);
+  const effective = dayKey(new Date('2027-01-01T08:00:00.000Z'));
+  const files = getPackFileIds(record, shiftDay(effective, 6));
+  const packs = new Map(await Promise.all(files.map(async (file) => [file, await load(file)])));
+  const packForDay = (day) => packs.get(getPackFileIds(record, day).at(-1));
+  const before = dayKey(new Date('2027-01-01T07:59:59.999Z'));
+  assert.equal(packForDay(before), packs.get('19.2026-12-28'));
+  assert.equal(packForDay(effective), packs.get('19.2027-01-01'));
+  const itemAnswer = (day) => getPuzzle(packForDay(day), 'item', day).answer.id;
+  const recent = new Set(Array.from({ length: 7 }, (_, i) => itemAnswer(shiftDay(effective, i - 7))));
+  for (let i = 0; i < 7; i++) {
+    const day = shiftDay(effective, i);
+    assert.ok(!recent.has(itemAnswer(day)), `Item answer on ${day} repeats a recent pre-cutover answer`);
+  }
+});
+
 test('classic compares shared traits, direction, and empty classes independently', () => {
   const [ahri, neeko] = ['Ahri', 'Neeko'].map((name) => set.units.find((unit) => unit.name === name));
   assert.deepEqual(compareUnits(neeko, ahri).map(({ state }) => state), ['miss', 'match', 'miss', 'match', 'match', 'match', 'up']);
@@ -386,6 +404,7 @@ test('a restored game keeps guesses past eight, stops at a solve, and shares onl
 test('set validation rejects data that would leave a mode unplayable', () => {
   const incomplete = { ...set, units: set.units.map(({ items, ...unit }) => unit) };
   assert.throws(() => validateSet(incomplete), /Item mode needs/);
+  assert.throws(() => validateSet({ ...set, itemRotationOffset: -1 }), /Item rotation offset/);
   const { id, name, items, ...traits } = getPuzzle(set, 'smeech', '2026-12-17').answer;
   const ambiguous = { ...set, units: [...set.units, { ...traits, id: 'another-champion', name: 'Another Champion' }] };
   assert.throws(() => validateSet(ambiguous), /Smeech lineup must need exactly one champion/);
