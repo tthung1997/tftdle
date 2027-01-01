@@ -9,6 +9,7 @@ import {
   isSolved, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard, getPackFileIds, isDayKey,
   getSmeechBoard, smeechTraitIconUrl,
 } from '../docs/game.mjs';
+import { ARTIFACT_START, ARTIFACTS19, ARTIFACT_RANKINGS19 } from '../docs/data/artifact19.mjs';
 import { SMEECH_START, SMEECH_TRAITS } from '../docs/data/smeech19.mjs';
 import { SMEECH_BOARDS } from '../docs/data/smeech-boards.mjs';
 import { validateSet } from '../scripts/validate-set.mjs';
@@ -44,7 +45,7 @@ test('all registered sets supply valid, playable data for each mode', async () =
       for (const mode of getModeIds(base, date)) {
         const pack = byFile.get(getPackFileIds(record, date).at(-1));
         const puzzle = getPuzzle(pack, mode, date);
-        const start = mode === 'smeech' ? SMEECH_START : base.start;
+        const start = mode === 'artifact' ? ARTIFACT_START : mode === 'smeech' ? SMEECH_START : base.start;
         assert.equal(puzzle.number, (Date.parse(date) - Date.parse(start)) / DAY_MS + 1);
         assert.ok(puzzle.options.includes(puzzle.answer));
         if (mode === 'ability') assert.ok(puzzle.answer.ability.clue);
@@ -191,6 +192,57 @@ test('Smeech reveals cost before a newly activated trait and is only scored for 
   assert.deepEqual(getScorecard(set, date, progress).modes.smeech, { played: 1, solved: 1 });
   assert.ok(!getModeIds({ ...set, id: '20' }, date).includes('smeech'));
   assert.equal(getScorecard({ ...set, id: '20' }, date, progress).total.played, 0);
+});
+
+test('Artifact mode launches at Pacific midnight and rotates each champion’s ranked items on return', async () => {
+  const before = dayKey(new Date('2027-01-02T07:59:59.999Z'));
+  const launch = dayKey(new Date('2027-01-02T08:00:00Z'));
+  assert.equal(launch, ARTIFACT_START);
+  assert.ok(!getModeIds(set, before).includes('artifact'));
+  assert.ok(!getModeIds({ ...set, id: '20' }, launch).includes('artifact'));
+  assert.throws(() => getPuzzle(set, 'artifact', before), /launches on 2027-01-02/);
+  assert.throws(() => getPuzzle({ ...set, id: '20' }, 'artifact', launch), /only available in Set 19/);
+
+  const cycleSize = Object.keys(ARTIFACT_RANKINGS19).length;
+  const revised = await load('19.2027-01-01');
+  const champions = new Set();
+  for (let offset = 0; offset < cycleSize; offset++) {
+    const first = getPuzzle(set, 'artifact', shiftDay(launch, offset));
+    champions.add(first.champion.id);
+    const ranked = ARTIFACT_RANKINGS19[first.champion.id].map((id) => ARTIFACTS19[id]);
+    for (let visit = 0; visit <= ranked.length; visit++) {
+      const puzzle = getPuzzle(revised, 'artifact', shiftDay(launch, offset + visit * cycleSize));
+      assert.equal(puzzle.champion.id, first.champion.id);
+      assert.equal(puzzle.answer, ranked[visit % ranked.length]);
+      assert.deepEqual(puzzle.options, Object.values(ARTIFACTS19));
+    }
+  }
+  assert.equal(champions.size, cycleSize);
+});
+
+test('Artifact mode gives optional stats and nameless effect hints and only scores the scheduled answer', () => {
+  let date = ARTIFACT_START;
+  let puzzle = getPuzzle(set, 'artifact', date);
+  while (puzzle.rankedArtifacts.length < 2) {
+    date = shiftDay(date, 1);
+    puzzle = getPuzzle(set, 'artifact', date);
+  }
+  const labels = ['Bonus stats', 'How it works'];
+  const clues = (guesses, revealed = []) => getModeClues(puzzle, guesses, revealed).map(({ label, remaining, value }) => [label, remaining, value]);
+  assert.deepEqual(clues(0, labels), [[labels[0], 1, null], [labels[1], 3, null]]);
+  assert.deepEqual(clues(1, labels), [[labels[0], 0, puzzle.answer.stats], [labels[1], 2, null]]);
+  assert.deepEqual(clues(3), [[labels[0], 0, null], [labels[1], 0, null]]);
+  assert.deepEqual(clues(3, labels), [[labels[0], 0, puzzle.answer.stats], [labels[1], 0, puzzle.answer.effect]]);
+
+  const { answer } = puzzle;
+  const other = puzzle.rankedArtifacts.find(({ id }) => id !== answer.id);
+  assert.equal(findOptions(puzzle.options, [], other.name)[0], other);
+  assert.equal(isSolved([other.id], answer.id), false);
+  const guesses = [other.id, answer.id];
+  assert.deepEqual(cleanGuesses([...guesses, other.id], puzzle), guesses);
+  assert.equal(shareResult(set, puzzle, guesses), `tftdle · Set 19 · Artifact #${puzzle.number}\n2 guesses\n⬛🟩`);
+  const progress = { [`19/${date}/artifact`]: guesses, '19/2027-01-01/artifact': [answer.id] };
+  assert.deepEqual(getScorecard(set, date, progress).modes.artifact, { played: 1, solved: 1 });
 });
 
 test('Pacific reset deadlines follow daylight saving and allow 23- and 25-hour days', () => {
@@ -416,7 +468,7 @@ async function setWorkspace(t) {
   await mkdir(join(root, 'docs', 'data'), { recursive: true });
   await Promise.all([
     cp(new URL('../scripts/', import.meta.url), join(root, 'scripts'), { recursive: true }),
-    ...['game.mjs', 'data/smeech19.mjs', 'data/smeech-boards.mjs']
+    ...['game.mjs', 'data/artifact19.mjs', 'data/smeech19.mjs', 'data/smeech-boards.mjs']
       .map((file) => cp(new URL(`../docs/${file}`, import.meta.url), join(root, 'docs', file))),
     writeFile(join(root, 'docs', 'data', 'sets.json'), JSON.stringify({
       active: set.id, sets: [{ id: set.id, name: set.name }],

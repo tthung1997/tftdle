@@ -95,6 +95,8 @@ svg { display: block; width: 1em; height: 1em; }
 .prompt { margin-bottom: 14px; padding: 15px; color: var(--text); background: #202d57; border: 1px solid #4b619e; border-radius: 7px; }
 .prompt-icon { display: inline-flex; align-items: center; float: left; margin: 3px 9px 0 0; color: #ced9ff; font-size: 19px; font-weight: 730; }
 .prompt p { max-width: 70ch; font-size: 15px; line-height: 1.55; }
+.artifact-prompt { display: grid; justify-items: center; gap: 5px; text-align: center; }
+.artifact-prompt .avatar { width: 84px; }
 .item-list, .lineup, .guess-list, .legend, .hints, .stats-list, .stats-calendar, .help-notes, .source-list { list-style: none; padding: 0; margin: 0; }
 .item-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
 .item-list li { flex: 0 1 92px; font-size: 13px; font-weight: 680; }
@@ -110,11 +112,18 @@ svg { display: block; width: 1em; height: 1em; }
 .trait-breakpoint { color: var(--gold); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .clues { margin-bottom: 14px; }
 .hints { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 6px; }
-.hints li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; min-height: 46px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--recess); font-size: 13px; }
+.hints li, .artifact-effect { min-height: 46px; border: 1px solid var(--line); border-radius: 5px; background: var(--recess); font-size: 13px; }
+.hints li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; padding: 0 9px; }
 .hints li > span { font-weight: 720; }
 .hints b { color: var(--muted); font-weight: 550; overflow-wrap: anywhere; }
 .hints .locked b { display: inline-flex; align-items: center; gap: 4px; }
 .hints .revealed b { color: var(--gold); font-weight: 720; }
+.artifact-effect { display: grid; justify-items: center; margin-top: 6px; padding: 10px 12px; text-align: center; }
+.artifact-effect b { max-width: 70ch; color: var(--text); font-weight: 550; line-height: 1.55; overflow-wrap: anywhere; }
+.artifact-stats { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
+.hints .artifact-stats { margin-inline-start: auto; justify-content: flex-end; }
+.artifact-stat { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.artifact-stat svg { font-size: 15px; }
 .reveal-clue { min-height: 44px; padding: 0 8px; border: 0; border-radius: 4px; color: var(--gold); background: transparent; font-weight: 720; }
 .reveal-clue:hover { background: var(--raised); }
 .guess-list { display: grid; gap: 5px; margin-top: 12px; }
@@ -133,6 +142,8 @@ svg { display: block; width: 1em; height: 1em; }
 .result-emblem .avatar { width: 85px; border: 2px solid var(--gold); border-radius: 11px; box-shadow: 0 5px 16px #0d1626a8; font-size: 22px; }
 .result h3 { max-width: 24ch; font-size: clamp(25px, 5vw, 39px); line-height: 1.08; letter-spacing: -.028em; text-wrap: balance; overflow-wrap: anywhere; }
 .result-summary { color: var(--muted); font-size: 14px; }
+.artifact-details { display: grid; gap: 5px; max-width: 54ch; color: var(--muted); font-size: 14px; }
+.artifact-details .artifact-stats { color: var(--gold); }
 .result-reset { display: grid; gap: 2px; justify-items: center; margin-top: 8px; color: var(--muted); font-size: 12px; }
 .result-reset b { color: var(--gold); font-size: 25px; line-height: 1; font-variant-numeric: tabular-nums; }
 .result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 9px; }
@@ -299,14 +310,16 @@ dialog .stats-empty, dialog .stats-storage { font-size: 12px; }
   .new-year-fireworks { display: none; }
 }
 
+@media (max-width: 700px) {
+  .mode-link { flex-direction: column; gap: 3px; }
+  .mode-text { font-size: clamp(9px, 3.125vw, 11px); }
+}
+
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 20px); }
   .topbar { min-height: 60px; }
   .brand { font-size: 20px; gap: 5px; }
   .brand-mark { width: 33px; height: 33px; }
-  .mode-link { flex-direction: column; gap: 3px; }
-  .mode-icon { font-size: 21px; }
-  .mode-text { font-size: 11px; }
   .stage { min-height: 96px; }
   .stage-copy { width: 100%; padding: 11px; }
   .stage-art { width: 31%; right: -5%; opacity: .42; }
@@ -325,6 +338,10 @@ dialog .stats-empty, dialog .stats-storage { font-size: 12px; }
   .champion-tile .labeled-art { width: 100%; }
   .champion-tile .avatar { width: min(50px, 100%); }
   .prompt { padding-inline: 9px; }
+  .artifact-hints { grid-template-columns: minmax(0, 1fr); }
+  .artifact-hints li:has(> .artifact-stats) { flex-wrap: nowrap; padding-block: 9px; }
+  .artifact-hints li:has(> .artifact-stats) > span { flex-shrink: 0; }
+  .artifact-hints .artifact-stats { min-width: 0; gap: 7px 10px; line-height: 1.55; }
   .item-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .item-list li { font-size: 11px; line-height: 1.2; }
 }

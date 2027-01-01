@@ -6,7 +6,7 @@ Web, published as a static GitHub Pages site.
 
 ## Purpose
 
-A free daily knowledge quiz for Teamfight Tactics players. Compare champion attributes, identify champions by abilities or ranked items, find the missing member of a trait, and name an augment from its effect. In Set 19, find the missing champion who completes a level 9 Smeech unlock board.
+A free daily knowledge quiz for Teamfight Tactics players. Compare champion attributes, identify champions by abilities or ranked items, find the missing member of a trait, and name an augment from its effect. In Set 19, guess the day's ranked Artifact for a shown champion or find the missing champion who completes a level 9 Smeech unlock board.
 
 ## Constraints
 

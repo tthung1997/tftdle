@@ -1,4 +1,5 @@
 import { GENDERS, championPortraitUrl, dataDragonImageUrl, getModeIds, getSmeechBoard, isDataDragonVersion, isDayKey, normalize, traitGroups } from '../docs/game.mjs';
+import { ARTIFACTS19, ARTIFACT_RANKINGS19, ARTIFACT_DATA_DRAGON } from '../docs/data/artifact19.mjs';
 import { SMEECH_START } from '../docs/data/smeech19.mjs';
 import { SMEECH_BOARDS } from '../docs/data/smeech-boards.mjs';
 
@@ -62,6 +63,22 @@ export function validateSet(pack) {
   requireValue(new Set(loadouts).size === loadouts.length, 'Item loadouts must be unique, ignoring order.');
   if (getModeIds(pack, SMEECH_START).includes('smeech')) {
     for (const ids of SMEECH_BOARDS) getSmeechBoard(pack.units, ids);
+  }
+  if (pack.id === '19') {
+    const artifacts = Object.values(ARTIFACTS19);
+    checkEntries(artifacts, 'Artifact');
+    for (const artifact of artifacts) {
+      requireValue(dataDragonImageUrl(ARTIFACT_DATA_DRAGON, artifact.image) && text(artifact.stats) && text(artifact.effect)
+        && ![artifact.stats, artifact.effect].some((clue) => normalize(clue).includes(normalize(artifact.name))),
+      `${artifact.name}: an Artifact needs an icon, bonus stats, and an effect clue that does not name it.`);
+    }
+    const rankings = Object.entries(ARTIFACT_RANKINGS19);
+    const unitIds = new Set(pack.units.map(({ id }) => id));
+    requireValue(rankings.length >= 2, 'Artifact mode needs at least two ranked champions.');
+    for (const [id, ranked] of rankings) {
+      requireValue(unitIds.has(id) && ranked.length > 0 && new Set(ranked).size === ranked.length
+        && ranked.every((artifact) => Object.hasOwn(ARTIFACTS19, artifact)), `${id}: invalid Artifact ranking.`);
+    }
   }
   if (pack.itemIcons !== undefined) {
     requireValue(pack.itemIcons && typeof pack.itemIcons === 'object' && !Array.isArray(pack.itemIcons), 'Item icons must be keyed by item name.');
