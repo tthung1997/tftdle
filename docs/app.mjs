@@ -3,11 +3,13 @@ import {
   findOptions, isSolved, cleanGuesses, shareResult, championPortraitUrl, dataDragonImageUrl, getModeClues, getScorecard, getModeIds,
   smeechTraitIconUrl,
 } from './game.mjs';
+import { ARTIFACT_DATA_DRAGON, ARTIFACT_SOURCES } from './data/artifact19.mjs';
 
 const icons = {
   classic: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   ability: '<path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/>',
   item: '<path d="m12 3 8 5v8l-8 5-8-5V8l8-5Z"/><path d="m4 8 8 5 8-5m-8 5v8m-4-15 8 5"/>',
+  artifact: '<path d="M7 4h10l4 6-9 10-9-10 4-6Zm-4 6h18M10 4l-2 6 4 10 4-10-2-6"/>',
   trait: '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="m10.8 7.1-4.6 8.8m7-8.8 4.6 8.8M7.4 18h9.2"/>',
   augment: '<path d="M12 2.5c.9 5.5 4 8.6 9.5 9.5-5.5.9-8.6 4-9.5 9.5-.9-5.5-4-8.6-9.5-9.5 5.5-.9 8.6-4 9.5-9.5Z"/>',
   smeech: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v2"/>',
@@ -25,6 +27,17 @@ const icons = {
   check: '<path d="m5 12 4 4L19 6" stroke-width="2.5"/>',
   up: '<path d="M12 21V3m-8 8 8-8 8 8" stroke-width="3"/>',
   down: '<path d="M12 3v18m-8-8 8 8 8-8" stroke-width="3"/>',
+  'Health': '<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-6 6 8 15 8 15S26 11 20 5Z"/>',
+  'Mana Regen': '<path d="M19 11a7 7 0 0 0-5-6l-2-2-2 2a7 7 0 0 0-5 6m14 2a7 7 0 0 1-14 0m-2 3 2-3 3 2m4-7s-3 3-3 5a3 3 0 0 0 6 0c0-2-3-5-3-5Z"/>',
+  'Attack Damage': '<path d="m9 15 10-10 2-2-1 6-9 9m-4-5 5 5m-2-2-6 5-1-1 5-6"/>',
+  'Ability Power': '<path d="m5 21 9-9m-2-2 4 4m1-12 1 4 4 1-4 1-1 4-1-4-4-1 4-1 1-4ZM6 3v6M3 6h6"/>',
+  'Attack Speed': '<path d="m14 2-4 8h6l-5 12 10-13h-7l2-7M3 8h4m-5 5h6m-4 5h3"/>',
+  'Armor': '<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="M8 11h8m-4-3v6"/>',
+  'Magic Resist': '<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m12 7 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/>',
+  'Critical Strike Chance': '<path d="m12 2 2 6 6-3-3 6 5 2-6 2 1 6-5-4-5 4 1-6-6-2 5-2-3-6 6 3 2-6Z"/>',
+  'Omnivamp': '<path d="M12 3c-2 4-6 8-6 12a6 6 0 0 0 12 0c0-4-4-8-6-12Zm-3 12h6m-3-3v6"/>',
+  'Damage Amp': '<path d="m4 12 8-8 8 8m-16 7 8-8 8 8"/>',
+  'Durability': '<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 13 4-4 4 4"/>',
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const $ = (id) => document.getElementById(id);
@@ -129,7 +142,7 @@ function labeledArt(chip, name, url, size) {
 function badge(entry, labeled = false) {
   const chip = node('span', 'avatar', initials(entry.name));
   if (entry.cost) chip.dataset.cost = entry.cost;
-  const url = mode === 'augment' ? dataDragonImageUrl(set, entry.image) : championPortraitUrl(set, entry);
+  const url = entry.image ? dataDragonImageUrl(mode === 'artifact' ? ARTIFACT_DATA_DRAGON : set, entry.image) : championPortraitUrl(set, entry);
   if (labeled) return labeledArt(chip, entry.name, url, 52);
   chip.setAttribute('aria-hidden', 'true');
   loadIcon(chip, url, 52);
@@ -214,6 +227,14 @@ function renderPrompt() {
       items.append(item);
     }
     prompt.append(items);
+  } else if (mode === 'artifact') {
+    const { champion } = puzzle;
+    const profile = node('div', 'artifact-prompt');
+    profile.append(
+      badge(champion), node('strong', '', champion.name),
+      node('p', '', 'Guess today’s ranked Artifact for this champion.'),
+    );
+    prompt.append(profile);
   } else if (mode === 'trait' || mode === 'smeech') {
     const members = mode === 'trait' ? trait.members.filter((unit) => unit.id !== answer.id) : puzzle.lineup;
     const lineup = node('ul', 'lineup');
@@ -244,16 +265,36 @@ function renderPrompt() {
   }
 }
 
+function renderArtifactStats(detail, stats) {
+  detail.classList.add('artifact-stats');
+  for (const stat of stats.split(', ')) {
+    const [amount, ...words] = stat.split(' ');
+    const name = words.join(' ');
+    if (!Object.hasOwn(icons, name)) {
+      detail.append(node('span', '', stat));
+      continue;
+    }
+    const entry = node('span', 'artifact-stat');
+    entry.title = stat;
+    entry.insertAdjacentHTML('beforeend', svg(name));
+    const value = node('span', '', amount);
+    value.setAttribute('aria-hidden', 'true');
+    entry.append(value, node('span', 'sr-only', stat));
+    detail.append(entry);
+  }
+}
+
 function renderClues(focusLabel) {
   const clues = $('clues');
   clues.replaceChildren();
   const saved = getProgress()[cluesKey()];
   const revealed = Array.isArray(saved) ? saved : [];
-  const steps = getModeClues(puzzle, guesses.length, revealed);
+  const count = guesses.length - Number(mode === 'artifact' && isSolved(guesses, puzzle.answer.id));
+  const steps = getModeClues(puzzle, count, revealed);
   clues.hidden = !steps.length;
   if (!steps.length) return;
-  const hints = node('ul', 'hints');
-  let revealedValue;
+  const hints = node('ul', mode === 'artifact' ? 'hints artifact-hints' : 'hints');
+  let revealedValue, artifactEffect;
   for (const { label, remaining, value } of steps) {
     const item = node('li', remaining ? 'locked' : value ? 'revealed' : 'unlocked');
     item.append(node('span', '', label));
@@ -265,12 +306,18 @@ function renderClues(focusLabel) {
       detail.append(node('span', 'sr-only', ` ${units} to unlock`));
       item.append(detail);
     } else if (value) {
-      const detail = node('b', '', value);
+      const detail = node('b');
+      if (mode === 'artifact' && label === 'Bonus stats') renderArtifactStats(detail, value);
+      else detail.textContent = value;
       if (label === focusLabel) {
         detail.tabIndex = -1;
         revealedValue = detail;
       }
-      item.append(detail);
+      if (mode === 'artifact' && label === 'How it works') {
+        artifactEffect = node('div', 'artifact-effect');
+        artifactEffect.append(detail);
+        item.append(node('b', '', 'Revealed'));
+      } else item.append(detail);
     } else {
       const button = node('button', 'reveal-clue', 'Reveal');
       button.type = 'button';
@@ -286,6 +333,7 @@ function renderClues(focusLabel) {
     hints.append(item);
   }
   clues.append(hints);
+  if (artifactEffect) clues.append(artifactEffect);
   revealedValue?.focus();
 }
 
@@ -413,7 +461,17 @@ function renderResult(solved) {
     }
   });
   actions.append(share);
-  result.append(emblem, heading, summary, reset, actions, message, copyArea);
+  result.append(emblem, heading, summary);
+  if (mode === 'artifact') {
+    const details = node('div', 'artifact-details');
+    const stats = node('p');
+    renderArtifactStats(stats, puzzle.answer.stats);
+    details.append(stats, node('p', '', puzzle.answer.effect));
+    const alternatives = puzzle.rankedArtifacts.filter(({ id }) => id !== puzzle.answer.id);
+    if (alternatives.length) details.append(node('p', '', `Also ranked: ${alternatives.map(({ name }) => name).join(', ')}`));
+    result.append(details);
+  }
+  result.append(reset, actions, message, copyArea);
   return !nextMode;
 }
 
@@ -438,8 +496,9 @@ function drawMode() {
     else link.removeAttribute('aria-current');
   }
   guessInput.value = '';
-  guessInput.placeholder = mode === 'augment' ? 'Augment name…' : 'Champion name…';
-  $('guess-label').textContent = mode === 'augment' ? 'Augment name' : 'Champion name';
+  const guessLabel = mode === 'artifact' ? 'Artifact name' : mode === 'augment' ? 'Augment name' : 'Champion name';
+  guessInput.placeholder = `${guessLabel}…`;
+  $('guess-label').textContent = guessLabel;
   $('status').textContent = storageUnavailable ? 'Progress can’t be saved on this device.' : '';
   $('guess-feedback').textContent = '';
   collapseOptions();
@@ -643,7 +702,7 @@ function drawHelp() {
   notes.setAttribute('role', 'list');
   for (const [icon, copy] of [
     ['lock', 'Unlocked clues stay hidden until you reveal them.'],
-    ['item', 'Item rankings come from a fixed snapshot.'],
+    ['item', 'Item and Artifact rankings come from fixed snapshots.'],
     ['clock', 'Puzzles reset at midnight Pacific time.'],
   ]) {
     const item = node('li');
@@ -668,7 +727,8 @@ function drawSources() {
     const sources = node('section', 'dialog-section');
     const list = node('ul', 'source-list');
     list.setAttribute('role', 'list');
-    for (const source of set.sources) {
+    const setSources = modeIds.includes('artifact') ? [...set.sources, ...ARTIFACT_SOURCES] : set.sources;
+    for (const source of setSources) {
       const item = node('li');
       const link = node('a');
       const icon = node('span', 'mode-icon');

@@ -1,3 +1,4 @@
+import { ARTIFACT_START, ARTIFACTS19, ARTIFACT_RANKINGS19 } from './data/artifact19.mjs';
 import { SMEECH_START, SMEECH_TRAITS } from './data/smeech19.mjs';
 import { SMEECH_BOARDS } from './data/smeech-boards.mjs';
 
@@ -5,13 +6,16 @@ export const MODES = {
   classic: { name: 'Classic', title: 'Guess the champion', intro: 'Compare each guess with the mystery champion.' },
   ability: { name: 'Ability', title: 'Who casts this?', intro: 'Identify the champion from what their ability does.' },
   item: { name: 'Item', title: 'Whose items?', intro: 'Identify the champion from three highly rated items.' },
+  artifact: { name: 'Artifact', title: 'Guess the Artifact', intro: 'Name today’s highly rated Artifact for the shown champion. Only one solves the puzzle; other ranked Artifacts can appear on future days.' },
   trait: { name: 'Trait', title: 'Who’s missing?', intro: 'Name the champion missing from the trait lineup.' },
   augment: { name: 'Augment', title: 'Guess the augment', intro: 'Identify the augment from its effect.' },
   smeech: { name: 'Smeech', title: 'Smeech Unlocker', intro: 'Find the missing champion who gets a level 9 board to at least 9 active non-unique traits. All units are 1-star, with no emblems or augments.' },
 };
 
-export const getModeIds = (set, day) => Object.keys(MODES)
-  .filter((mode) => mode !== 'smeech' || (set.id === '19' && day >= SMEECH_START));
+const set19ModeStarts = new Map([['artifact', ARTIFACT_START], ['smeech', SMEECH_START]]);
+const modeAvailable = (set, mode, day) => !set19ModeStarts.has(mode)
+  || (set.id === '19' && day >= set19ModeStarts.get(mode));
+export const getModeIds = (set, day) => Object.keys(MODES).filter((mode) => modeAvailable(set, mode, day));
 
 export const CLASSIC_COLUMNS = [
   { key: 'name', label: 'Unit' },
@@ -131,13 +135,26 @@ export function getSmeechBoard(units, ids) {
 }
 
 export function getPuzzle(set, mode, day) {
-  const number = puzzleNumber(mode === 'smeech' ? SMEECH_START : set.start, day);
+  const start = set19ModeStarts.get(mode) ?? set.start;
+  if (!modeAvailable(set, mode, day)) {
+    const name = mode === 'smeech' ? MODES.smeech.title : MODES[mode].name;
+    if (set.id !== '19') throw new Error(`${name} is only available in Set 19.`);
+    throw new Error(`${name} launches on ${start}.`);
+  }
+  const number = puzzleNumber(start, day);
   const seed = `${set.id}:${mode}`;
   const index = number - 1;
   if (mode === 'smeech') {
-    if (set.id !== '19') throw new Error('Smeech Unlocker is only available in Set 19.');
-    if (day < SMEECH_START) throw new Error(`Smeech Unlocker launches on ${SMEECH_START}.`);
     return { mode, number, ...getSmeechBoard(set.units, SMEECH_BOARDS[index % SMEECH_BOARDS.length]) };
+  }
+  if (mode === 'artifact') {
+    const rankedUnits = Object.keys(ARTIFACT_RANKINGS19).map((id) => ({ id }));
+    const { id } = pick(rankedUnits, seed, index);
+    const champion = set.units.find((unit) => unit.id === id);
+    if (!champion) throw new Error(`Artifact prompt is missing from Set 19: ${id}`);
+    const rankedArtifacts = ARTIFACT_RANKINGS19[id].map((sourceId) => ARTIFACTS19[sourceId]);
+    const answer = rankedArtifacts[Math.floor(index / rankedUnits.length) % rankedArtifacts.length];
+    return { mode, number, champion, answer, options: Object.values(ARTIFACTS19), rankedArtifacts };
   }
   const options = mode === 'augment' ? set.augments : set.units;
   let pool = options;
@@ -166,7 +183,7 @@ export function getScorecard(set, date, progress, setForDay = () => set) {
   for (const [key, history] of Object.entries(progress)) {
     const [setId, day, mode] = key.split('/');
     if (setId !== set.id || !Object.hasOwn(modes, mode) || !isDayKey(day) || day > date) continue;
-    if (mode === 'smeech' && day < SMEECH_START) continue;
+    if (!modeAvailable(set, mode, day)) continue;
     const puzzle = getPuzzle(setForDay(day), mode, day);
     const guesses = cleanGuesses(history, puzzle);
     if (!guesses.length) continue;
@@ -199,6 +216,9 @@ export function getModeClues({ mode, answer, traitHint }, guessCount, revealed =
       break;
     case 'item':
       rules = [['Origin', 1, () => answer.origins.join(', ') || 'None'], ['Ability name', 3, () => answer.ability.name]];
+      break;
+    case 'artifact':
+      rules = [['Bonus stats', 1, () => answer.stats], ['How it works', 3, () => answer.effect]];
       break;
     case 'trait':
       rules = [['Gold cost', 3, () => `${answer.cost}g`]];
